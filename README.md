@@ -1,9 +1,9 @@
-# Free Web Tools (무료 웹 도구 19종 + 실전 가이드 8편 + 테스트 3종)
+# Free Web Tools (무료 웹 도구 22종 + 실전 가이드 10편 + 테스트 3종)
 
-19 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 8 in-depth Korean guides, 3 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
+22 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 10 in-depth Korean guides, 3 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).
 
-서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 19종과 2026년 기준 공식 자료로 검증한 실전 가이드 8편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 3종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 9종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
+서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 22종과 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 3종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
 
 **Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
 
@@ -30,6 +30,9 @@
 | 17 | 전세 vs 월세 비교 계산기 (전월세 전환율·월세 세액공제) | Rent vs Jeonse Calculator | <https://ohs575-lab.github.io/tools/rent-vs-jeonse-calculator.html> |
 | 18 | 복리·적립식 투자 계산기 (ETF 세후·72법칙·차트) | Compound & ETF Calculator | <https://ohs575-lab.github.io/tools/compound-calculator.html> |
 | 19 | 판매·리셀 마진 계산기 (플랫폼 수수료·손익분기 판매가) | Resale Margin & Break-even Calculator | <https://ohs575-lab.github.io/tools/margin-calculator.html> |
+| 20 | 자동차세 연납 할인 계산기 (2027 · 1월·3월·6월·9월) | Car Tax Prepayment Calculator | <https://ohs575-lab.github.io/tools/car-tax-calculator.html> |
+| 21 | 성과급·상여금 실수령액 계산기 (지급대상기간 원천징수) | Bonus Take-Home Pay Calculator | <https://ohs575-lab.github.io/tools/bonus-calculator.html> |
+| 22 | 프리랜서 3.3% 원천징수·실수령 계산기 (2027년 2.2%) | Freelancer Withholding Calculator | <https://ohs575-lab.github.io/tools/freelancer-tax-calculator.html> |
 
 ## Guides / 실전 가이드 (한국어)
 
@@ -43,6 +46,8 @@
 | 6 | 퇴직금 계산법·지급 기준·IRP 수령 시 세금 아끼는 법 | <https://ohs575-lab.github.io/tools/guides/severance-pay-guide.html> |
 | 7 | 여권·주민등록증·운전면허증·이력서 사진 규격 총정리 | <https://ohs575-lab.github.io/tools/guides/id-photo-size-guide.html> |
 | 8 | 개인정보 걱정 없이 서버 업로드 0%로 PDF·이미지 편집하는 법 | <https://ohs575-lab.github.io/tools/guides/local-pdf-image-guide.html> |
+| 9 | 2027년 최저임금 10,700원 — 월급·연봉·실수령 변화 총정리 | <https://ohs575-lab.github.io/tools/guides/2027-minimum-wage-guide.html> |
+| 10 | 2027년 1월 자동차세 연납 신청 방법·할인율 완벽 가이드 | <https://ohs575-lab.github.io/tools/guides/car-tax-prepayment-guide.html> |
 
 - Guide hub: <https://ohs575-lab.github.io/tools/guides/>
 
@@ -89,7 +94,7 @@
 - **No upload, no server** — images are handled with the Canvas API and PDFs are handled with pdf-lib inside the browser; nothing leaves your device.
 - **Free, no account** — no signup, no watermark, no daily limits.
 - **Korean + English** — tool pages have Korean (default) and English text (`?lang=ko` / `?lang=en`, or the KO/EN toggle); the 8 image/PDF/QR/ID-photo tools also have dedicated English URLs under `/tools/en/` with reciprocal hreflang. Guides are Korean.
-- **2026 figures verified** — 4 major social insurance rates (National Pension 9.5%, Health 7.19%, Long-term Care 0.9448%, Employment 1.8%), minimum wage 10,320 KRW/hour, 2026 year-end tax limits, interest tax rates 15.4% / 9.5% / 0%, BOK base rate 3.25% (26 Nov 2026), legal jeonse conversion rate 5.25%, ETF tax rules, Dec 2026 marketplace fees.
+- **2026–2027 figures verified** — 2026 4 major social insurance rates (National Pension 9.5%, Health 7.19%, Long-term Care 0.9448%, Employment 1.8%) and 2027 changes (National Pension 10%, Health 7.19% frozen, Long-term Care 0.9994%, Employment Insurance 1.8%/proposed 2.0%), minimum wage 10,320 KRW (2026) → 10,700 KRW (2027), 2026 year-end tax limits, interest tax rates 15.4% / 9.5% / 0%, BOK base rate 3.25% (26 Nov 2026), legal jeonse conversion rate 5.25%, ETF tax rules, Dec 2026 marketplace fees, 2027 car-tax prepayment rate 5% (Jan effective ≈4.58%), 2027 freelance withholding 2.2% (from 1 Jan 2027).
 - **Better UX on calculators** — one-click "Copy result" (with URL), input memory in this browser only, and "Reset inputs".
 - **Mobile friendly** — works in desktop and mobile browsers.
 

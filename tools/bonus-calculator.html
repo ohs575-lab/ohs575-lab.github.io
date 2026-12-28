@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성과급·상여금 실수령액 계산기 (2026) — 세금·4대보험</title>
+<meta name="description" content="성과급·상여금을 지급대상기간 방식(소득세법 제136조)과 2026년 간이세액표로 계산해 실수령액·공제율·4대보험 반영액을 비교합니다. 무료·브라우저 계산.">
+<meta name="keywords" content="성과급 실수령액, 상여금 실수령액 계산기, 성과급 세금, 상여금 원천징수, 지급대상기간, 소득세법 제136조, 간이세액표, 성과급 4대보험, 상여금 고용보험 0.9%, 연말정산 성과급, bonus take home calculator">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/bonus-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="성과급·상여금 실수령액 계산기 (2026) — 세금·4대보험">
+<meta property="og:description" content="성과급·상여금을 지급대상기간 방식(소득세법 제136조)과 2026년 간이세액표로 계산해 실수령액·공제율·4대보험 반영액을 비교합니다. 무료·브라우저 계산.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/bonus-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="성과급·상여금 실수령액 계산기 — Free Web Tools 무료 웹 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="성과급·상여금 실수령액 계산기 (2026) — 세금·4대보험">
+<meta name="twitter:description" content="성과급·상여금을 지급대상기간 방식(소득세법 제136조)과 2026년 간이세액표로 계산해 실수령액·공제율·4대보험 반영액을 비교합니다. 무료·브라우저 계산.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="성과급·상여금 실수령액 계산기 — Free Web Tools 무료 웹 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/bonus-calculator.html#app",
+      "name": "성과급·상여금 실수령액 계산기 (Bonus Take-Home Pay Calculator)",
+      "url": "https://ohs575-lab.github.io/tools/bonus-calculator.html",
+      "description": "소득세법 제136조의 지급대상기간 방식과 2026년 근로소득 간이세액표로 성과급·상여금의 원천징수 소득세, 지방소득세, 고용보험, 실수령액, 공제율을 계산하고 국민연금·건강보험 정산 반영액을 안내하는 무료 도구.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Bonus withholding tax by reference period (Income Tax Act Art. 136)",
+        "2026 simplified withholding tax table lookup",
+        "Employment insurance 0.9% deducted in the payment month",
+        "Estimated National Pension and Health/LTC adjustments for next year",
+        "Comparison by reference period (1, 3, 6, 12 months)",
+        "Runs entirely in the browser"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "성과급·상여금 실수령액 계산기", "item": "https://ohs575-lab.github.io/tools/bonus-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "성과급·상여금 세금은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "소득세법 제136조 제1항에 따라 상여금을 지급대상기간의 월수로 나눈 금액을 그 기간의 월평균 급여에 합산해 근로소득 간이세액표 세액을 찾고, 그 세액에 지급대상기간 월수를 곱한 뒤 그 기간 급여에서 이미 원천징수한 세액을 빼서 계산합니다. 지급대상기간이 정해지지 않은 상여는 그해 1월 1일부터 지급월까지(같은 해 두 번째부터는 직전 지급월 다음 달부터)를 지급대상기간으로 봅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "상여금에도 4대보험이 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "상여금은 근로소득으로 4대보험 보수에 포함됩니다. 다만 보험마다 반영 시점이 다릅니다. 고용보험 0.9%는 상여금을 지급하는 달에 공제되는 경우가 많고, 국민연금은 지급 달에 더 떼지 않고 전년도 소득총액으로 정한 기준소득월액에 반영되어 다음 해 7월부터 오릅니다. 건강보험과 장기요양은 다음 해 4월 보수총액 정산에서 반영됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지급대상기간이 길면 세금이 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 같은 상여금이라도 지급대상기간이 길수록 월평균 급여가 낮아져 간이세액표의 낮은 구간을 적용받아 원천징수 소득세가 줄어듭니다. 다만 원천징수는 미리 내는 세금이라 이듬해 2월 연말정산에서 1년 총급여 기준으로 다시 계산해 정산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 4대보험 요율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 근로자 부담은 국민연금 4.75%(총 9.5%), 건강보험 3.595%(총 7.19%), 장기요양보험은 건강보험료의 13.14%(소득 대비 0.9448%의 절반), 고용보험 0.9%(실업급여)입니다. 2027년부터 국민연금은 총 10%(근로자 5%)로 오릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원천징수 비율 80%·120% 선택도 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 간이세액표 세액의 100%를 기준으로 합니다. 회사에 소득세 원천징수세액 조정신청서를 내 80% 또는 120%를 선택했다면 그 비율만큼 원천징수액이 달라지며, 최종 세금은 다음 해 연말정산에서 정산됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여 정보가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 실행되며 서버로 전송되지 않습니다. 다음 방문 때 다시 입력하지 않도록 입력값만 이 브라우저의 로컬 저장소에 저장되며, 입력값 초기화 버튼을 누르면 바로 지워집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./bonus-calculator.html" aria-current="page"><span lang="ko">성과급</span><span lang="en">Bonus</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">성과급·상여금 실수령액 계산기</span> <span lang="en">Bonus Take-Home Pay Calculator</span></h1>
+      <p class="lede">
+        <span lang="ko">월급과 성과급·상여금을 입력하면 <strong>소득세법 제136조 지급대상기간 방식</strong>과 2026년 근로소득 간이세액표로 원천징수 소득세·지방소득세·고용보험을 계산해 <strong>상여금 실수령액과 공제율</strong>을 보여 줍니다. 지급대상기간 1·3·6·12개월 비교와 국민연금·건강보험 정산 반영액까지 한눈에 확인하세요.</span>
+        <span lang="en">Enter your monthly salary and bonus to see the withholding income tax under the <strong>Income Tax Act Art. 136 reference-period method</strong>, local income tax and employment insurance, then your <strong>net bonus and deduction rate</strong> — plus a 1/3/6/12-month comparison and next year's National Pension and Health Insurance adjustments.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">2026년 간이세액표</span><span lang="en">2026 withholding table</span></li>
+        <li><span lang="ko">지급대상기간 비교</span><span lang="en">Reference-period comparison</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="options">
+        <div class="field">
+          <label for="monthlyInput"><span lang="ko">월급 (세전, 만원)</span><span lang="en">Monthly salary (gross, ×10,000 KRW)</span></label>
+          <div class="field-row">
+            <input type="number" id="monthlyInput" inputmode="decimal" min="0" step="1" value="400" data-aria-ko="월급 (세전, 만원)" data-aria-en="Monthly gross salary in ten-thousand KRW">
+            <span class="input-suffix" data-ko="만원 / 월" data-en="10k KRW / month">만원 / 월</span>
+          </div>
+          <p class="hint"><span lang="ko">예: 월급 400만 원 → 400. 상여금을 제외한 평소 월급여입니다.</span><span lang="en">e.g. 4,000,000 KRW/month → 400 (regular pay excluding the bonus).</span></p>
+        </div>
+        <div class="field">
+          <label for="bonusInput"><span lang="ko">성과급·상여금 (세전, 만원)</span><span lang="en">Bonus (gross, ×10,000 KRW)</span></label>
+          <div class="field-row">
+            <input type="number" id="bonusInput" inputmode="decimal" min="0" step="1" value="600" data-aria-ko="성과급·상여금 (세전, 만원)" data-aria-en="Bonus amount in ten-thousand KRW">
+            <span class="input-suffix" data-ko="만원" data-en="10k KRW">만원</span>
+          </div>
+          <p class="hint"><span lang="ko">예: 성과급 600만 원 → 600. 세전 금액을 입력하세요.</span><span lang="en">e.g. 6,000,000 KRW → 600 (gross).</span></p>
+        </div>
+        <div class="field">
+          <label for="monthsInput"><span lang="ko">지급대상기간 (개월)</span><span lang="en">Reference period (months)</span></label>
+          <input type="number" id="monthsInput" inputmode="numeric" min="1" max="12" step="1" value="12" data-aria-ko="지급대상기간 (개월)" data-aria-en="Reference period in months">
+          <p class="hint"><span lang="ko">급여규정에 정한 기간(분기 3·반기 6·연간 12). 정해지지 않았으면 1월 1일부터 지급월까지의 개월 수(예: 6월 지급 → 6). 1년 초과는 12로 봅니다.</span><span lang="en">The period the bonus covers (quarter 3, half-year 6, year 12). If unspecified, count from 1 January to the payment month (e.g. paid in June → 6); capped at 12.</span></p>
+        </div>
+        <div class="field">
+          <label for="nonTaxInput"><span lang="ko">월 비과세액 (만원)</span><span lang="en">Monthly tax-free allowance (×10,000 KRW)</span></label>
+          <input type="number" id="nonTaxInput" inputmode="decimal" min="0" max="200" step="1" value="20">
+          <p class="hint"><span lang="ko">식대 등 비과세 급여. 식대는 월 20만 원까지 비과세입니다.</span><span lang="en">Tax-free pay such as meal allowance (up to 200,000 KRW/month).</span></p>
+        </div>
+        <div class="field">
+          <label for="familyInput"><span lang="ko">공제대상가족 수 (본인 포함)</span><span lang="en">Dependents (incl. yourself)</span></label>
+          <input type="number" id="familyInput" inputmode="numeric" min="1" max="11" step="1" value="1">
+          <p class="hint"><span lang="ko">본인·배우자도 각각 1명으로 셉니다.</span><span lang="en">Count yourself and your spouse as one each.</span></p>
+        </div>
+        <div class="field">
+          <label for="childInput"><span lang="ko">20세 이하 자녀 수</span><span lang="en">Children under 20</span></label>
+          <input type="number" id="childInput" inputmode="numeric" min="0" max="10" step="1" value="0">
+          <p class="hint"><span lang="ko">공제대상가족 중 8세 이상 20세 이하 자녀에 간이세액표 자녀 공제가 적용됩니다.</span><span lang="en">The withholding table's child credit applies to children aged 8–20 among your dependents.</span></p>
+        </div>
+      </div>
+
+      <p class="alert" id="alert" role="alert" hidden></p>
+      <div id="resultArea" aria-live="polite"></div>
+
+      <div class="result-actions" id="resultActions" hidden>
+        <button type="button" class="btn btn-primary btn-sm" id="copyResultBtn"><span lang="ko">결과 복사</span><span lang="en">Copy result</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetInputsBtn"><span lang="ko">입력값 초기화</span><span lang="en">Reset inputs</span></button>
+        <span class="small-muted copy-msg" id="copyResultMsg" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="note warn">
+        <strong><span lang="ko">참고용 추정치입니다.</span><span lang="en">Estimate for reference only.</span></strong>
+        <span lang="ko"> 2026년 4대보험 요율과 2026년 3월 1일 이후 원천징수분 근로소득 간이세액표, 간이세액표 100% 기준의 단순 계산입니다. 잉여금 처분에 의한 상여(기본세율 적용), 회사의 원천징수 비율 80%·120% 선택, 중도 입사, 연말정산 공제 항목은 반영하지 않았습니다. 실제 급여명세서·연말정산 결과와 다를 수 있습니다.</span>
+        <span lang="en"> A simplified estimate using 2026 rates and the simplified withholding table effective 1 March 2026 at 100%. It does not model dividends-based bonuses (basic tax rates), an 80%/120% withholding election, mid-year hires or year-end deductions. Actual payslips and year-end settlement may differ.</span>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">평소 <strong>월급(세전, 만원)</strong>과 받을 <strong>성과급·상여금(세전, 만원)</strong>을 입력합니다.</li>
+          <li lang="ko">상여금이 몇 개월 치인지 <strong>지급대상기간</strong>을 입력합니다(연간 성과급 12, 반기 6, 분기 3, 명절상여처럼 정해지지 않았으면 1월부터 지급월까지).</li>
+          <li lang="ko">비과세 식대(기본 20만 원), 공제대상가족 수, 20세 이하 자녀 수를 맞추면 상여금 실수령액·공제율·이번 달 총 실수령액·4대보험 정산 반영액이 바로 갱신됩니다.</li>
+          <li lang="en">Enter your regular <strong>monthly salary</strong> and the <strong>bonus</strong> (both gross, in units of 10,000 KRW).</li>
+          <li lang="en">Enter the <strong>reference period</strong> the bonus covers (12 for annual, 6 half-year, 3 quarter; if unspecified, count from January to the payment month).</li>
+          <li lang="en">Adjust the tax-free meal allowance (default 200,000 KRW), dependents and children under 20 — the net bonus, deduction rate, total month take-home and next-year insurance adjustments update instantly.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">성과급·상여금 원천징수와 4대보험 반영 기준</span><span lang="en">How bonus withholding and insurance work</span></h2>
+        <ul lang="ko">
+          <li><strong>소득세(지급대상기간 방식)</strong> — 월평균 급여 = 지급대상기간의 과세 월급 + (상여금 ÷ 지급대상기간 월수). 이 금액의 간이세액표 세액(A)에서 평소 월급의 간이세액표 세액(S)을 뺀 차액에 지급대상기간 월수를 곱합니다(소득세법 제136조 제1항).</li>
+          <li><strong>지급대상기간</strong> — 급여규정에 정한 기간이 있으면 그 기간(기간의 마지막 달에 지급할 때). 정해지지 않았으면 그해 1월 1일부터 지급월까지, 같은 해 두 번째 상여부터는 직전 상여 지급월의 다음 달부터 지급월까지입니다. 1년을 넘으면 1년, 1개월 미만 끝수는 1개월로 봅니다.</li>
+          <li><strong>지방소득세</strong> — 원천징수 소득세의 10%.</li>
+          <li><strong>고용보험 0.9%</strong> — 상여금은 보수에 포함되어 지급 달에 0.9%가 공제되는 경우가 많습니다(회사 신고 방식에 따라 이후 정산).</li>
+          <li><strong>국민연금</strong> — 기준소득월액으로 부과하므로 상여 지급 달에 추가 공제하지 않고, 전년도 소득총액이 반영되는 다음 해 7월부터 오릅니다(기준소득월액 상한 659만 원).</li>
+          <li><strong>건강보험·장기요양</strong> — 보수월액 기준으로 매달 내고, 상여를 포함한 전년도 보수총액은 다음 해 4월 정산에서 반영됩니다(근로자 보수월액보험료 상한 4,591,740원).</li>
+          <li><strong>연말정산</strong> — 위 원천징수는 미리 내는 세금입니다. 다음 해 2월에 1년 총급여와 공제를 반영해 다시 계산하므로, 상여 때 많이 뗐으면 환급되고 적게 뗐으면 추가 납부합니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Income tax (reference-period method)</strong> — average monthly pay = taxable monthly salary + bonus ÷ reference months. Take the withholding-table tax on that average (A), subtract the tax on the regular salary (S), then multiply by the number of months (Income Tax Act Art. 136(1)).</li>
+          <li><strong>Reference period</strong> — a period set by company rules (paid in its last month), otherwise 1 January to the payment month; for a second bonus in the same year, from the month after the previous bonus to the payment month. Capped at 12 months; part-months count as a full month.</li>
+          <li><strong>Local income tax</strong> — 10% of withheld income tax.</li>
+          <li><strong>Employment insurance 0.9%</strong> — bonuses count as pay and are often deducted at 0.9% in the payment month.</li>
+          <li><strong>National Pension</strong> — not deducted in the bonus month; the bonus enters next July's standard monthly income (cap 6,590,000 KRW).</li>
+          <li><strong>Health Insurance &amp; long-term care</strong> — monthly premiums are based on the monthly wage; the bonus is settled in next April's annual reconciliation (employee cap 4,591,740 KRW/month).</li>
+          <li><strong>Year-end settlement</strong> — withholding is prepaid tax; it is recalculated in February on the full-year salary, producing a refund or extra payment.</li>
+        </ul>
+        <ul class="source-list">
+          <li lang="ko">출처: 국가법령정보센터 「소득세법」 제136조(상여 등에 대한 징수세액), 같은 법 시행령 제195조·별표 2(근로소득 간이세액표, 2026.2.27. 개정), 국세청 근로소득 원천징수 안내, 국민연금공단(기준소득월액 2026.7~2027.6 상한 659만 원), 국민건강보험공단(2026년 보험료율 7.19%·장기요양 0.9448%, 4월 보수총액 정산).</li>
+          <li lang="en">Sources: Income Tax Act Art. 136; Enforcement Decree Art. 195 and Appendix 2 (withholding table, amended 27 Feb 2026); National Tax Service withholding guidance; National Pension Service (standard monthly income cap 6.59M KRW, Jul 2026–Jun 2027); National Health Insurance Service (2026 rates 7.19% / 0.9448%, April reconciliation).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>연말 성과급·명절 상여금을 받기 전에 세후 실수령액을 가늠할 때</li>
+          <li>성과급 지급 달 급여명세서에 소득세가 유독 많이 찍힌 이유를 확인할 때</li>
+          <li>지급대상기간을 12개월로 본 경우와 3개월·6개월로 본 경우의 원천징수 차이를 비교할 때</li>
+          <li>성과급이 다음 해 건강보험료·국민연금을 얼마나 올리는지 확인할 때</li>
+          <li>연말정산 전 총급여(연봉 + 성과급)를 가늠해 절세 여력을 계산할 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Estimating the take-home of a year-end bonus or holiday bonus before it arrives</li>
+          <li>Understanding why income tax is much larger in the bonus month</li>
+          <li>Comparing withholding under a 12-month vs 3- or 6-month reference period</li>
+          <li>Seeing how much next year's health premium and pension will rise because of the bonus</li>
+          <li>Estimating total annual pay (salary + bonus) before year-end tax planning</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">성과급·상여금 세금은 어떻게 계산하나요?</span><span lang="en">How is tax on a bonus calculated?</span></summary>
+          <p lang="ko">소득세법 제136조 제1항에 따라 상여금을 지급대상기간 월수로 나눈 금액을 그 기간의 월평균 급여에 합산해 간이세액표 세액을 찾고, 그 세액에 지급대상기간 월수를 곱한 뒤 그 기간 급여에서 이미 원천징수한 세액을 뺍니다. 지급대상기간이 없는 상여는 그해 1월 1일부터 지급월까지, 같은 해 두 번째부터는 직전 지급월 다음 달부터를 지급대상기간으로 봅니다.</p>
+          <p lang="en">Under Income Tax Act Art. 136(1), the bonus is divided by the number of reference months, added to the monthly average pay, looked up in the withholding table, multiplied by the number of months, and reduced by the tax already withheld on salary during that period. If no period is set, it runs from 1 January to the payment month (or from the month after the previous bonus for a second bonus in the same year).</p>
+        </details>
+        <details>
+          <summary><span lang="ko">상여금에도 4대보험이 붙나요?</span><span lang="en">Is a bonus subject to the four social insurances?</span></summary>
+          <p lang="ko">상여금은 근로소득으로 4대보험 보수에 포함됩니다. 다만 반영 시점이 다릅니다. 고용보험 0.9%는 지급 달에 공제되는 경우가 많고, 국민연금은 다음 해 7월 기준소득월액에, 건강보험·장기요양은 다음 해 4월 보수총액 정산에 반영됩니다.</p>
+          <p lang="en">Yes, a bonus counts as pay. Timing differs: employment insurance 0.9% is usually deducted in the payment month; National Pension reflects the bonus in next July's base; Health and long-term care in next April's reconciliation.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">지급대상기간이 길면 세금이 줄어드나요?</span><span lang="en">Does a longer reference period mean less tax?</span></summary>
+          <p lang="ko">네. 같은 상여금이라도 지급대상기간이 길수록 월평균 급여가 낮아져 간이세액표의 낮은 구간을 적용받아 원천징수 소득세가 줄어듭니다. 다만 원천징수는 미리 내는 세금이라 이듬해 2월 연말정산에서 1년 총급여 기준으로 다시 계산해 정산합니다.</p>
+          <p lang="en">Yes. A longer period lowers the monthly average and the withholding bracket, reducing the withheld tax. Withholding is prepaid tax, though — it is recalculated in the February year-end settlement on full-year income.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">2026년 4대보험 요율은 얼마인가요?</span><span lang="en">What are the 2026 contribution rates?</span></summary>
+          <p lang="ko">2026년 근로자 부담은 국민연금 4.75%(총 9.5%), 건강보험 3.595%(총 7.19%), 장기요양보험은 건강보험료의 13.14%(소득 대비 0.9448%의 절반), 고용보험 0.9%(실업급여)입니다. 2027년부터 국민연금은 총 10%(근로자 5%)로 오릅니다.</p>
+          <p lang="en">In 2026 the employee pays National Pension 4.75% (total 9.5%), Health Insurance 3.595% (total 7.19%), Long-term Care 13.14% of the health premium (half of 0.9448%), and Employment Insurance 0.9%. National Pension rises to 10% total (5% employee) from 2027.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">원천징수 비율 80%·120% 선택도 반영되나요?</span><span lang="en">Does an 80%/120% withholding election apply?</span></summary>
+          <p lang="ko">이 계산기는 간이세액표 세액의 100%를 기준으로 합니다. 회사에 소득세 원천징수세액 조정신청서를 내 80% 또는 120%를 선택했다면 그 비율만큼 원천징수액이 달라지며, 최종 세금은 다음 해 연말정산에서 정산됩니다.</p>
+          <p lang="en">The calculator assumes 100% of the table amount. If you elected 80% or 120% withholding, the withheld amount changes proportionally; the final tax is settled at year-end.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">입력한 급여 정보가 서버로 전송되나요?</span><span lang="en">Is my salary data uploaded anywhere?</span></summary>
+          <p lang="ko">아니요. 모든 계산은 브라우저 안에서만 실행되며 서버로 전송되지 않습니다. 입력값만 이 브라우저의 로컬 저장소에 저장되며, 입력값 초기화 버튼을 누르면 바로 지워집니다.</p>
+          <p lang="en">No. Everything runs inside your browser and is never sent to a server. Inputs are kept only in this browser's local storage, and \"Reset inputs\" clears them.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./salary-calculator.html"><strong><span lang="ko">연봉·월급 실수령액 계산기</span><span lang="en">Take-Home Pay Calculator</span></strong><span><span lang="ko">평소 월급의 4대보험·소득세</span><span lang="en">Regular monthly deductions</span></span></a>
+          <a href="./yearend-tax-calculator.html"><strong><span lang="ko">연말정산 절세·환급 계산기</span><span lang="en">Year-End Tax Calculator</span></strong><span><span lang="ko">성과급 포함 총급여로 절세 계산</span><span lang="en">Plan with bonus-inclusive pay</span></span></a>
+          <a href="./freelancer-tax-calculator.html"><strong><span lang="ko">프리랜서 3.3% 원천징수 계산기</span><span lang="en">Freelancer 3.3% Withholding Calculator</span></strong><span><span lang="ko">계약금↔실수령 역산·종합소득세</span><span lang="en">Reverse pay &amp; income tax</span></span></a>
+          <a href="./guides/2026-salary-take-home-guide.html"><strong><span lang="ko">2026 4대보험 요율·실수령액 가이드</span><span lang="en">2026 take-home pay guide</span></strong><span><span lang="ko">연봉별 실수령액 계산법</span><span lang="en">Take-home pay by salary</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All calculations and file processing happen in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./guides/"><span lang="ko">가이드</span><span lang="en">Guides</span></a>
+      <a href="about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/salary-tax-table.js?v=1" defer></script>
+<script src="./assets/bonus-calculator.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

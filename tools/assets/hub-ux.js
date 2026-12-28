@@ -34,7 +34,10 @@
     'wage-calculator': ['시급·월급·연봉 & 주휴수당 계산기', 'Wage & Holiday Pay Calculator'],
     'rent-vs-jeonse-calculator': ['전세 vs 월세 비교 계산기', 'Rent vs Jeonse Calculator'],
     'compound-calculator': ['복리·적립식 투자 계산기', 'Compound & ETF Calculator'],
-    'margin-calculator': ['판매·리셀 마진 계산기', 'Resale Margin Calculator']
+    'margin-calculator': ['판매·리셀 마진 계산기', 'Resale Margin Calculator'],
+    'car-tax-calculator': ['자동차세 연납 할인 계산기', 'Car Tax Prepayment Calculator'],
+    'bonus-calculator': ['성과급·상여금 실수령액 계산기', 'Bonus Take-Home Calculator'],
+    'freelancer-tax-calculator': ['프리랜서 3.3% 원천징수 계산기', 'Freelancer Withholding Calculator']
   };
 
   /* Tool pages that exist as separate English URLs under /tools/en/ */
