@@ -1,4 +1,4 @@
-# Free Web Tools — ohs575-lab (무료 웹 도구 19종 + 실전 가이드 8편 + 테스트 3종)
+# Free Web Tools (무료 웹 도구 19종 + 실전 가이드 8편 + 테스트 3종)
 
 19 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 8 in-depth Korean guides, 3 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).

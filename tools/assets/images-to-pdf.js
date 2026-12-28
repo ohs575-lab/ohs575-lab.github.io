@@ -188,7 +188,7 @@
     try {
       var pdf = await PDFDocument.create();
       pdf.setTitle('Images PDF');
-      pdf.setProducer('ohs575-lab Free Web Tools');
+      pdf.setProducer('Free Web Tools');
       pdf.setCreator('https://ohs575-lab.github.io/tools/images-to-pdf.html');
       pdf.setCreationDate(new Date());
 

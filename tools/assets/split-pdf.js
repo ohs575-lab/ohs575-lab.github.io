@@ -220,7 +220,7 @@
     var out = await PDFDocument.create();
     var copied = await out.copyPages(src, indices);
     copied.forEach(function (pg) { out.addPage(pg); });
-    out.setProducer('ohs575-lab Free Web Tools');
+    out.setProducer('Free Web Tools');
     out.setCreator('https://ohs575-lab.github.io/tools/split-pdf.html');
     out.setCreationDate(new Date());
     return out.save();

@@ -1,4 +1,4 @@
-# Free Web Tools — ohs575-lab
+# Free Web Tools
 
 > 19 free browser-based tools for images, PDFs, Korean salary, severance, year-end tax, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, text, QR codes and dates — plus 8 in-depth Korean guides and 3 free Korean viral quizzes.
 > Every tool runs 100% client-side in the browser (JavaScript, Canvas, pdf-lib): files and inputs are never uploaded to, stored on, or processed by a server. No signup, no login, no usage limits. Calculator inputs are saved only in the visitor's own browser (localStorage) so they need not retype them, and a "Reset inputs" button clears them. Tool pages are available in Korean (default) and English — add `?lang=ko` or `?lang=en` to any calculator/tool URL. The 8 image, PDF, QR and ID-photo tools also have separate English-only URLs under https://ohs575-lab.github.io/tools/en/ (own canonical, hreflang en ↔ ko). Guides are Korean.
@@ -97,7 +97,7 @@ Open any URL above in a desktop or mobile browser. There is nothing to install a
 
 ## Notes
 
-- Contact / source: https://github.com/ohs575-lab/ohs575-lab.github.io (public issues: https://github.com/ohs575-lab/ohs575-lab.github.io/issues)
+- Contact / source: https://github.com/ohs575-lab/Free Web Tools (public issues: https://github.com/ohs575-lab/Free Web Tools/issues)
 - Sitemap: https://ohs575-lab.github.io/sitemap.xml
 - The Korean hub has instant search and a "recently used tools" row (visits are recorded only in the visitor's browser localStorage, key `tools-recent-v1`).
 - This file follows the llms.txt convention: https://llmstxt.org/

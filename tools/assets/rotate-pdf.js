@@ -152,7 +152,7 @@
         cur = ((Math.round(cur) % 360) + 360) % 360;
         pg.setRotation(degrees((cur + delta) % 360));
       });
-      pdf.setProducer('ohs575-lab Free Web Tools');
+      pdf.setProducer('Free Web Tools');
       pdf.setCreator('https://ohs575-lab.github.io/tools/rotate-pdf.html');
       var bytes = await pdf.save();
       var blob = new Blob([bytes], { type: 'application/pdf' });

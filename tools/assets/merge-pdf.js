@@ -222,7 +222,7 @@
     try {
       var merged = await PDFDocument.create();
       merged.setTitle('Merged PDF');
-      merged.setProducer('ohs575-lab Free Web Tools');
+      merged.setProducer('Free Web Tools');
       merged.setCreator('https://ohs575-lab.github.io/tools/merge-pdf.html');
       merged.setCreationDate(new Date());
       var totalPages = 0;

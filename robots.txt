@@ -1,4 +1,4 @@
-# ohs575-lab.github.io — all pages are public. Search engines and AI search crawlers are welcome.
+# Free Web Tools — all pages are public. Search engines and AI search crawlers are welcome.
 User-agent: *
 Allow: /
 

@@ -289,7 +289,7 @@
     font(ctx, 600, 23);
     ctx.fillStyle = th.sub;
     ctx.textAlign = 'right';
-    ctx.fillText('ohs575-lab.github.io', 1000, 94);
+    ctx.fillText('Free Web Tools', 1000, 94);
 
     /* 이모지 타일 */
     rr(ctx, 80, 168, 148, 148, 44);
@@ -397,7 +397,7 @@
     ctx.textAlign = 'left';
     font(ctx, 600, 23);
     ctx.fillStyle = th.sub;
-    ctx.fillText('ohs575-lab.github.io/tools/tests/' + quiz.slug, 80, 1306);
+    ctx.fillText('Free Web Tools/tools/tests/' + quiz.slug, 80, 1306);
     ctx.textAlign = 'right';
     font(ctx, 600, 21);
     ctx.fillText('재미로 보는 테스트', 1000, 1306);
