@@ -1,0 +1,16 @@
+# ohs575-lab.github.io — all pages are public. Search engines and AI search crawlers are welcome.
+User-agent: *
+Allow: /
+
+# AI search & assistant crawlers (explicitly allowed)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://ohs575-lab.github.io/sitemap.xml

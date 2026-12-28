@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지를 PDF로 — 사진 여러 장을 하나의 PDF로 (무료)</title>
+<meta name="description" content="JPG·PNG·WebP 사진 여러 장을 순서대로 정렬해 A4 또는 원본 크기 PDF 하나로 묶습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="이미지 pdf 변환, 사진 pdf 만들기, jpg pdf 변환, png pdf, 여러 이미지 한 pdf, images to pdf, jpg to pdf, convert images to pdf">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/images-to-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/images-to-pdf.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/images-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/images-to-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="이미지를 PDF로 — 사진 여러 장을 하나의 PDF로 (무료)">
+<meta property="og:description" content="JPG·PNG·WebP 사진 여러 장을 순서대로 정렬해 A4 또는 원본 크기 PDF 하나로 묶습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/images-to-pdf.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이미지 → PDF 변환 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지를 PDF로 — 사진 여러 장을 하나의 PDF로 (무료)">
+<meta name="twitter:description" content="JPG·PNG·WebP 사진 여러 장을 순서대로 정렬해 A4 또는 원본 크기 PDF 하나로 묶습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="이미지 → PDF 변환 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/images-to-pdf.html#app",
+      "name": "이미지 → PDF 변환 (Images to PDF)",
+      "url": "https://ohs575-lab.github.io/tools/images-to-pdf.html",
+      "description": "여러 장의 JPG, PNG, WebP 이미지 순서를 조정해 A4 또는 원본 크기의 하나의 PDF로 합치는 무료 도구. 브라우저에서만 처리되며 서버 업로드가 없습니다.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Combine multiple images into one PDF",
+        "Reorder images before export",
+        "A4 portrait, A4 landscape, auto orientation or original size",
+        "No server upload"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "이미지 → PDF 변환", "item": "https://ohs575-lab.github.io/tools/images-to-pdf.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이미지 순서는 어떻게 바꾸나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "목록의 각 이미지 오른쪽에 있는 위(↑)·아래(↓) 버튼으로 순서를 바꿀 수 있습니다. 순서는 PDF 페이지 순서와 같습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "A4와 원본 크기는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A4는 이미지를 여백과 함께 A4 한 페이지에 맞춰 배치합니다. 원본 크기는 이미지 픽셀을 96 DPI 기준(1px = 0.75pt)으로 페이지 크기로 사용합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 이미지 형식을 지원하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "JPG, PNG, WebP, GIF, BMP, AVIF를 지원합니다. PNG는 투명 배경이 유지되고 나머지는 흰색 배경으로 PDF에 들어갑니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. PDF 생성은 pdf-lib 라이브러리로 사용자 브라우저 메모리 안에서만 이루어지며 파일은 서버로 전송되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">이미지를 PDF로 — 사진 여러 장을 하나의 PDF로</span> <span lang="en">Images to PDF — many photos, one PDF</span></h1>
+      <p class="lede">
+        <span lang="ko">JPG·PNG·WebP 이미지를 원하는 순서대로 정렬한 뒤 A4 또는 원본 크기로 하나의 PDF 문서를 만드세요. 스마트폰 사진, 스캔 이미지, 서류 사진을 제출용 PDF로 묶을 때 편리합니다.</span>
+        <span lang="en">Sort your JPG, PNG or WebP images in the order you want, pick A4 or original size, and get a single PDF document. Perfect for turning phone photos and scans into a submit-ready PDF.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">서버 업로드 없음</span><span lang="en">No server upload</span></li>
+        <li><span lang="ko">순서 조정 · A4 / 원본 크기</span><span lang="en">Reorder · A4 / original size</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" data-aria-ko="이미지 파일 선택 또는 끌어다 놓기" data-aria-en="Choose or drop image files">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 15.1"/></svg>
+        <div class="dropzone-title"><span lang="ko">PDF로 묶을 이미지를 끌어다 놓거나 클릭해서 선택</span><span lang="en">Drop images to combine or click to choose</span></div>
+        <div class="dropzone-sub"><span lang="ko">JPG · PNG · WebP · GIF · BMP · AVIF — 여러 장 한 번에 선택 가능</span><span lang="en">JPG · PNG · WebP · GIF · BMP · AVIF — you can select several at once</span></div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" accept="image/*" multiple data-aria-ko="이미지 파일 선택" data-aria-en="Choose image files">
+
+      <div class="options">
+        <div class="field">
+          <label for="pageSize"><span lang="ko">페이지 크기</span><span lang="en">Page size</span></label>
+          <select id="pageSize">
+            <option value="a4-portrait" data-ko="A4 세로 (기본)" data-en="A4 portrait (default)">A4 세로 (기본)</option>
+            <option value="a4-landscape" data-ko="A4 가로" data-en="A4 landscape">A4 가로</option>
+            <option value="a4-auto" data-ko="A4 자동 방향 (이미지에 맞춤)" data-en="A4 auto orientation (match image)">A4 자동 방향 (이미지에 맞춤)</option>
+            <option value="original" data-ko="원본 크기 (이미지 픽셀 그대로 · 96 DPI)" data-en="Original size (image pixels at 96 DPI)">원본 크기 (이미지 픽셀 그대로 · 96 DPI)</option>
+          </select>
+          <p class="hint"><span lang="ko">A4는 이미지를 여백 안에 비율을 유지하며 한 페이지에 맞춥니다. 원본 크기는 1px을 0.75pt로 계산합니다.</span><span lang="en">A4 fits each image on one page without changing its aspect ratio. Original size uses 0.75pt per pixel (96 DPI).</span></p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="sortBtn" disabled><span lang="ko">이름순 정렬</span><span lang="en">Sort by name</span></button>
+          <button type="button" class="btn btn-secondary" id="clearBtn" disabled><span lang="ko">모두 지우기</span><span lang="en">Clear all</span></button>
+          <button type="button" class="btn btn-primary" id="makeBtn" disabled><span lang="ko">PDF 만들기</span><span lang="en">Create PDF</span></button>
+        </div>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="emptyMsg"><span lang="ko">아직 이미지가 없습니다. 위 영역에 끌어다 놓거나 클릭해서 선택하세요. 추가한 순서대로 PDF 페이지가 만들어지며, 위(↑)·아래(↓) 버튼으로 순서를 바꿀 수 있습니다.</span><span lang="en">No images yet. Drop them above or click to choose. Pages follow the order you add; use the ↑ and ↓ buttons to reorder.</span></p>
+      <div class="result-box" id="resultBox" hidden>
+        <span class="result-text" id="resultText"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="redownloadBtn"><span lang="ko">다시 다운로드</span><span lang="en">Download again</span></button>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (하단) =========================================================
+      상단과 같은 방식으로 승인 후 주석을 해제하세요.
+
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">PDF로 묶을 이미지를 끌어다 놓거나 클릭해서 선택합니다. 여러 장을 추가하면 추가한 순서대로 페이지가 됩니다.</li>
+          <li lang="ko">목록 오른쪽의 ↑ ↓ 버튼으로 순서를 바꾸고, 불필요한 이미지는 ✕로 뺍니다. '이름순 정렬'로 파일명 순서로 한 번에 정리할 수도 있습니다.</li>
+          <li lang="ko">페이지 크기를 고릅니다. 보통은 'A4 세로', 세로 사진이 많으면 'A4 자동 방향'이 편합니다.</li>
+          <li lang="ko">'PDF 만들기'를 누르면 PDF가 자동으로 다운로드됩니다. 완성된 페이지 수와 용량도 함께 표시됩니다.</li>
+          <li lang="en">Drop or choose the images to combine. They become pages in the order you add them.</li>
+          <li lang="en">Use the ↑ ↓ buttons to reorder and ✕ to remove an image, or click 'Sort by name' to arrange by filename.</li>
+          <li lang="en">Choose the page size — A4 portrait for most cases, or A4 auto orientation for mixed photos.</li>
+          <li lang="en">Click 'Create PDF' and the PDF downloads automatically, with page count and size shown.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>신분증·통장·영수증 사진 여러 장을 한 개의 제출용 PDF로 만들 때</li>
+          <li>스마트폰으로 찍은 문서 사진을 A4 PDF로 정리할 때</li>
+          <li>발표 자료 이미지를 순서대로 묶어 PDF 핸드아웃을 만들 때</li>
+          <li>스캔 앱이 없어도 브라우저만으로 스캔 PDF를 만들고 싶을 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Turning several photos of documents or receipts into one PDF for submission</li>
+          <li>Organising phone photos of paperwork into an A4 PDF</li>
+          <li>Making a PDF handout from slide images in order</li>
+          <li>Creating a scan-style PDF without installing a scanner app</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">이미지 순서는 어떻게 바꾸나요?</span><span lang="en">How do I change the page order?</span></summary>
+          <p lang="ko">목록의 각 이미지 오른쪽에 있는 위(↑)·아래(↓) 버튼으로 순서를 바꿀 수 있습니다. 순서는 PDF 페이지 순서와 같습니다.</p>
+          <p lang="en">Use the ↑ and ↓ buttons on the right of each image. The list order is the PDF page order.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">A4와 원본 크기는 어떻게 다른가요?</span><span lang="en">What is the difference between A4 and original size?</span></summary>
+          <p lang="ko">A4는 이미지를 여백과 함께 A4 한 페이지에 맞춰 배치합니다. 원본 크기는 이미지 픽셀을 96 DPI 기준(1px = 0.75pt)으로 페이지 크기로 사용합니다.</p>
+          <p lang="en">A4 places each image on one A4 page with a margin. Original size uses the image pixels at 96 DPI (1px = 0.75pt) as the page size.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">어떤 이미지 형식을 지원하나요?</span><span lang="en">Which image formats are supported?</span></summary>
+          <p lang="ko">JPG, PNG, WebP, GIF, BMP, AVIF를 지원합니다. PNG는 투명 배경이 유지되고 나머지는 흰색 배경으로 PDF에 들어갑니다.</p>
+          <p lang="en">JPG, PNG, WebP, GIF, BMP and AVIF. PNG keeps transparency; the others are placed on a white background.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">파일이 서버로 업로드되나요?</span><span lang="en">Are my files uploaded?</span></summary>
+          <p lang="ko">아니요. PDF 생성은 pdf-lib 라이브러리로 사용자 브라우저 메모리 안에서만 이루어지며 파일은 서버로 전송되지 않습니다.</p>
+          <p lang="en">No. The PDF is built with the pdf-lib library entirely inside your browser's memory; files are never sent to a server.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./merge-pdf.html"><strong><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></strong><span><span lang="ko">여러 PDF를 하나로 병합</span><span lang="en">Combine PDF files</span></span></a>
+          <a href="./split-pdf.html"><strong><span lang="ko">PDF 분할</span><span lang="en">Split PDF</span></strong><span><span lang="ko">페이지 추출·삭제·ZIP</span><span lang="en">Extract, delete, ZIP</span></span></a>
+          <a href="./image-compressor.html"><strong><span lang="ko">이미지 압축</span><span lang="en">Image Compressor</span></strong><span><span lang="ko">사진 용량 줄이기</span><span lang="en">Shrink photo size</span></span></a>
+          <a href="./rotate-pdf.html"><strong><span lang="ko">PDF 회전</span><span lang="en">Rotate PDF</span></strong><span><span lang="ko">90°·180°·270° 회전</span><span lang="en">Rotate pages 90/180/270°</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All file processing happens in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+      <a href="./en/images-to-pdf.html">English</a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/images-to-pdf.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

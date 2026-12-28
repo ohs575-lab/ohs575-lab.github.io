@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 분할 — 페이지 추출·삭제·개별 PDF (무료, 업로드 없음)</title>
+<meta name="description" content="PDF에서 원하는 페이지만 추출하거나 삭제하고, 모든 페이지를 개별 PDF로 나눠 ZIP으로 받습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="pdf 분할, pdf 페이지 추출, pdf 페이지 삭제, pdf 나누기, pdf 페이지별 저장, pdf split, extract pdf pages, delete pdf pages, split pdf zip">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/split-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/split-pdf.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/split-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/split-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="PDF 분할 — 페이지 추출·삭제·개별 PDF (무료, 업로드 없음)">
+<meta property="og:description" content="PDF에서 원하는 페이지만 추출하거나 삭제하고, 모든 페이지를 개별 PDF로 나눠 ZIP으로 받습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/split-pdf.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF 분할 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 분할 — 페이지 추출·삭제·개별 PDF (무료, 업로드 없음)">
+<meta name="twitter:description" content="PDF에서 원하는 페이지만 추출하거나 삭제하고, 모든 페이지를 개별 PDF로 나눠 ZIP으로 받습니다. 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="PDF 분할 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/split-pdf.html#app",
+      "name": "PDF 분할 (Split PDF)",
+      "url": "https://ohs575-lab.github.io/tools/split-pdf.html",
+      "description": "PDF에서 특정 페이지를 추출하거나 삭제하고, 모든 페이지를 개별 PDF로 나눠 ZIP으로 다운로드하는 무료 도구. 파일은 서버로 전송되지 않습니다.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Extract selected pages into a new PDF",
+        "Delete selected pages from a PDF",
+        "Split every page into a separate PDF and download as ZIP",
+        "Page range input such as 1-3, 5 or clickable page chips",
+        "No server upload"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "PDF 분할", "item": "https://ohs575-lab.github.io/tools/split-pdf.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "PDF 페이지를 추출하면 페이지 순서는 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "선택한 페이지를 원본 페이지 번호 오름차순으로 새 PDF에 담습니다. 예를 들어 1-3, 5를 선택하면 1·2·3·5페이지 순서로 새 PDF가 만들어집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "페이지별 개별 PDF ZIP은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원본 PDF의 모든 페이지를 각각 한 페이지짜리 PDF로 나눠 하나의 ZIP 파일에 담아 다운로드합니다. 각 파일은 원본이름-p1.pdf, 원본이름-p2.pdf 같은 이름으로 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "페이지 범위는 어떻게 입력하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1-3, 5처럼 쉼표와 하이픈으로 입력하거나, 페이지 번호 버튼을 눌러 직접 선택하거나 해제할 수 있습니다. 범위 입력과 버튼 선택은 서로 동기화됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF도 나눌 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "암호로 보호된 PDF는 열 수 없습니다. 암호를 해제한 뒤 다시 시도해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 분할은 pdf-lib 라이브러리로 브라우저 메모리 안에서만 이루어지며 PDF 파일은 서버로 전송되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">PDF 분할 — 페이지 추출 · 삭제 · 개별 PDF</span> <span lang="en">Split PDF — extract, delete or split pages</span></h1>
+      <p class="lede">
+        <span lang="ko">PDF를 불러와 원하는 페이지를 범위(예: 1-3, 5)나 페이지 번호 버튼으로 고른 뒤, 새 PDF로 추출하거나 선택한 페이지를 삭제하세요. 모든 페이지를 하나씩 개별 PDF로 나눠 ZIP으로 받을 수도 있습니다. 파일은 브라우저 안에서만 처리됩니다.</span>
+        <span lang="en">Load a PDF, choose pages by range (e.g. 1-3, 5) or by clicking page numbers, then extract them into a new PDF or delete them. You can also split every page into its own PDF and download them as a ZIP. Everything runs in your browser.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">서버 업로드 없음</span><span lang="en">No server upload</span></li>
+        <li><span lang="ko">범위 입력 · 페이지 선택</span><span lang="en">Range input · page chips</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" data-aria-ko="PDF 파일 선택 또는 끌어다 놓기" data-aria-en="Choose or drop a PDF file">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 15.1"/></svg>
+        <div class="dropzone-title"><span lang="ko">분할할 PDF를 끌어다 놓거나 클릭해서 선택</span><span lang="en">Drop a PDF to split or click to choose</span></div>
+        <div class="dropzone-sub"><span lang="ko">PDF 1개 · 암호가 걸린 PDF는 열 수 없습니다</span><span lang="en">One PDF file · password-protected PDFs cannot be opened</span></div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" accept="application/pdf,.pdf" data-aria-ko="PDF 파일 선택" data-aria-en="Choose a PDF file">
+
+      <div id="fileArea" hidden>
+        <div class="toolbar">
+          <div class="summary" id="summary"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="clearBtn"><span lang="ko">다른 PDF 선택</span><span lang="en">Choose another PDF</span></button>
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="field span-2">
+            <label for="rangeInput"><span lang="ko">페이지 범위 입력 (예: 1-3, 5)</span><span lang="en">Page range (e.g. 1-3, 5)</span></label>
+            <input type="text" id="rangeInput" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1-3, 5" data-aria-ko="페이지 범위" data-aria-en="Page range">
+            <p class="hint" id="rangeMsg"></p>
+          </div>
+          <div class="field">
+            <span class="field-label"><span lang="ko">선택한 페이지로 할 작업</span><span lang="en">Action for selected pages</span></span>
+            <div class="seg" role="radiogroup" aria-label="선택 페이지 작업">
+              <label><input type="radio" name="splitMode" value="extract" checked><span><span lang="ko">추출</span><span lang="en">Extract</span></span></label>
+              <label><input type="radio" name="splitMode" value="remove"><span><span lang="ko">삭제</span><span lang="en">Delete</span></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="summary" id="selSummary" aria-live="polite"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="selAllBtn"><span lang="ko">전체 선택</span><span lang="en">Select all</span></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="selNoneBtn"><span lang="ko">선택 해제</span><span lang="en">Clear selection</span></button>
+            <button type="button" class="btn btn-secondary" id="splitZipBtn"><span lang="ko">페이지별 개별 PDF ZIP</span><span lang="en">One PDF per page (ZIP)</span></button>
+            <button type="button" class="btn btn-primary" id="splitBtn"><span lang="ko">선택 페이지 추출 PDF</span><span lang="en">Extract selected pages → PDF</span></button>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" role="group" data-aria-ko="페이지 선택" data-aria-en="Select pages"></div>
+        <p class="hint"><span lang="ko">페이지 번호를 눌러 선택·해제할 수 있습니다. 범위 입력과 자동으로 맞춰집니다.</span><span lang="en">Click page numbers to toggle them; the range field stays in sync.</span></p>
+      </div>
+
+      <div class="result-box" id="resultBox" hidden>
+        <span class="result-text" id="resultText"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="redownloadBtn"><span lang="ko">다시 다운로드</span><span lang="en">Download again</span></button>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">분할할 PDF를 끌어다 놓거나 클릭해서 선택합니다. 전체 페이지 수가 표시되고 모든 페이지가 선택된 상태로 시작합니다.</li>
+          <li lang="ko">페이지 범위 칸에 <code>1-3, 5</code>처럼 입력하거나 페이지 번호 버튼을 눌러 추출·삭제할 페이지를 고릅니다.</li>
+          <li lang="ko">'추출'을 고른 뒤 '선택 페이지 추출 PDF'를 누르면 선택한 페이지로 새 PDF가 다운로드됩니다. '삭제'를 고르면 선택한 페이지를 뺀 PDF가 만들어집니다.</li>
+          <li lang="ko">'페이지별 개별 PDF ZIP'을 누르면 모든 페이지가 한 장짜리 PDF로 나뉘어 ZIP으로 저장됩니다.</li>
+          <li lang="en">Drop or choose a PDF. Its page count appears and every page starts selected.</li>
+          <li lang="en">Type a range such as <code>1-3, 5</code> or click page numbers to choose the pages to extract or delete.</li>
+          <li lang="en">With 'Extract' chosen, press 'Extract selected pages → PDF'. With 'Delete', the PDF is rebuilt without the selected pages.</li>
+          <li lang="en">Press 'One PDF per page (ZIP)' to split every page into a single-page PDF and download a ZIP.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>긴 계약서·보고서에서 필요한 페이지만 뽑아 제출할 때</li>
+          <li>스캔본에서 빈 페이지나 잘못 스캔된 페이지를 삭제할 때</li>
+          <li>증빙자료 PDF를 페이지별로 나눠 각각 첨부해야 할 때</li>
+          <li>온라인 분할 사이트에 민감한 서류를 올리기 꺼려질 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Extracting only the needed pages from a long contract or report</li>
+          <li>Removing blank or mis-scanned pages from a scan</li>
+          <li>Splitting a PDF into single-page files to attach one by one</li>
+          <li>When you would rather not upload sensitive documents to a random website</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">PDF 페이지를 추출하면 페이지 순서는 어떻게 되나요?</span><span lang="en">In what order are extracted pages placed?</span></summary>
+          <p lang="ko">선택한 페이지를 원본 페이지 번호 오름차순으로 새 PDF에 담습니다. 예를 들어 1-3, 5를 선택하면 1·2·3·5페이지 순서로 새 PDF가 만들어집니다.</p>
+          <p lang="en">Selected pages are placed in ascending page order. Choosing 1-3, 5 produces a PDF with pages 1, 2, 3 and 5.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">페이지별 개별 PDF ZIP은 무엇인가요?</span><span lang="en">What does 'One PDF per page (ZIP)' do?</span></summary>
+          <p lang="ko">원본 PDF의 모든 페이지를 각각 한 페이지짜리 PDF로 나눠 하나의 ZIP 파일에 담아 다운로드합니다. 각 파일은 원본이름-p1.pdf, 원본이름-p2.pdf 같은 이름으로 저장됩니다.</p>
+          <p lang="en">Every page of the PDF becomes a single-page PDF inside one ZIP, named like document-p1.pdf, document-p2.pdf.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">페이지 범위는 어떻게 입력하나요?</span><span lang="en">How do I enter a page range?</span></summary>
+          <p lang="ko">1-3, 5처럼 쉼표와 하이픈으로 입력하거나, 페이지 번호 버튼을 눌러 직접 선택하거나 해제할 수 있습니다. 범위 입력과 버튼 선택은 서로 동기화됩니다.</p>
+          <p lang="en">Use commas and hyphens like 1-3, 5, or click the page number buttons. The range field and the buttons stay in sync.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">암호가 걸린 PDF도 나눌 수 있나요?</span><span lang="en">Can I split a password-protected PDF?</span></summary>
+          <p lang="ko">암호로 보호된 PDF는 열 수 없습니다. 암호를 해제한 뒤 다시 시도해 주세요.</p>
+          <p lang="en">Password-protected PDFs cannot be opened. Remove the password and try again.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">파일이 서버로 업로드되나요?</span><span lang="en">Are my PDFs uploaded?</span></summary>
+          <p lang="ko">아니요. 분할은 pdf-lib 라이브러리로 브라우저 메모리 안에서만 이루어지며 PDF 파일은 서버로 전송되지 않습니다.</p>
+          <p lang="en">No. Splitting runs with pdf-lib inside your browser's memory; the PDF never leaves your device.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./merge-pdf.html"><strong><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></strong><span><span lang="ko">여러 PDF를 하나로 병합</span><span lang="en">Combine PDF files</span></span></a>
+          <a href="./rotate-pdf.html"><strong><span lang="ko">PDF 회전</span><span lang="en">Rotate PDF</span></strong><span><span lang="ko">90°·180°·270° 회전</span><span lang="en">Rotate pages 90/180/270°</span></span></a>
+          <a href="./images-to-pdf.html"><strong><span lang="ko">이미지 → PDF</span><span lang="en">Images to PDF</span></strong><span><span lang="ko">여러 장을 하나의 PDF로</span><span lang="en">Many images, one PDF</span></span></a>
+          <a href="./id-photo-resizer.html"><strong><span lang="ko">여권·증명사진 리사이즈</span><span lang="en">ID Photo Resizer</span></strong><span><span lang="ko">3.5×4.5cm·3×4cm 규격</span><span lang="en">Passport &amp; ID sizes</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All file processing happens in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+      <a href="./en/split-pdf.html">English</a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/split-pdf.js?v=3" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

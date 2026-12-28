@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split PDF — Extract, Delete or Split Pages (Free, No Upload)</title>
+<meta name="description" content="Extract or delete pages from a PDF by range (e.g. 1-3, 5), or split every page into its own PDF and download a ZIP. 100% in your browser, no upload.">
+<meta name="keywords" content="split pdf, extract pdf pages, delete pdf pages, separate pdf pages, pdf splitter, split pdf into single pages, no upload">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/split-pdf.html"><link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/split-pdf.html"><link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/split-pdf.html"><link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/split-pdf.html"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Split PDF — Extract, Delete or Split Pages (Free, No Upload)">
+<meta property="og:description" content="Extract or delete pages from a PDF by range (e.g. 1-3, 5), or split every page into its own PDF and download a ZIP. 100% in your browser, no upload.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/split-pdf.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Split PDF — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Split PDF — Extract, Delete or Split Pages (Free, No Upload)">
+<meta name="twitter:description" content="Extract or delete pages from a PDF by range (e.g. 1-3, 5), or split every page into its own PDF and download a ZIP. 100% in your browser, no upload.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="Split PDF — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/en/split-pdf.html#app",
+      "name": "Split PDF",
+      "url": "https://ohs575-lab.github.io/tools/en/split-pdf.html",
+      "description": "Extract or delete pages from a PDF by range (e.g. 1-3, 5) or by page buttons, or split every page into its own PDF and download a ZIP. 100% in your browser, no upload.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Extract selected pages into a new PDF",
+        "Delete selected pages from a PDF",
+        "Split every page into a separate PDF and download as ZIP",
+        "Page range input such as 1-3, 5 or clickable page chips",
+        "No server upload"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "ohs575-lab",
+        "url": "https://ohs575-lab.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ohs575-lab.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Web Tools",
+          "item": "https://ohs575-lab.github.io/tools/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Split PDF",
+          "item": "https://ohs575-lab.github.io/tools/en/split-pdf.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "In what order are extracted pages placed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selected pages are placed in ascending page order. Choosing 1-3, 5 produces a PDF with pages 1, 2, 3 and 5."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 'One PDF per page (ZIP)' do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every page of the PDF becomes a single-page PDF inside one ZIP, named like document-p1.pdf, document-p2.pdf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I enter a page range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use commas and hyphens like 1-3, 5, or click the page number buttons. The range field and the buttons stay in sync."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I split a password-protected PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Password-protected PDFs cannot be opened. Remove the password and try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my PDFs uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Splitting runs with pdf-lib inside your browser's memory; the PDF never leaves your device."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script></head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span>Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span>Compress</span></a>
+      <a href="./merge-pdf.html"><span>Merge PDF</span></a>
+      <a href="../salary-calculator.html?lang=en"><span>Take-home Pay</span></a>
+      <a href="../character-counter.html?lang=en"><span>Char Count</span></a>
+      <a href="./qr-generator.html"><span>QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current">EN</span><a href="../split-pdf.html" hreflang="ko" title="View this page in Korean">한국어</a></div></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span>Split PDF — extract, delete or split pages</span></h1>
+      <p class="lede">
+        <span>Load a PDF, choose pages by range (e.g. 1-3, 5) or by clicking page numbers, then extract them into a new PDF or delete them. You can also split every page into its own PDF and download them as a ZIP. Everything runs in your browser.</span>
+      </p>
+      <ul class="badges">
+        <li><span>No server upload</span></li>
+        <li><span>Range input · page chips</span></li>
+        <li><span>Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <section class="card tool-card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose or drop a PDF file">
+        <svg class="dropzone-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 15.1"></path></svg>
+        <div class="dropzone-title"><span>Drop a PDF to split or click to choose</span></div>
+        <div class="dropzone-sub"><span>One PDF file · password-protected PDFs cannot be opened</span></div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" accept="application/pdf,.pdf" aria-label="Choose a PDF file">
+
+      <div id="fileArea" hidden>
+        <div class="toolbar">
+          <div class="summary" id="summary"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="clearBtn"><span>Choose another PDF</span></button>
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="field span-2">
+            <label for="rangeInput"><span>Page range (e.g. 1-3, 5)</span></label>
+            <input type="text" id="rangeInput" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1-3, 5" aria-label="Page range">
+            <p class="hint" id="rangeMsg"></p>
+          </div>
+          <div class="field">
+            <span class="field-label"><span>Action for selected pages</span></span>
+            <div class="seg" role="radiogroup" aria-label="Selected page action">
+              <label><input type="radio" name="splitMode" value="extract" checked><span><span>Extract</span></span></label>
+              <label><input type="radio" name="splitMode" value="remove"><span><span>Delete</span></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="summary" id="selSummary" aria-live="polite"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="selAllBtn"><span>Select all</span></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="selNoneBtn"><span>Clear selection</span></button>
+            <button type="button" class="btn btn-secondary" id="splitZipBtn"><span>One PDF per page (ZIP)</span></button>
+            <button type="button" class="btn btn-primary" id="splitBtn"><span>Extract selected pages → PDF</span></button>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Select pages"></div>
+        <p class="hint"><span>Click page numbers to toggle them; the range field stays in sync.</span></p>
+      </div>
+
+      <div class="result-box" id="resultBox" hidden>
+        <span class="result-text" id="resultText"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="redownloadBtn"><span>Download again</span></button>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span>How to use</span></h2>
+        <ol class="steps">
+          <li>Drop or choose a PDF. Its page count appears and every page starts selected.</li>
+          <li>Type a range such as <code>1-3, 5</code> or click page numbers to choose the pages to extract or delete.</li>
+          <li>With 'Extract' chosen, press 'Extract selected pages → PDF'. With 'Delete', the PDF is rebuilt without the selected pages.</li>
+          <li>Press 'One PDF per page (ZIP)' to split every page into a single-page PDF and download a ZIP.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span>When it helps</span></h2>
+        <ul>
+          <li>Extracting only the needed pages from a long contract or report</li>
+          <li>Removing blank or mis-scanned pages from a scan</li>
+          <li>Splitting a PDF into single-page files to attach one by one</li>
+          <li>When you would rather not upload sensitive documents to a random website</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span>Frequently asked questions</span></h2>
+        <details>
+          <summary><span>In what order are extracted pages placed?</span></summary>
+          <p>Selected pages are placed in ascending page order. Choosing 1-3, 5 produces a PDF with pages 1, 2, 3 and 5.</p>
+        </details>
+        <details>
+          <summary><span>What does 'One PDF per page (ZIP)' do?</span></summary>
+          <p>Every page of the PDF becomes a single-page PDF inside one ZIP, named like document-p1.pdf, document-p2.pdf.</p>
+        </details>
+        <details>
+          <summary><span>How do I enter a page range?</span></summary>
+          <p>Use commas and hyphens like 1-3, 5, or click the page number buttons. The range field and the buttons stay in sync.</p>
+        </details>
+        <details>
+          <summary><span>Can I split a password-protected PDF?</span></summary>
+          <p>Password-protected PDFs cannot be opened. Remove the password and try again.</p>
+        </details>
+        <details>
+          <summary><span>Are my PDFs uploaded?</span></summary>
+          <p>No. Splitting runs with pdf-lib inside your browser's memory; the PDF never leaves your device.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span>Other tools</span></h2>
+        <div class="related">
+          <a href="./merge-pdf.html"><strong><span>Merge PDF</span></strong><span><span>Combine PDF files</span></span></a>
+          <a href="./rotate-pdf.html"><strong><span>Rotate PDF</span></strong><span><span>Rotate pages 90/180/270°</span></span></a>
+          <a href="./images-to-pdf.html"><strong><span>Images to PDF</span></strong><span><span>Many images, one PDF</span></span></a>
+          <a href="./id-photo-resizer.html"><strong><span>ID Photo Resizer</span></strong><span><span>Passport &amp; ID sizes</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>All file processing happens in your browser only.</span>
+    <div class="footer-links"><a href="./">All tools</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a><a href="../split-pdf.html" hreflang="ko">한국어</a></div></div>
+</footer>
+<script src="../assets/app.js?v=4" defer></script>
+<script src="../assets/split-pdf.js?v=3" defer></script>
+<script src="../assets/hub-ux.js?v=1" defer></script></body>
+</html>

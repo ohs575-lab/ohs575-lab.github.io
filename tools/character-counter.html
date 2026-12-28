@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기·바이트 계산기 — 자소서·NEIS (무료)</title>
+<meta name="description" content="붙여 넣으면 공백 포함·제외 글자수, 단어·줄·문단 수, EUC-KR(한글 2바이트·자소서·NEIS)과 UTF-8 바이트를 실시간 계산합니다. 무료·서버 업로드 없음.">
+<meta name="keywords" content="글자수 세기, 글자수 계산기, 바이트 계산기, 한글 2바이트, 자소서 글자수, NEIS 바이트, UTF-8 바이트, 공백 제외 글자수, character counter, word counter, euc-kr byte counter">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/character-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="글자수 세기·바이트 계산기 — 자소서·NEIS (무료)">
+<meta property="og:description" content="붙여 넣으면 공백 포함·제외 글자수, 단어·줄·문단 수, EUC-KR(한글 2바이트·자소서·NEIS)과 UTF-8 바이트를 실시간 계산합니다. 무료·서버 업로드 없음.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/character-counter.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글자수·바이트 세기 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수 세기·바이트 계산기 — 자소서·NEIS (무료)">
+<meta name="twitter:description" content="붙여 넣으면 공백 포함·제외 글자수, 단어·줄·문단 수, EUC-KR(한글 2바이트·자소서·NEIS)과 UTF-8 바이트를 실시간 계산합니다. 무료·서버 업로드 없음.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="글자수·바이트 세기 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=5">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/character-counter.html#app",
+      "name": "글자수·바이트 세기 (Character Counter)",
+      "url": "https://ohs575-lab.github.io/tools/character-counter.html",
+      "description": "공백 포함·제외 글자수, 단어 수, 줄 수, 문단 수, 읽기 시간, EUC-KR(한글 2바이트)과 UTF-8 바이트 수를 실시간으로 계산하는 무료 도구.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Characters with and without spaces",
+        "Word, line and paragraph counts",
+        "Estimated reading time",
+        "EUC-KR (Korean 2-byte) and UTF-8 byte counts",
+        "Tidy spaces, remove line breaks, copy, clear",
+        "Runs entirely in the browser"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "글자수·바이트 세기", "item": "https://ohs575-lab.github.io/tools/character-counter.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "한글이 2바이트로 계산되는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "EUC-KR(CP949) 인코딩에서 한글 한 글자가 2바이트를 차지하기 때문입니다. 자기소개서·입사지원 시스템과 NEIS(교육행정정보시스템) 등 국내 기관의 글자수 제한은 이 기준(한글 2바이트, 영문·숫자·공백 1바이트)을 많이 씁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "UTF-8 바이트와 EUC-KR 바이트는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "UTF-8에서 한글은 3바이트, 영문·숫자·공백은 1바이트입니다. 웹·모바일·이모지는 UTF-8 기준이므로 같은 텍스트라도 EUC-KR 기준보다 바이트 수가 커집니다. 이 도구는 두 값을 함께 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "글자수는 공백을 포함한 것인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공백 포함 글자수와 공백 제외 글자수를 모두 표시합니다. 자기소개서 등은 보통 공백을 포함해 세지만, 기관 안내를 확인해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 텍스트가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 실행되며 입력한 텍스트는 어디에도 전송되거나 저장되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html" aria-current="page"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">글자수·바이트 세기</span> <span lang="en">Character &amp; Byte Counter</span></h1>
+      <p class="lede">
+        <span lang="ko">자기소개서·지원서·공지문을 붙여 넣으면 공백 포함·제외 글자수, 단어 수, 줄·문단 수, 읽기 예상 시간, EUC-KR(한글 2바이트)과 UTF-8 바이트 수를 실시간으로 보여 줍니다.</span>
+        <span lang="en">Paste your text to see characters with and without spaces, words, lines, paragraphs, reading time and both EUC-KR (Korean 2-byte) and UTF-8 byte counts in real time.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">실시간 계산</span><span lang="en">Live counting</span></li>
+        <li><span lang="ko">EUC-KR · UTF-8 동시 표시</span><span lang="en">EUC-KR &amp; UTF-8 bytes</span></li>
+        <li><span lang="ko">서버 업로드 없음</span><span lang="en">No server upload</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="field">
+        <label for="textInput"><span lang="ko">텍스트 입력</span><span lang="en">Your text</span></label>
+        <textarea id="textInput" rows="12" autocomplete="off" spellcheck="false" data-ph-ko="여기에 글을 입력하거나 붙여 넣으세요. 입력하는 즉시 글자수와 바이트 수가 계산됩니다." data-ph-en="Type or paste your text here. Characters and bytes update as you type."></textarea>
+      </div>
+
+      <div class="inline-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="tidyBtn"><span lang="ko">공백 정리</span><span lang="en">Tidy spaces</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="noNewlineBtn"><span lang="ko">줄바꿈 제거</span><span lang="en">Remove line breaks</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copyBtn"><span lang="ko">복사</span><span lang="en">Copy</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearTextBtn"><span lang="ko">지우기</span><span lang="en">Clear</span></button>
+        <span class="small-muted" id="copyMsg" aria-live="polite"></span>
+      </div>
+
+      <div class="stat-grid" aria-live="polite">
+        <div class="stat highlight">
+          <div class="stat-label"><span lang="ko">공백 포함 글자수</span><span lang="en">Characters (with spaces)</span></div>
+          <div class="stat-value" id="statChars">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">공백 제외 글자수</span><span lang="en">Characters (no spaces)</span></div>
+          <div class="stat-value" id="statNoSpace">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">단어 수</span><span lang="en">Words</span></div>
+          <div class="stat-value" id="statWords">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">줄 수</span><span lang="en">Lines</span></div>
+          <div class="stat-value" id="statLines">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">문단 수 (빈 줄 구분)</span><span lang="en">Paragraphs (blank-line split)</span></div>
+          <div class="stat-value" id="statParas">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">읽기 예상 시간</span><span lang="en">Estimated reading time</span></div>
+          <div class="stat-value" id="statRead">0초</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">EUC-KR 바이트</span><span lang="en">EUC-KR bytes</span></div>
+          <div class="stat-value" id="statEuc">0바이트</div>
+          <div class="stat-sub" id="statEucSub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span lang="ko">UTF-8 바이트</span><span lang="en">UTF-8 bytes</span></div>
+          <div class="stat-value" id="statUtf8">0바이트</div>
+          <div class="stat-sub" id="statUtf8Sub"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">입력창에 글을 직접 쓰거나 붙여 넣습니다. 글자수·단어·줄·문단·바이트가 바로 갱신됩니다.</li>
+          <li lang="ko">지원서 글자수 제한이 있다면 '공백 포함 글자수' 또는 'EUC-KR 바이트'를 확인합니다.</li>
+          <li lang="ko">'공백 정리'는 연속 공백과 빈 줄을 줄이고, '줄바꿈 제거'는 줄바꿈을 공백으로 바꿉니다. '복사'로 정리된 텍스트를 복사할 수 있습니다.</li>
+          <li lang="en">Type or paste your text; characters, words, lines, paragraphs and bytes update instantly.</li>
+          <li lang="en">For forms with limits, check 'Characters (with spaces)' or the EUC-KR byte count.</li>
+          <li lang="en">'Tidy spaces' collapses repeated spaces and blank lines; 'Remove line breaks' joins lines. 'Copy' copies the text.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">글자수와 바이트 계산 기준</span><span lang="en">How characters and bytes are counted</span></h2>
+        <ul lang="ko">
+          <li><strong>글자수</strong> — 유니코드 코드 포인트 기준입니다. 한글·영문·숫자·공백은 1자, 이모지처럼 서로게이트 쌍으로 저장되는 문자도 1자로 셉니다.</li>
+          <li><strong>EUC-KR(한글 2바이트) 기준</strong> — ASCII(영문·숫자·공백·줄바꿈) 1바이트, 한글·한자·그 밖의 비ASCII 문자 2바이트. 자기소개서·입사지원 시스템·NEIS 등 국내 글자수 제한에서 널리 쓰는 방식입니다.</li>
+          <li><strong>UTF-8 기준</strong> — 실제 UTF-8 인코딩 바이트 수입니다. 한글 3바이트, 영문·숫자·공백 1바이트, 이모지 4바이트입니다.</li>
+          <li><strong>문단 수</strong> — 빈 줄(두 번 이상의 줄바꿈)로 구분한 덩어리 수입니다.</li>
+          <li><strong>읽기 시간</strong> — 한국어 1분에 약 500자(공백 제외) 읽는 속도로 계산한 참고치입니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Characters</strong> — counted by Unicode code points: Hangul, Latin letters, digits and spaces are 1 each, and an emoji counts as 1.</li>
+          <li><strong>EUC-KR (Korean 2-byte)</strong> — ASCII (Latin, digits, spaces, line breaks) 1 byte; Hangul, Hanja and other non-ASCII characters 2 bytes. Common in Korean application forms and school systems.</li>
+          <li><strong>UTF-8</strong> — actual encoded bytes: Hangul 3 bytes, ASCII 1 byte, emoji 4 bytes.</li>
+          <li><strong>Paragraphs</strong> — blocks separated by a blank line.</li>
+          <li><strong>Reading time</strong> — reference estimate at about 500 non-space characters per minute.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>자기소개서·지원서 글자수 제한(예: 1,000자, 2,000바이트)을 확인할 때</li>
+          <li>블로그·SNS·발표문의 분량과 읽기 시간을 가늠할 때</li>
+          <li>영문 문서의 단어 수를 확인할 때</li>
+          <li>복사한 글의 불필요한 공백·줄바꿈을 정리할 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Checking character or byte limits on application forms</li>
+          <li>Gauging the length and reading time of a blog post or script</li>
+          <li>Counting words in an English document</li>
+          <li>Cleaning up extra spaces and line breaks</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">한글이 2바이트로 계산되는 이유는 무엇인가요?</span><span lang="en">Why is a Korean character 2 bytes?</span></summary>
+          <p lang="ko">EUC-KR(CP949) 인코딩에서 한글 한 글자가 2바이트를 차지하기 때문입니다. 자기소개서·입사지원 시스템과 NEIS(교육행정정보시스템) 등 국내 기관의 글자수 제한은 이 기준(한글 2바이트, 영문·숫자·공백 1바이트)을 많이 씁니다.</p>
+          <p lang="en">In the EUC-KR (CP949) encoding each Hangul syllable takes 2 bytes. Korean application forms and school information systems often use this rule: Hangul 2 bytes, ASCII 1 byte.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">UTF-8 바이트와 EUC-KR 바이트는 어떻게 다른가요?</span><span lang="en">How do UTF-8 and EUC-KR bytes differ?</span></summary>
+          <p lang="ko">UTF-8에서 한글은 3바이트, 영문·숫자·공백은 1바이트입니다. 웹·모바일·이모지는 UTF-8 기준이므로 같은 텍스트라도 EUC-KR 기준보다 바이트 수가 커집니다. 이 도구는 두 값을 함께 보여 줍니다.</p>
+          <p lang="en">In UTF-8 Hangul takes 3 bytes while ASCII takes 1. Web and mobile limits usually follow UTF-8, so the same text takes more bytes than under EUC-KR. This tool shows both.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">글자수는 공백을 포함한 것인가요?</span><span lang="en">Do characters include spaces?</span></summary>
+          <p lang="ko">공백 포함 글자수와 공백 제외 글자수를 모두 표시합니다. 자기소개서 등은 보통 공백을 포함해 세지만, 기관 안내를 확인해 주세요.</p>
+          <p lang="en">Both counts are shown. Application forms usually count spaces, but check each organisation's guidance.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">입력한 텍스트가 서버로 전송되나요?</span><span lang="en">Is my text uploaded?</span></summary>
+          <p lang="ko">아니요. 모든 계산은 브라우저 안에서만 실행되며 입력한 텍스트는 어디에도 전송되거나 저장되지 않습니다.</p>
+          <p lang="en">No. Everything runs in your browser; the text is never sent or stored anywhere.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./qr-generator.html"><strong><span lang="ko">QR 코드 생성기</span><span lang="en">QR Code Generator</span></strong><span><span lang="ko">URL·텍스트·Wi-Fi·이메일</span><span lang="en">URL, text, Wi-Fi, email</span></span></a>
+          <a href="./date-calculator.html"><strong><span lang="ko">날짜·D-day 계산기</span><span lang="en">Date &amp; D-day Calculator</span></strong><span><span lang="ko">날짜 차이·만 나이·영업일</span><span lang="en">Date diff, age, business days</span></span></a>
+          <a href="./salary-calculator.html"><strong><span lang="ko">연봉·월급 실수령액 계산기</span><span lang="en">Take-Home Pay Calculator</span></strong><span><span lang="ko">2026년 4대보험·소득세</span><span lang="en">2026 deductions &amp; tax</span></span></a>
+          <a href="./merge-pdf.html"><strong><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></strong><span><span lang="ko">여러 PDF를 하나로 병합</span><span lang="en">Combine PDF files</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All calculations and file processing happen in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/character-counter.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

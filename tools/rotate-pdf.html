@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 회전 — 페이지 90°·180°·270° 돌리기 (무료)</title>
+<meta name="description" content="PDF 페이지를 시계 방향 90°·180°·270°로 회전해 새 PDF로 저장합니다. 전체 또는 지정 페이지만 회전하며, 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="pdf 회전, pdf 돌리기, pdf 방향 바꾸기, pdf 페이지 회전, rotate pdf, pdf rotate 90, pdf landscape portrait">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/rotate-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/rotate-pdf.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rotate-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/rotate-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="PDF 회전 — 페이지 90°·180°·270° 돌리기 (무료)">
+<meta property="og:description" content="PDF 페이지를 시계 방향 90°·180°·270°로 회전해 새 PDF로 저장합니다. 전체 또는 지정 페이지만 회전하며, 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/rotate-pdf.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF 회전 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 회전 — 페이지 90°·180°·270° 돌리기 (무료)">
+<meta name="twitter:description" content="PDF 페이지를 시계 방향 90°·180°·270°로 회전해 새 PDF로 저장합니다. 전체 또는 지정 페이지만 회전하며, 서버 업로드 없이 브라우저에서만 처리됩니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="PDF 회전 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/rotate-pdf.html#app",
+      "name": "PDF 회전 (Rotate PDF)",
+      "url": "https://ohs575-lab.github.io/tools/rotate-pdf.html",
+      "description": "PDF 전체 페이지 또는 지정한 페이지를 90°·180°·270° 회전해 새 PDF로 저장하는 무료 도구. 파일은 서버로 전송되지 않습니다.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Rotate all pages or a selected range",
+        "Rotate clockwise by 90°, 180° or 270°",
+        "Saves a new PDF without changing the original file",
+        "No server upload"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "PDF 회전", "item": "https://ohs575-lab.github.io/tools/rotate-pdf.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "PDF 회전은 시계 방향인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구의 90°·180°·270°는 시계 방향 기준입니다. 270°는 시계 방향으로 270°(반시계 90°)와 같습니다. 이미 회전된 페이지에 적용하면 기존 회전 각도에 더해집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "특정 페이지만 돌릴 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. '지정 페이지'를 고르고 1-3, 5처럼 범위를 입력하면 그 페이지에만 회전이 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "스캔한 PDF의 글자가 가로로 누워 있는데 고칠 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 스캔 방향이 잘못된 페이지를 90° 또는 270° 회전해 세로/가로 방향을 바로잡을 수 있습니다. 페이지 내용은 그대로 유지되고 보기 방향만 바뀝니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원본 파일이 바뀌거나 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 원본은 변경되지 않고 회전된 새 PDF가 다운로드됩니다. 처리는 pdf-lib로 브라우저 메모리 안에서만 이루어지며 서버로 전송되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">PDF 회전 — 페이지 방향 바로잡기</span> <span lang="en">Rotate PDF — turn pages the right way</span></h1>
+      <p class="lede">
+        <span lang="ko">PDF를 불러와 전체 페이지 또는 지정한 페이지만 시계 방향 90°·180°·270°로 회전한 뒤 새 PDF로 저장하세요. 글자가 옆으로 누운 스캔 문서의 방향을 고칠 때 유용합니다. 파일은 브라우저 안에서만 처리됩니다.</span>
+        <span lang="en">Load a PDF and rotate all pages or a chosen range clockwise by 90°, 180° or 270°, then save it as a new PDF. Handy for scans saved sideways. Everything runs in your browser.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">서버 업로드 없음</span><span lang="en">No server upload</span></li>
+        <li><span lang="ko">전체 · 지정 페이지</span><span lang="en">All pages or a range</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" data-aria-ko="PDF 파일 선택 또는 끌어다 놓기" data-aria-en="Choose or drop a PDF file">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 15.1"/></svg>
+        <div class="dropzone-title"><span lang="ko">회전할 PDF를 끌어다 놓거나 클릭해서 선택</span><span lang="en">Drop a PDF to rotate or click to choose</span></div>
+        <div class="dropzone-sub"><span lang="ko">PDF 1개 · 암호가 걸린 PDF는 열 수 없습니다</span><span lang="en">One PDF file · password-protected PDFs cannot be opened</span></div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" accept="application/pdf,.pdf" data-aria-ko="PDF 파일 선택" data-aria-en="Choose a PDF file">
+
+      <div id="fileArea" hidden>
+        <div class="toolbar">
+          <div class="summary" id="summary"></div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="clearBtn"><span lang="ko">다른 PDF 선택</span><span lang="en">Choose another PDF</span></button>
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="field">
+            <span class="field-label"><span lang="ko">회전 대상</span><span lang="en">Pages to rotate</span></span>
+            <div class="seg" role="radiogroup" aria-label="회전 대상">
+              <label><input type="radio" name="rotScope" value="all" checked><span><span lang="ko">전체 페이지</span><span lang="en">All pages</span></span></label>
+              <label><input type="radio" name="rotScope" value="range"><span><span lang="ko">지정 페이지</span><span lang="en">Selected</span></span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label"><span lang="ko">회전 각도 (시계 방향)</span><span lang="en">Angle (clockwise)</span></span>
+            <div class="seg" role="radiogroup" aria-label="회전 각도">
+              <label><input type="radio" name="rotAngle" value="90" checked><span>90°</span></label>
+              <label><input type="radio" name="rotAngle" value="180"><span>180°</span></label>
+              <label><input type="radio" name="rotAngle" value="270"><span>270°</span></label>
+            </div>
+          </div>
+          <div class="field span-2" id="rangeField" hidden>
+            <label for="rangeInput"><span lang="ko">페이지 범위 (예: 1-3, 5)</span><span lang="en">Page range (e.g. 1-3, 5)</span></label>
+            <input type="text" id="rangeInput" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1-3, 5">
+            <p class="hint" id="rangeMsg"></p>
+          </div>
+        </div>
+
+        <div class="inline-row">
+          <button type="button" class="btn btn-primary" id="rotateBtn"><span lang="ko">회전해서 새 PDF 받기</span><span lang="en">Rotate &amp; download PDF</span></button>
+        </div>
+      </div>
+
+      <div class="result-box" id="resultBox" hidden>
+        <span class="result-text" id="resultText"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="redownloadBtn"><span lang="ko">다시 다운로드</span><span lang="en">Download again</span></button>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">회전할 PDF를 끌어다 놓거나 클릭해서 선택합니다.</li>
+          <li lang="ko">회전 대상을 '전체 페이지' 또는 '지정 페이지'로 고릅니다. 지정 페이지라면 <code>1-3, 5</code>처럼 범위를 입력합니다.</li>
+          <li lang="ko">90°·180°·270°(시계 방향) 중 각도를 고르고 '회전해서 새 PDF 받기'를 누르면 새 PDF가 다운로드됩니다.</li>
+          <li lang="en">Drop or choose the PDF to rotate.</li>
+          <li lang="en">Choose 'All pages' or 'Selected' (then type a range like <code>1-3, 5</code>).</li>
+          <li lang="en">Pick 90°, 180° or 270° clockwise and press 'Rotate &amp; download PDF'.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>스캔한 PDF 페이지가 옆으로 누워 있을 때</li>
+          <li>가로·세로 방향이 섞인 문서의 일부 페이지만 돌릴 때</li>
+          <li>제출처에서 페이지 방향을 바로잡아 달라고 했을 때</li>
+          <li>인쇄했을 때 내용이 거꾸로 나오는 PDF를 고칠 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Scanned pages saved sideways</li>
+          <li>Rotating only some pages of a mixed-orientation document</li>
+          <li>Fixing page orientation as requested by a recipient</li>
+          <li>Correcting PDFs that print upside down</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">PDF 회전은 시계 방향인가요?</span><span lang="en">Is the rotation clockwise?</span></summary>
+          <p lang="ko">이 도구의 90°·180°·270°는 시계 방향 기준입니다. 270°는 시계 방향으로 270°(반시계 90°)와 같습니다. 이미 회전된 페이지에 적용하면 기존 회전 각도에 더해집니다.</p>
+          <p lang="en">Angles are clockwise. 270° clockwise equals 90° counter-clockwise. On a page that already has a rotation, the new angle is added to the existing one.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">특정 페이지만 돌릴 수 있나요?</span><span lang="en">Can I rotate just some pages?</span></summary>
+          <p lang="ko">네. '지정 페이지'를 고르고 1-3, 5처럼 범위를 입력하면 그 페이지에만 회전이 적용됩니다.</p>
+          <p lang="en">Yes. Choose 'Selected' and enter a range like 1-3, 5; only those pages are rotated.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">스캔한 PDF의 글자가 가로로 누워 있는데 고칠 수 있나요?</span><span lang="en">Can I fix a scan with sideways text?</span></summary>
+          <p lang="ko">네. 스캔 방향이 잘못된 페이지를 90° 또는 270° 회전해 세로/가로 방향을 바로잡을 수 있습니다. 페이지 내용은 그대로 유지되고 보기 방향만 바뀝니다.</p>
+          <p lang="en">Yes. Rotate the affected pages by 90° or 270° to correct orientation; the page content stays intact and only the viewing direction changes.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">원본 파일이 바뀌거나 서버로 업로드되나요?</span><span lang="en">Is my original changed or uploaded?</span></summary>
+          <p lang="ko">아니요. 원본은 변경되지 않고 회전된 새 PDF가 다운로드됩니다. 처리는 pdf-lib로 브라우저 메모리 안에서만 이루어지며 서버로 전송되지 않습니다.</p>
+          <p lang="en">No. Your original stays untouched and a rotated copy downloads. Processing uses pdf-lib inside your browser memory; nothing is uploaded.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./merge-pdf.html"><strong><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></strong><span><span lang="ko">여러 PDF를 하나로 병합</span><span lang="en">Combine PDF files</span></span></a>
+          <a href="./split-pdf.html"><strong><span lang="ko">PDF 분할</span><span lang="en">Split PDF</span></strong><span><span lang="ko">페이지 추출·삭제·ZIP</span><span lang="en">Extract, delete, ZIP</span></span></a>
+          <a href="./images-to-pdf.html"><strong><span lang="ko">이미지 → PDF</span><span lang="en">Images to PDF</span></strong><span><span lang="ko">여러 장을 하나의 PDF로</span><span lang="en">Many images, one PDF</span></span></a>
+          <a href="./image-compressor.html"><strong><span lang="ko">이미지 압축</span><span lang="en">Image Compressor</span></strong><span><span lang="ko">사진 용량 줄이기</span><span lang="en">Shrink photo size</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All file processing happens in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+      <a href="./en/rotate-pdf.html">English</a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/rotate-pdf.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

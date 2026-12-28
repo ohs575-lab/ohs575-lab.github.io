@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR 코드 생성기 — URL·Wi-Fi·이메일 (무료, 오프라인)</title>
+<meta name="description" content="URL, 텍스트, Wi-Fi 접속 정보, 이메일을 입력하면 QR 코드가 즉시 만들어집니다. 크기·색상·오류 정정 조절 후 PNG로 저장, 외부 서버 없이 브라우저에서 생성.">
+<meta name="keywords" content="qr 코드 생성기, qr 코드 만들기, qr코드 생성, wifi qr code, 와이파이 qr, url qr, 이메일 qr, qr code generator, 무료 qr 코드, qr png">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/qr-generator.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/qr-generator.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/qr-generator.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/qr-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="QR 코드 생성기 — URL·Wi-Fi·이메일 (무료, 오프라인)">
+<meta property="og:description" content="URL, 텍스트, Wi-Fi 접속 정보, 이메일을 입력하면 QR 코드가 즉시 만들어집니다. 크기·색상·오류 정정 조절 후 PNG로 저장, 외부 서버 없이 브라우저에서 생성.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/qr-generator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR 코드 생성기 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR 코드 생성기 — URL·Wi-Fi·이메일 (무료, 오프라인)">
+<meta name="twitter:description" content="URL, 텍스트, Wi-Fi 접속 정보, 이메일을 입력하면 QR 코드가 즉시 만들어집니다. 크기·색상·오류 정정 조절 후 PNG로 저장, 외부 서버 없이 브라우저에서 생성.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="QR 코드 생성기 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/qr-generator.html#app",
+      "name": "QR 코드 생성기 (QR Code Generator)",
+      "url": "https://ohs575-lab.github.io/tools/qr-generator.html",
+      "description": "URL, 텍스트, Wi-Fi, 이메일을 입력해 QR 코드를 만들고 크기·색상·오류 정정 수준을 조절해 PNG로 다운로드하는 무료 도구. 외부 서버 없이 브라우저에서 생성됩니다.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "QR code from URL or text",
+        "Wi-Fi network QR code (WPA/WEP/open, hidden SSID)",
+        "Email QR code with subject and body",
+        "Adjustable size, foreground and background colours",
+        "Error correction level L/M/Q/H",
+        "PNG download, generated locally with no CDN or upload"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "QR 코드 생성기", "item": "https://ohs575-lab.github.io/tools/qr-generator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 상업적으로도 사용할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 이 도구로 만든 QR 코드는 무료이며 인쇄물·명함·포스터·매장 안내 등에 자유롭게 사용할 수 있습니다. 만료되는 추적 링크를 거치지 않고 입력한 내용이 QR 코드에 그대로 담깁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "Wi-Fi QR 코드는 어떻게 동작하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네트워크 이름(SSID)과 비밀번호를 WIFI:T:WPA;S:이름;P:비밀번호;; 형식으로 담습니다. 스마트폰 카메라나 QR 스캐너로 찍으면 Wi-Fi 연결을 제안합니다. 비밀번호가 QR 코드에 그대로 들어가므로 공개된 장소에서는 주의하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "오류 정정 수준(L/M/Q/H)은 무엇을 고르면 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "오류 정정 수준이 높을수록 코드 일부가 가려지거나 훼손되어도 읽힙니다. 화면·인쇄물 기본에는 M(15%)을, 로고를 넣거나 훼손이 잦은 곳에는 Q(25%)·H(30%)를 권합니다. 다만 같은 내용은 더 큰 QR 코드가 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "인쇄할 때 QR 코드는 얼마나 크게 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 스캔 거리의 약 1/10 크기면 충분합니다. 명함에는 1.5cm 이상, 포스터·매장 안내는 3~5cm 이상을 권하며, 주변에 흰 여백(조용한 영역)을 최소 4모듈 이상 남기세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "인터넷 연결이 없어도 만들 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "페이지를 한 번 연 뒤에는 QR 생성 라이브러리가 사이트 안에 포함되어 있어 외부 CDN이나 서버 없이도 브라우저에서 바로 QR 코드가 만들어집니다. 입력한 내용은 어디에도 전송되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html" aria-current="page"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">QR 코드 생성기</span> <span lang="en">QR Code Generator</span></h1>
+      <p class="lede">
+        <span lang="ko">URL·텍스트·Wi-Fi 접속 정보·이메일 주소를 넣으면 QR 코드가 즉시 만들어집니다. 크기와 전경·배경색, 오류 정정 수준을 조절한 뒤 PNG로 다운로드하세요. 외부 서버나 CDN 없이 사이트 안의 순수 JavaScript로 브라우저에서만 생성됩니다.</span>
+        <span lang="en">Enter a URL, text, Wi-Fi credentials or an email address and a QR code appears instantly. Adjust size, foreground/background colours and error correction, then download PNG. It is generated locally by pure JavaScript bundled with this site — no CDN, no upload.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">외부 CDN 없음</span><span lang="en">No external CDN</span></li>
+        <li><span lang="ko">URL · Wi-Fi · 이메일</span><span lang="en">URL · Wi-Fi · Email</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="qr-layout">
+        <div>
+          <div class="tabbar" role="tablist" aria-label="QR 내용 종류">
+            <button type="button" role="tab" data-tab="text" aria-selected="true" id="tabText"><span lang="ko">URL · 텍스트</span><span lang="en">URL · Text</span></button>
+            <button type="button" role="tab" data-tab="wifi" aria-selected="false" id="tabWifi"><span lang="ko">Wi-Fi</span><span lang="en">Wi-Fi</span></button>
+            <button type="button" role="tab" data-tab="email" aria-selected="false" id="tabEmail"><span lang="ko">이메일</span><span lang="en">Email</span></button>
+          </div>
+
+          <div class="tab-panel" data-panel="text" role="tabpanel" aria-labelledby="tabText" style="margin-top:12px">
+            <div class="field">
+              <label for="qrText"><span lang="ko">URL 또는 텍스트</span><span lang="en">URL or text</span></label>
+              <textarea id="qrText" rows="4" style="min-height:96px" autocomplete="off" spellcheck="false" data-ph-ko="예: https://ohs575-lab.github.io/tools/ 또는 안내 문구" data-ph-en="e.g. https://ohs575-lab.github.io/tools/ or any message"></textarea>
+              <p class="hint"><span lang="ko">한글·이모지도 UTF-8로 담깁니다. 내용이 길수록 QR 코드가 촘촘해집니다.</span><span lang="en">Korean and emoji are encoded as UTF-8; longer text makes a denser code.</span></p>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="wifi" role="tabpanel" aria-labelledby="tabWifi" style="margin-top:12px" hidden>
+            <div class="options" style="margin-top:0">
+              <div class="field">
+                <label for="wifiSsid"><span lang="ko">네트워크 이름 (SSID)</span><span lang="en">Network name (SSID)</span></label>
+                <input type="text" id="wifiSsid" autocomplete="off" spellcheck="false" data-ph-ko="예: MyHomeWiFi" data-ph-en="e.g. MyHomeWiFi">
+              </div>
+              <div class="field">
+                <label for="wifiSec"><span lang="ko">보안 방식</span><span lang="en">Security</span></label>
+                <select id="wifiSec">
+                  <option value="WPA" data-ko="WPA / WPA2 / WPA3" data-en="WPA / WPA2 / WPA3" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP" data-ko="WEP" data-en="WEP">WEP</option>
+                  <option value="nopass" data-ko="없음 (개방)" data-en="None (open)">없음 (개방)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wifiPass"><span lang="ko">비밀번호</span><span lang="en">Password</span></label>
+                <input type="text" id="wifiPass" autocomplete="off" spellcheck="false" data-ph-ko="비밀번호" data-ph-en="Password">
+              </div>
+              <div class="field">
+                <span class="field-label"><span lang="ko">숨김 네트워크</span><span lang="en">Hidden network</span></span>
+                <label class="check-row"><input type="checkbox" id="wifiHidden"> <span lang="ko">SSID가 숨겨진 네트워크</span><span lang="en">SSID is not broadcast</span></label>
+              </div>
+            </div>
+            <p class="hint"><span lang="ko">비밀번호가 QR 코드 안에 그대로 들어갑니다. 손님이 있는 공개 장소에 붙일 때는 별도 안내를 권합니다.</span><span lang="en">The password is embedded in the QR code itself; take care when posting it in public.</span></p>
+          </div>
+
+          <div class="tab-panel" data-panel="email" role="tabpanel" aria-labelledby="tabEmail" style="margin-top:12px" hidden>
+            <div class="options" style="margin-top:0">
+              <div class="field span-2">
+                <label for="emailTo"><span lang="ko">받는 사람 이메일</span><span lang="en">Recipient email</span></label>
+                <input type="email" id="emailTo" autocomplete="off" spellcheck="false" data-ph-ko="예: hello@example.com" data-ph-en="e.g. hello@example.com">
+              </div>
+              <div class="field span-2">
+                <label for="emailSubject"><span lang="ko">제목 (선택)</span><span lang="en">Subject (optional)</span></label>
+                <input type="text" id="emailSubject" autocomplete="off" data-ph-ko="제목" data-ph-en="Subject">
+              </div>
+              <div class="field span-2">
+                <label for="emailBody"><span lang="ko">본문 (선택)</span><span lang="en">Body (optional)</span></label>
+                <textarea id="emailBody" rows="3" style="min-height:96px" data-ph-ko="본문 내용" data-ph-en="Message body"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="options">
+            <div class="field">
+              <label for="qrSize"><span lang="ko">출력 크기</span><span lang="en">Output size</span></label>
+              <div class="field-row">
+                <input type="range" id="qrSize" min="128" max="1024" step="32" value="320">
+                <span class="range-val" id="qrSizeVal">320px</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qrFg"><span lang="ko">전경색 (코드)</span><span lang="en">Foreground (code)</span></label>
+              <input type="color" id="qrFg" value="#000000">
+            </div>
+            <div class="field">
+              <label for="qrBg"><span lang="ko">배경색</span><span lang="en">Background</span></label>
+              <input type="color" id="qrBg" value="#ffffff">
+            </div>
+            <div class="field">
+              <label for="qrEcc"><span lang="ko">오류 정정 수준</span><span lang="en">Error correction</span></label>
+              <select id="qrEcc">
+                <option value="L">L (7%)</option>
+                <option value="M" selected>M (15%)</option>
+                <option value="Q">Q (25%)</option>
+                <option value="H">H (30%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-preview-box">
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="320" height="320" data-aria-ko="QR 코드 미리보기" data-aria-en="QR code preview"></canvas>
+          </div>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled><span lang="ko">PNG 다운로드</span><span lang="en">Download PNG</span></button>
+          <div class="small-muted" id="qrInfo" style="text-align:center"></div>
+          <div class="small-muted" id="qrPayload" style="text-align:center;word-break:break-all"></div>
+        </div>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">'URL · 텍스트', 'Wi-Fi', '이메일' 탭에서 QR 코드에 담을 내용을 입력합니다.</li>
+          <li lang="ko">출력 크기(128~1024px), 전경색·배경색, 오류 정정 수준(L·M·Q·H)을 조절합니다. 미리보기가 바로 바뀝니다.</li>
+          <li lang="ko">'PNG 다운로드'를 눌러 이미지 파일로 저장한 뒤 인쇄물·화면·명함에 넣습니다.</li>
+          <li lang="en">Enter the content in the 'URL · Text', 'Wi-Fi' or 'Email' tab.</li>
+          <li lang="en">Adjust size (128–1024 px), foreground/background colours and error correction (L/M/Q/H); the preview updates instantly.</li>
+          <li lang="en">Press 'Download PNG' and use the image on print, screens or business cards.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">QR 코드 활용 팁</span><span lang="en">Tips for using QR codes</span></h2>
+        <ul lang="ko">
+          <li><strong>여백</strong> — QR 코드 둘레에 흰색 여백(조용한 영역)을 4모듈 이상 남겨야 인식률이 좋습니다. 이 도구는 기본으로 여백을 포함해 그립니다.</li>
+          <li><strong>대비</strong> — 어두운 전경색과 밝은 배경색 조합을 쓰세요. 전경색이 배경색보다 밝으면 읽히지 않습니다.</li>
+          <li><strong>오류 정정</strong> — 기본 M(15%)으로 충분하고, 작게 인쇄하거나 훼손 가능성이 있으면 Q·H를 고르세요.</li>
+          <li><strong>인쇄 크기</strong> — 스캔 거리의 약 1/10 크기면 충분합니다(명함 1.5cm 이상, 포스터 3~5cm 이상).</li>
+          <li><strong>Wi-Fi</strong> — 손님용 Wi-Fi 안내에 붙이면 카메라로 찍어 바로 연결할 수 있습니다. 비밀번호 노출에 주의하세요.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Quiet zone</strong> — leave at least 4 modules of light margin around the code; this tool adds it automatically.</li>
+          <li><strong>Contrast</strong> — use a dark foreground on a light background; a lighter foreground than background will not scan.</li>
+          <li><strong>Error correction</strong> — M (15%) is fine for most uses; pick Q or H for small prints or wear-prone places.</li>
+          <li><strong>Print size</strong> — about 1/10 of the scanning distance (1.5 cm+ on business cards, 3–5 cm+ on posters).</li>
+          <li><strong>Wi-Fi</strong> — guests can scan and connect directly; remember the password is visible to anyone who scans.</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">무료로 상업적으로도 사용할 수 있나요?</span><span lang="en">Is it free for commercial use?</span></summary>
+          <p lang="ko">네. 이 도구로 만든 QR 코드는 무료이며 인쇄물·명함·포스터·매장 안내 등에 자유롭게 사용할 수 있습니다. 만료되는 추적 링크를 거치지 않고 입력한 내용이 QR 코드에 그대로 담깁니다.</p>
+          <p lang="en">Yes. QR codes made here are free for print, business cards, posters and shop signage. Your content is encoded directly — no expiring tracking redirect.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">Wi-Fi QR 코드는 어떻게 동작하나요?</span><span lang="en">How does a Wi-Fi QR code work?</span></summary>
+          <p lang="ko">네트워크 이름(SSID)과 비밀번호를 WIFI:T:WPA;S:이름;P:비밀번호;; 형식으로 담습니다. 스마트폰 카메라나 QR 스캐너로 찍으면 Wi-Fi 연결을 제안합니다. 비밀번호가 QR 코드에 그대로 들어가므로 공개된 장소에서는 주의하세요.</p>
+          <p lang="en">The SSID and password are encoded as WIFI:T:WPA;S:name;P:password;; — scanning with a phone camera offers to join the network. Since the password is inside the code, share it with care in public places.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">오류 정정 수준(L/M/Q/H)은 무엇을 고르면 되나요?</span><span lang="en">Which error correction level should I choose?</span></summary>
+          <p lang="ko">오류 정정 수준이 높을수록 코드 일부가 가려지거나 훼손되어도 읽힙니다. 화면·인쇄물 기본에는 M(15%)을, 로고를 넣거나 훼손이 잦은 곳에는 Q(25%)·H(30%)를 권합니다. 다만 같은 내용은 더 큰 QR 코드가 됩니다.</p>
+          <p lang="en">Higher levels survive more damage or obstruction. Use M (15%) by default; choose Q (25%) or H (30%) for logos or wear-prone placements — the code gets denser for the same content.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">인쇄할 때 QR 코드는 얼마나 크게 넣어야 하나요?</span><span lang="en">How large should a printed QR code be?</span></summary>
+          <p lang="ko">일반적으로 스캔 거리의 약 1/10 크기면 충분합니다. 명함에는 1.5cm 이상, 포스터·매장 안내는 3~5cm 이상을 권하며, 주변에 흰 여백(조용한 영역)을 최소 4모듈 이상 남기세요.</p>
+          <p lang="en">Roughly 1/10 of the scanning distance: 1.5 cm or more on a business card, 3–5 cm or more on posters, with at least 4 modules of light margin around the code.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">인터넷 연결이 없어도 만들 수 있나요?</span><span lang="en">Does it work offline?</span></summary>
+          <p lang="ko">페이지를 한 번 연 뒤에는 QR 생성 라이브러리가 사이트 안에 포함되어 있어 외부 CDN이나 서버 없이도 브라우저에서 바로 QR 코드가 만들어집니다. 입력한 내용은 어디에도 전송되지 않습니다.</p>
+          <p lang="en">Once the page has loaded, the QR library ships with the site, so codes are generated in your browser without any external CDN or server. Your content is never sent anywhere.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./character-counter.html"><strong><span lang="ko">글자수·바이트 세기</span><span lang="en">Character Counter</span></strong><span><span lang="ko">자소서·EUC-KR·UTF-8</span><span lang="en">EUC-KR / UTF-8 bytes</span></span></a>
+          <a href="./date-calculator.html"><strong><span lang="ko">날짜·D-day 계산기</span><span lang="en">Date &amp; D-day Calculator</span></strong><span><span lang="ko">날짜 차이·만 나이·영업일</span><span lang="en">Date diff, age, business days</span></span></a>
+          <a href="./image-converter.html"><strong><span lang="ko">이미지 포맷 변환</span><span lang="en">Image Converter</span></strong><span><span lang="ko">JPG ↔ PNG ↔ WebP</span><span lang="en">JPG ↔ PNG ↔ WebP</span></span></a>
+          <a href="./salary-calculator.html"><strong><span lang="ko">연봉·월급 실수령액 계산기</span><span lang="en">Take-Home Pay Calculator</span></strong><span><span lang="ko">2026년 4대보험·소득세</span><span lang="en">2026 deductions &amp; tax</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All calculations and file processing happen in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+      <a href="./en/qr-generator.html">English</a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/qrcode-generator.min.js?v=1" defer></script>
+<script src="./assets/qr-generator.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

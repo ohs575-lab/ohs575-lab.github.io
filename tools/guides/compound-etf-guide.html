@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복리·적립식 ETF 장기투자 계산법 — 72법칙과 세금 (2026)</title>
+<meta name="description" content="복리 공식과 적립식 계산법, 72법칙, 2026년 ETF 세금(국내 주식형 비과세, 기타 15.4%, 해외상장 양도세 22%)과 ISA·연금계좌 활용법을 예시로 설명합니다.">
+<meta name="keywords" content="복리 계산법, 적립식 복리, 72법칙, ETF 세금 2026, 국내 주식형 ETF 비과세, 해외 ETF 양도소득세 22%, 배당소득세 15.4%, 금융투자소득세 폐지, ISA 2026, 연금저축 IRP 세액공제, ETF 장기투자">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/guides/compound-etf-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="복리·적립식 ETF 장기투자 계산법 — 72법칙과 세금 (2026)">
+<meta property="og:description" content="복리 공식과 적립식 계산법, 72법칙, 2026년 ETF 세금(국내 주식형 비과세, 기타 15.4%, 해외상장 양도세 22%)과 ISA·연금계좌 활용법을 예시로 설명합니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/guides/compound-etf-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="복리·적립식 ETF 장기투자 계산법 — 무료 웹 도구">
+<meta property="article:published_time" content="2026-12-27T23:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T23:30:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="복리·적립식 ETF 장기투자 계산법 — 72법칙과 세금 (2026)">
+<meta name="twitter:description" content="복리 공식과 적립식 계산법, 72법칙, 2026년 ETF 세금(국내 주식형 비과세, 기타 15.4%, 해외상장 양도세 22%)과 ISA·연금계좌 활용법을 예시로 설명합니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="복리·적립식 ETF 장기투자 계산법 — 무료 웹 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ohs575-lab.github.io/tools/guides/compound-etf-guide.html#article",
+      "headline": "복리·적립식 ETF 장기투자 계산법 — 72법칙과 2026년 ETF 세금 구조",
+      "description": "복리 공식과 적립식 계산법, 72법칙, 2026년 ETF 세금(국내 주식형 비과세, 기타 ETF 15.4%, 해외상장 ETF 양도세 22%)과 ISA·연금계좌 활용법을 예시로 설명합니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": { "@type": "Organization", "name": "ohs575-lab" },
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" },
+      "mainEntityOfPage": "https://ohs575-lab.github.io/tools/guides/compound-etf-guide.html",
+      "image": "https://ohs575-lab.github.io/tools/assets/og-image.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "실전 가이드", "item": "https://ohs575-lab.github.io/tools/guides/" },
+        { "@type": "ListItem", "position": 4, "name": "복리·적립식 ETF 장기투자 계산법", "item": "https://ohs575-lab.github.io/tools/guides/compound-etf-guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">무료 웹 도구</span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="../image-compressor.html">이미지 압축</a>
+      <a href="../merge-pdf.html">PDF 합치기</a>
+      <a href="../salary-calculator.html">실수령액</a>
+      <a href="../yearend-tax-calculator.html">연말정산</a>
+      <a href="./" aria-current="page">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="guide-article">
+      <header class="hero guide-hero">
+        <ul class="badges"><li>투자 · 세금</li><li>2026년 12월 기준</li></ul>
+        <h1>복리·적립식 ETF 장기투자 계산법</h1>
+        <p class="lede">매달 50만 원씩 7% 수익률로 20년을 굴리면 1억 3,000만 원이 얼마가 될까요? 복리 계산은 공식 몇 줄이면 끝나지만, 실제 손에 남는 돈은 <strong>세금</strong>과 <strong>기간</strong>에서 크게 달라집니다. 복리 공식과 적립식 계산, 72법칙, 2026년 ETF 세금 구조와 절세 계좌 활용법을 예시와 함께 정리했습니다.</p>
+        <p class="guide-meta">2026년 12월 27일 기준 · 약 11분 · 무료 웹 도구 편집팀</p>
+      </header>
+
+      <aside class="summary-box">
+        <h2>한눈에 보기</h2>
+        <ul>
+          <li><strong>복리</strong>: 초기금 P는 P×(1+i)ⁿ, 매월 M원 적립은 여기에 M×((1+i)ⁿ−1)÷i를 더합니다(월초 적립은 ×(1+i)). i는 연 수익률 ÷ 12, n은 개월 수입니다.</li>
+          <li><strong>72법칙</strong>: 두 배 기간 ≈ 72 ÷ 연 수익률(7% → 약 10.3년). 정확한 값은 ln 2 ÷ ln(1+r)로 7%면 10.24년입니다.</li>
+          <li><strong>2026년 ETF 세금</strong>: 국내 주식형 ETF 매매차익 비과세·분배금 15.4%, 국내 상장 해외·채권 등 기타 ETF 매매차익·분배금 15.4%, 해외상장 ETF 매매차익 양도소득세 22%(연 250만 원 공제).</li>
+          <li><strong>금융투자소득세는 폐지</strong>(2024.12). 국내 상장주식 소액주주의 매매차익 비과세 체계가 유지됩니다.</li>
+          <li>예시(초기 1,000만 + 월 50만, 연 7%, 20년, 월초): 세전 <strong>3억 237만 원</strong> → 배당소득세 15.4% 적용 시 <strong>2억 6,358만 원</strong>으로 줄어듭니다.</li>
+        </ul>
+      </aside>
+
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#formula">복리 공식과 적립식 계산</a></li>
+          <li><a href="#rule72">72법칙으로 두 배 기간 어림하기</a></li>
+          <li><a href="#example">적립식 ETF 20년 계산 예시</a></li>
+          <li><a href="#tax">2026년 ETF·해외주식 세금 구조</a></li>
+          <li><a href="#taximpact">세금이 장기 수익에 미치는 영향</a></li>
+          <li><a href="#account">ISA·연금계좌 활용</a></li>
+          <li><a href="#checklist">ETF 고를 때 체크리스트</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+        <section id="formula">
+          <h2>1. 복리 공식과 적립식 계산</h2>
+          <p>복리는 이자가 원금에 더해져 다음 기간의 이자까지 붙는 구조입니다. 초기 투자금이 P, 월 이자율이 i, 기간이 n개월이면 거치식 복리 결과는 아래와 같습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>구분</th><th>공식</th><th>설명</th></tr></thead>
+              <tbody>
+                <tr><td>거치식</td><td>P × (1 + i)ⁿ</td><td>초기금만 굴리는 경우</td></tr>
+                <tr><td>적립식(월말)</td><td>P(1+i)ⁿ + M × ((1+i)ⁿ − 1) ÷ i</td><td>매월 말에 M원 납입</td></tr>
+                <tr><td>적립식(월초)</td><td>P(1+i)ⁿ + M × ((1+i)ⁿ − 1) ÷ i × (1+i)</td><td>매월 초에 M원 납입 → 한 달 이자 더 받음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>여기서 i는 연 수익률을 12로 나눈 값입니다. 연 7%라면 월 이자율은 약 0.5833%이고, 12개월 복리로 불어난 실제 연 수익률은 (1+0.07/12)¹²−1 ≈ 7.23%가 됩니다. 계산기가 “연 7%”를 월 이자율 0.5833%로 나눠 계산하는 이유입니다. 월초 적립과 월말 적립은 20년 적립에서도 차이가 나며, 첫 달부터 이자가 붙는 월초 적립이 항상 조금 더 높습니다.</p>
+          <p>물가를 반영한 <strong>실질 구매력</strong>도 함께 보는 것이 좋습니다. 20년 뒤 3억 원이 물가 2% 기준으로는 지금의 약 2억 원 수준에 해당하므로, 계산기는 물가상승률을 반영한 실질 가치를 함께 보여 줍니다.</p>
+        </section>
+
+        <section id="rule72">
+          <h2>2. 72법칙으로 두 배 기간 어림하기</h2>
+          <p><strong>72법칙</strong>은 “72 ÷ 연 수익률 = 투자금이 두 배가 되는 기간”이라는 어림 계산법입니다. 암산과 비교에 편리하고, 정확한 값은 ln 2 ÷ ln(1+r)로 구합니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>연 수익률</th><th>72법칙 (72 ÷ r)</th><th>정확한 두 배 기간</th><th>20년 후 원금 대비 배수 (월초 거치)</th></tr></thead>
+              <tbody>
+                <tr><td>4%</td><td>18.0년</td><td>17.67년</td><td>약 2.19배</td></tr>
+                <tr><td>5%</td><td>14.4년</td><td>14.21년</td><td>약 2.65배</td></tr>
+                <tr><td>7%</td><td>10.3년</td><td>10.24년</td><td>약 3.87배</td></tr>
+                <tr><td>10%</td><td>7.2년</td><td>7.27년</td><td>약 6.73배</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">“20년 후 원금 대비 배수”는 1,000만 원을 월 이자율(연 ÷ 12)로 240개월 복리한 값(세전)입니다.</p>
+          <p>72법칙은 수익률이 한 자리일 때 특히 정확합니다. 수익률이 높아질수록 오차가 조금 커지므로, 10% 이상에서는 정확한 공식으로 다시 확인하세요. 또 이 계산은 “매년 같은 수익률이 계속된다”는 가정입니다. 실제 수익률은 해마다 오르내리므로 <strong>기대 수익률은 범위로</strong> 보고, 5%·7%·10%를 모두 계산해 보는 것이 현실적입니다.</p>
+        </section>
+
+        <section id="example">
+          <h2>3. 적립식 ETF 20년 계산 예시</h2>
+          <p>초기 투자금 1,000만 원, 매월 50만 원 적립, 연 기대수익률 7%, 20년(240개월), 월초 적립을 기준으로 계산했습니다. 총 납입원금은 1,000만 원 + 50만 원 × 240개월 = <strong>1억 3,000만 원</strong>입니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>세금 방식</th><th>최종 평가액</th><th>세금 합계</th><th>납입원금 대비 수익률</th></tr></thead>
+              <tbody>
+                <tr class="is-current"><td>세금 미반영</td><td>302,370,088원</td><td>0원</td><td>132.6%</td></tr>
+                <tr><td>배당소득세 15.4%</td><td>263,582,723원</td><td>24,316,477원</td><td>102.8%</td></tr>
+                <tr><td>해외주식 양도세 22% (연 250만 원 공제)</td><td>266,301,882원</td><td>25,212,878원</td><td>104.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">세금 옵션은 매년 말 양의 수익에 과세하고 차감 후 재투자한다고 단순화한 값입니다(계산기 2026.12.27 산출).</p>
+          <p>같은 조건에서 기간과 수익률을 바꿔 보면 복리의 힘이 더 분명해집니다. 7%·배당소득세 15.4% 기준으로 10년은 1억 22만 원, 20년은 2억 6,358만 원, 30년은 5억 5,934만 원이 됩니다. 수익률을 5%로 낮추면 20년 세후 2억 1,252만 원, 10%로 높이면 3억 7,102만 원으로 벌어집니다. 기간을 늘릴수록 납입원금보다 <strong>수익이 더 커지는 구간</strong>이 빨리 온다는 점이 복리 계산의 핵심입니다.</p>
+          <p>반대로 초기금 1,000만 원만 굴리는 거치식(월 적립 0원)이라면 7%·20년 세전 4,039만 원, 배당소득세 적용 후 3,278만 원으로 적립식보다 작습니다. 납입 원금이 1,000만 원뿐이기 때문입니다. 복리 결과는 “수익률 × 기간 × 꾸준한 납입” 세 가지가 함께 만들며, 어느 하나만 높다고 되는 것이 아닙니다.</p>
+        </section>
+
+        <section id="tax">
+          <h2>4. 2026년 ETF·해외주식 세금 구조</h2>
+          <p>ETF 세금은 “어느 시장에 상장됐는지”와 “무엇에 투자하는지”에 따라 달라집니다. 2026년 12월 현재 일반 계좌 기준 세금 구조는 다음과 같습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>구분</th><th>매매차익</th><th>분배금</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>국내 상장 · 국내 주식형 ETF (예: KODEX 200, TIGER 반도체)</td><td>비과세</td><td>배당소득세 15.4%</td><td>레버리지·인버스는 기타 ETF로 분류</td></tr>
+                <tr><td>국내 상장 · 해외주식형·채권·원자재 ETF (예: TIGER 미국 S&amp;P500)</td><td>배당소득세 15.4%</td><td>배당소득세 15.4%</td><td>실제 매매차익과 보유기간 과표기준가 상승분 중 적은 금액에 과세</td></tr>
+                <tr><td>해외 거래소 직접 상장 ETF (예: 미국 상장 QQQ, SCHD)</td><td>양도소득세 22% (연 250만 원 공제)</td><td>현지 원천징수 + 배당소득 합산</td><td>5월 확정신고 · 분류과세</td></tr>
+                <tr><td>국내 상장 주식 (소액주주)</td><td>비과세</td><td>배당소득세 15.4%</td><td>증권거래세만 부과</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">출처: 국세청 「2026년 신고안내 해외주식과 세금」, 소득세법 제17조·제94조·시행령 제26조의2, KB자산운용·전국투자자교육협의회 ETF 세금 안내(2026), 금융투자소득세는 2024년 12월 폐지.</p>
+          <p>핵심만 기억하면 이렇습니다. <strong>국내 주식형 ETF</strong>는 팔아서 번 차익에는 세금이 없고 분배금에만 15.4%가 붙습니다. <strong>국내에 상장된 해외·채권 ETF</strong>는 차익과 분배금 모두 배당소득으로 15.4%가 과세됩니다. <strong>해외 거래소에 직접 상장된 ETF</strong>는 팔아서 번 차익에 대해 연 250만 원까지 빼고 22%(지방소득세 포함)를 5월에 신고·납부합니다. ETF는 주식과 달리 증권거래세가 면제됩니다.</p>
+          <p>또 하나, 배당소득과 기타 ETF의 매매차익은 <strong>금융소득 종합과세</strong> 대상입니다. 한 해 이자·배당 등 금융소득이 2,000만 원을 넘으면 다른 소득과 합산해 6~45% 누진세율로 정산합니다. 고배당 포트폴리오나 큰 규모의 기타 ETF 투자라면 이 기준도 함께 봐야 합니다.</p>
+        </section>
+
+        <section id="taximpact">
+          <h2>5. 세금이 장기 수익에 미치는 영향</h2>
+          <p>앞의 예시에서 세전 3억 237만 원이던 최종 평가액은 배당소득세 15.4%를 반영하면 2억 6,358만 원으로 3,878만 원 줄었습니다. 세금은 이익이 난 해에만 붙지만, 그 세금이 빠진 만큼 복리로 굴러가지 못하기 때문에 장기일수록 격차가 커집니다. 수익률이 높고 기간이 길수록 세금의 영향은 더 커집니다.</p>
+          <p>이 계산기의 세금 옵션은 “매년 말 생긴 평가이익에 과세하고 세금을 차감해 다시 투자한다”고 단순화했습니다. 실제로는 상품을 팔거나 분배금을 받을 때 과세되는 경우가 많아, <strong>오래 보유하고 나중에 매도</strong>하는 방식이면 과세 시점이 뒤로 밀려 세전에 가까운 복리 효과를 누릴 수 있습니다. 반대로 매년 분배금을 받거나 자주 사고팔면 과세 시점이 앞당겨져 세후 결과가 달라집니다. 그래서 세금 계산은 “최소한 이 정도 차이가 난다”는 참고 범위로 보고, 실제 투자에서는 계좌 종류와 상품 유형을 함께 설계하는 것이 중요합니다.</p>
+          <div class="note">세율(배당소득세 15.4%, 양도소득세 22%)은 2026년 12월 기준입니다. 금융소득종합과세, 손실 이월, 외국납부세액공제, ISA·연금계좌에는 별도 규정이 적용되므로 이 계산기의 단순 모델과 다를 수 있습니다.</div>
+        </section>
+
+        <section id="account">
+          <h2>6. ISA·연금계좌 활용</h2>
+          <p>같은 ETF라도 <strong>어떤 계좌에 담느냐</strong>에 따라 세금이 달라집니다. 대표적인 절세 계좌는 ISA(개인종합자산관리계좌)와 연금저축·IRP입니다.</p>
+          <h3>ISA — 2026년 현행 기준</h3>
+          <p>2026년 12월 현재 조세특례제한법 기준 일반형 ISA는 <strong>연 2,000만 원, 총 1억 원</strong>까지 납입할 수 있고, 계좌에서 발생한 순이익은 일반형 <strong>200만 원</strong>(서민형·농어민형 <strong>400만 원</strong>)까지 비과세, 초과분은 <strong>9.9%</strong>(지방소득세 포함) 분리과세됩니다. 의무 가입기간은 3년이며, 쓰지 않은 연간 한도는 다음 해로 이월됩니다. 인터넷에 도는 “2026년부터 연 4,000만 원·비과세 500만 원” 확대안은 국회를 통과하지 않아 현행 제도가 아닙니다.</p>
+          <p>2026년 12월 2일 국회를 통과한 개정안으로 <strong>생산적금융 ISA</strong>가 2027년 1월 1일부터 도입될 예정입니다. 국내 상장주식·국내 주식형 펀드 등 국내 자산에 투자하는 계좌로, 이자·배당소득을 전액 비과세(연 2,000만 원·총 2억 원)하는 구조입니다. 해외 지수 ETF는 담을 수 없고 시행령·금융회사 준비에 따라 개설 시점이 정해지므로, 실제 가입 전에는 제도를 다시 확인하세요.</p>
+          <h3>연금저축·IRP — 세액공제</h3>
+          <p>연금저축은 연 600만 원, 연금저축과 IRP 합산 연 900만 원까지 세액공제 대상입니다. 총급여 5,500만 원 이하면 15%, 초과하면 12%를 세액공제받으며(지방소득세 포함 최대 148만 5,000원·118만 8,000원), 납입액을 연금계좌에서 운용하는 동안에는 과세가 이연됩니다. 다만 중도해지하면 세액공제 받은 금액과 운용수익에 기타소득세가 붙을 수 있어, 가까운 시일에 쓸 돈은 넣지 않는 것이 안전합니다. 자세한 내용은 <a href="./yearend-tax-checklist.html">연말정산 절세 체크리스트</a>를 참고하세요.</p>
+        </section>
+
+        <section id="checklist">
+          <h2>7. ETF 고를 때 체크리스트</h2>
+          <ol>
+            <li><strong>세금 유형</strong> — 국내 주식형(매매차익 비과세)인지, 기타(15.4%)인지, 해외상장(양도세 22%, 250만 원 공제)인지 먼저 확인합니다.</li>
+            <li><strong>총보수(TER)</strong> — 0.1%p 차이도 20년 복리에서는 수백만 원 차이가 될 수 있습니다. 비슷한 지수를 추종한다면 보수가 낮은 상품을 우선 봅니다.</li>
+            <li><strong>추적오차·괴리율</strong> — 지수 수익률을 얼마나 잘 따라가는지, 시장 가격과 순자산가치(NAV)의 괴리가 크지 않은지 확인합니다.</li>
+            <li><strong>거래량·시가총액</strong> — 사고팔 때 불리한 가격이 나오지 않도록 거래량과 규모가 충분한지 봅니다.</li>
+            <li><strong>분배금·환헤지</strong> — 분배금 지급 주기와 환헤지(환노출 vs 환헤지) 여부가 내 목적에 맞는지 확인합니다.</li>
+            <li><strong>적립 계획</strong> — 매달 자동으로 적립하고, 기간을 정해 72법칙과 5%·7%·10% 가정으로 결과를 비교해 둡니다.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>8. 자주 묻는 질문</h2>
+          <h3>복리 계산기에서 세금을 미반영으로 두면 얼마나 과대평가되나요?</h3>
+          <p>예시(초기 1,000만 + 월 50만, 7%, 20년)에서 세전 3억 237만 원, 배당소득세 15.4% 적용 후 2억 6,358만 원으로 약 3,878만 원 차이(약 12.8%)가 났습니다. 수익률과 기간이 높아질수록 차이는 더 커집니다.</p>
+          <h3>적립 시점은 월초와 월말 중 무엇을 써야 하나요?</h3>
+          <p>월급을 받는 날 바로 투자한다면 월초 적립, 매달 말 여유 자금을 넣는다면 월말 적립이 현실에 가깝습니다. 월초 적립이 한 달 이자를 더 받아 결과가 조금 더 높게 나옵니다.</p>
+          <h3>국내 주식형 ETF는 세금이 정말 없나요?</h3>
+          <p>매매차익은 비과세이고 증권거래세도 면제됩니다. 다만 분배금에는 배당소득세 15.4%가 붙고, 레버리지·인버스·액티브 ETF 등은 기타 ETF로 분류돼 매매차익에도 15.4%가 과세됩니다.</p>
+          <h3>해외주식 양도세 250만 원 공제는 해마다 쓸 수 있나요?</h3>
+          <p>네. 해외주식·해외상장 ETF 매매차익을 연간 합산해 연 250만 원을 기본공제하고, 초과분에 20%(지방소득세 포함 22%)를 다음 해 5월에 확정신고합니다. 수익이 나면 일부 매도해 공제를 활용하는 방법도 있으나, 그만큼 과세 차익이 커질 수 있어 신중해야 합니다.</p>
+          <h3>ISA는 2026년에 연 4,000만 원까지 넣을 수 있나요?</h3>
+          <p>아니요. 2024년에 발표된 확대안은 국회를 통과하지 않았습니다. 2026년 12월 현재 일반형 ISA는 연 2,000만 원·총 1억 원, 비과세는 일반형 200만 원·서민형 400만 원(초과분 9.9%)입니다. 2027년에는 국내 자산용 생산적금융 ISA가 따로 도입될 예정입니다.</p>
+        </section>
+
+        <div class="guide-cta">
+          <h3>내 조건으로 복리 수익 계산해 보기</h3>
+          <p>초기금·월 적립금·수익률·기간을 넣으면 세전·세후 최종 평가액, 연도별 성장 표와 차트, 72법칙 두 배 기간을 바로 보여 줍니다.</p>
+          <div class="guide-cta-row">
+            <a class="btn btn-primary" href="../compound-calculator.html">복리·적립식 투자 계산기 →</a>
+            <a class="btn btn-secondary" href="../savings-calculator.html">예금·적금 이자 계산기 →</a>
+            <a class="btn btn-secondary" href="../yearend-tax-calculator.html">연말정산 계산기 →</a>
+          </div>
+        </div>
+
+        <div class="guide-other">
+          <h2>다른 가이드</h2>
+          <div class="guide-grid">
+            <a class="guide-card" href="./rent-vs-jeonse-guide.html"><span class="guide-tag">부동산</span><h3>전세 vs 월세 손익분기 계산법</h3><p>전환율 5.25%와 세액공제 17%.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./resell-margin-guide.html"><span class="guide-tag">판매</span><h3>온라인 판매·리셀 마진 계산법</h3><p>플랫폼 수수료와 손익분기 판매가.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./yearend-tax-checklist.html"><span class="guide-tag">세금</span><h3>연말정산 환급 늘리는 절세 체크리스트</h3><p>카드·연금저축·IRP·월세·기부금.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./severance-pay-guide.html"><span class="guide-tag">퇴직</span><h3>퇴직금 계산법·지급 기준·IRP 세금 절약</h3><p>평균임금부터 퇴직소득세·연금 수령 감면까지.</p><span class="guide-go">읽어 보기 →</span></a>
+          </div>
+        </div>
+
+        <div class="guide-sources">
+          <h3>기준일과 출처</h3>
+          <p>이 글의 수치는 2026년 12월 27일에 확인한 공개 자료를 기준으로 정리했습니다.</p>
+          <ol>
+            <li>국세청, 「2026년 신고안내 해외주식과 세금」(2026.5) — 해외주식 양도소득세 20%·지방소득세, 연 250만 원 기본공제, 배당소득 과세.</li>
+            <li>소득세법 제17조·제94조·제104조, 소득세법 시행령 제26조의2 — 국내 주식형 ETF 매매차익 비과세, 기타 ETF 과세 구분.</li>
+            <li>전국투자자교육협의회 「ETF 세금, 세 가지만 기억하세요」, KB자산운용 「ETF 세금 완벽 정리」(2026.7) — ETF 세금 유형별 비교.</li>
+            <li>금융투자소득세 폐지: 2024년 12월 소득세법 개정(2024.12.31) — 국내 상장주식 소액주주 매매차익 비과세 유지.</li>
+            <li>조세특례제한법 제91조의18 — ISA 납입·비과세 한도(일반형 연 2,000만 원·총 1억 원, 비과세 200만/400만 원, 초과 9.9%).</li>
+            <li>재정경제부 「2026년 세제개편안」(2026.8.3), 국회 본회의 의결(2026.12.2) — 생산적금융 ISA 2027년 시행 예정.</li>
+            <li>한국은행, 「통화정책방향」(2026.11.26) — 기준금리 연 3.25%.</li>
+          </ol>
+          <p>이 글은 일반적인 정보 제공을 목적으로 하며 투자 권유·세무 상담이 아닙니다. 계산 예시의 수익률은 가정치이며 미래 수익을 보장하지 않습니다. 투자 전 상품 설명서와 세법을 확인하고, 세금은 전문가에게 문의하세요.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <div class="footer-links">
+      <a href="../../">홈</a>
+      <a href="../">도구 모음</a>
+      <a href="./">가이드</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

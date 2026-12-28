@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온라인 판매·리셀 마진 계산법 — 수수료·손익분기 (2026)</title>
+<meta name="description" content="스마트스토어·쿠팡·크림·번개장터·당근 2026년 12월 수수료를 정리하고, 매입가·배송비·광고비를 반영한 순이익·마진율·ROI·손익분기 판매가 계산법을 설명합니다.">
+<meta name="keywords" content="리셀 마진 계산, 판매 수수료 계산, 스마트스토어 수수료 2026, 쿠팡 판매수수료, 크림 수수료 6%, 번개장터 수수료 6%, 당근 수수료, 중고나라 수수료, 손익분기 판매가, 마진율 공식, ROAS 손익분기">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/guides/resell-margin-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="온라인 판매·리셀 마진 계산법 — 수수료·손익분기 (2026)">
+<meta property="og:description" content="스마트스토어·쿠팡·크림·번개장터·당근 2026년 12월 수수료를 정리하고, 매입가·배송비·광고비를 반영한 순이익·마진율·ROI·손익분기 판매가 계산법을 설명합니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/guides/resell-margin-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="온라인 판매·리셀 마진 계산법 — 무료 웹 도구">
+<meta property="article:published_time" content="2026-12-27T23:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T23:30:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="온라인 판매·리셀 마진 계산법 — 수수료·손익분기 (2026)">
+<meta name="twitter:description" content="스마트스토어·쿠팡·크림·번개장터·당근 2026년 12월 수수료를 정리하고, 매입가·배송비·광고비를 반영한 순이익·마진율·ROI·손익분기 판매가 계산법을 설명합니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="온라인 판매·리셀 마진 계산법 — 무료 웹 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ohs575-lab.github.io/tools/guides/resell-margin-guide.html#article",
+      "headline": "온라인 판매·리셀 마진 계산법 — 수수료·배송비·손익분기 판매가 (2026)",
+      "description": "2026년 12월 스마트스토어·쿠팡·크림·번개장터·당근·중고나라 수수료와 부가세 포함 여부를 정리하고, 순이익·마진율·ROI·손익분기 판매가·ROAS를 계산하는 법을 예시로 설명합니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": { "@type": "Organization", "name": "ohs575-lab" },
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" },
+      "mainEntityOfPage": "https://ohs575-lab.github.io/tools/guides/resell-margin-guide.html",
+      "image": "https://ohs575-lab.github.io/tools/assets/og-image.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "실전 가이드", "item": "https://ohs575-lab.github.io/tools/guides/" },
+        { "@type": "ListItem", "position": 4, "name": "온라인 판매·리셀 마진 계산법", "item": "https://ohs575-lab.github.io/tools/guides/resell-margin-guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">무료 웹 도구</span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="../image-compressor.html">이미지 압축</a>
+      <a href="../merge-pdf.html">PDF 합치기</a>
+      <a href="../salary-calculator.html">실수령액</a>
+      <a href="../yearend-tax-calculator.html">연말정산</a>
+      <a href="./" aria-current="page">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="guide-article">
+      <header class="hero guide-hero">
+        <ul class="badges"><li>판매 · 리셀</li><li>2026년 12월 기준</li></ul>
+        <h1>온라인 판매·리셀 마진 계산법</h1>
+        <p class="lede">5만 원에 사입한 물건을 8만 9,000원에 팔면 3만 9,000원이 남는다고 생각하기 쉽습니다. 하지만 플랫폼 수수료, 부가세, 배송비, 포장비, 광고비까지 빼면 실제 손에 남는 돈은 훨씬 적습니다. 2026년 12월 기준 플랫폼별 수수료를 정리하고, 마진율·ROI·손익분기 판매가·ROAS를 정확히 계산하는 법을 예시로 보여 드립니다.</p>
+        <p class="guide-meta">2026년 12월 27일 기준 · 약 10분 · 무료 웹 도구 편집팀</p>
+      </header>
+
+      <aside class="summary-box">
+        <h2>한눈에 보기</h2>
+        <ul>
+          <li><strong>순이익</strong> = 판매가 − 매입가 − 플랫폼 수수료 − 고정 수수료 − 배송비 − 포장비 − 광고비 − 기타 비용.</li>
+          <li><strong>마진율</strong> = 순이익 ÷ 판매가, <strong>ROI</strong> = 순이익 ÷ 매입가, <strong>손익분기 판매가</strong> = 수수료 제외 비용 합계 ÷ (1 − 수수료율).</li>
+          <li><strong>스마트스토어</strong>: 판매수수료 3%(부가세 포함, 네이버 유입) + Npay 1.947~3.63%(매출 등급별) = 대략 4.947~6.63%. 마케팅 링크 유입은 판매수수료 1%.</li>
+          <li><strong>쿠팡</strong>: 카테고리별 4~10.9%(부가세 별도) · <strong>크림</strong>: 6%(Level 1)~5.5%(Level 5) + 기본 2,500원(부가세 별도).</li>
+          <li><strong>번개장터</strong> 6%(번개머니 정산 시 실질 3.5%), <strong>당근</strong> 직거래 0%, <strong>중고나라</strong> 안전결제 판매자 2.5%.</li>
+          <li>예시(매입 5만·판매 8.9만·스마트스토어 영세 4.947%·배송 3,000·포장 500): 순이익 <strong>31,097원</strong>, 마진율 <strong>34.9%</strong>, 손익분기 판매가 <strong>56,290원</strong>.</li>
+        </ul>
+      </aside>
+
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#formula">마진 계산의 기본 공식</a></li>
+          <li><a href="#fees">2026년 플랫폼별 수수료 총정리</a></li>
+          <li><a href="#vat">부가세(VAT)를 빼먹으면 마진이 틀린다</a></li>
+          <li><a href="#breakeven">손익분기 판매가와 목표 마진 판매가</a></li>
+          <li><a href="#example">계산 예시: 5만 원 사입 → 8.9만 원 판매</a></li>
+          <li><a href="#compare">같은 상품, 어디서 팔면 남나</a></li>
+          <li><a href="#roas">광고비와 ROAS — 손익분기 ROAS·광고비 상한</a></li>
+          <li><a href="#hidden">반품·검수·페널티·세금 — 놓치기 쉬운 비용</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+        <section id="formula">
+          <h2>1. 마진 계산의 기본 공식</h2>
+          <p>판매 마진 계산은 “판매가에서 얼마가 빠져나가는지”를 빠짐없이 더하는 데서 시작합니다. 공식은 단순합니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>지표</th><th>공식</th><th>무엇을 보여 주나</th></tr></thead>
+              <tbody>
+                <tr><td>순이익</td><td>판매가 − 매입가 − 수수료 − 고정수수료 − 배송비 − 포장비 − 광고비 − 기타</td><td>한 건 팔았을 때 실제로 남는 돈</td></tr>
+                <tr><td>마진율</td><td>순이익 ÷ 판매가 × 100</td><td>매출 중 내가 가져가는 비율</td></tr>
+                <tr><td>ROI(매입가 대비)</td><td>순이익 ÷ 매입가 × 100</td><td>투입한 매입 원금 대비 수익률</td></tr>
+                <tr><td>손익분기 판매가</td><td>수수료 제외 비용 합계 ÷ (1 − 수수료율)</td><td>이 가격 이상이면 손실이 안 나는 최저 판매가</td></tr>
+                <tr><td>목표 마진 판매가</td><td>수수료 제외 비용 합계 ÷ (1 − 수수료율 − 목표 마진율)</td><td>목표 마진율을 남기기 위한 최소 판매가</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>중요한 포인트는 수수료가 <strong>판매가에 비례</strong>한다는 점입니다. 매입가와 배송비는 고정이라도, 수수료는 판매가가 오르면 함께 오릅니다. 그래서 손익분기 판매가는 “비용 합계”를 그대로 쓰지 않고 (1 − 수수료율)로 나눠야 정확합니다. 수수료율이 10%라면 1,000원을 더 벌기 위해 판매가를 약 1,111원 올려야 하는 셈입니다.</p>
+        </section>
+
+        <section id="fees">
+          <h2>2. 2026년 플랫폼별 수수료 총정리</h2>
+          <p>2026년 12월 27일 각 사 고객센터·공지에서 확인한 수수료입니다. 부가세 포함 여부가 섞여 있으니 표를 꼼꼼히 보세요.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>플랫폼</th><th>판매자 부담 수수료</th><th>부가세</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>스마트스토어 (네이버 유입)</td><td>판매수수료 3% + Npay 1.947~3.63%</td><td>포함</td><td>Npay는 연 매출 등급별(영세 1.947% ~ 일반 3.63%). 합계 약 4.947~6.63%</td></tr>
+                <tr><td>스마트스토어 (마케팅 링크 유입)</td><td>판매수수료 1% + Npay 1.947~3.63%</td><td>포함</td><td>파워링크·쇼핑검색광고·셀러 링크 유입</td></tr>
+                <tr><td>쿠팡 (마켓플레이스)</td><td>카테고리별 4~10.9%</td><td>별도</td><td>가전·디지털 약 5%, 생활용품 7.8%, 뷰티 9.6%, 패션 10.5%, 식품 10.6%, 도서·주방·완구 등 10.8%</td></tr>
+                <tr><td>크림 (KREAM, 일반)</td><td>등급 수수료 6%(Level 1) ~ 5.5%(Level 5) + 기본수수료 2,500원</td><td>별도</td><td>프리미엄 카테고리 3% + 기본 20,000원 · 합계 최대 30만 원(부가세 포함) · 검수센터 발송비 판매자 부담</td></tr>
+                <tr><td>번개장터 (일반상점)</td><td>6%</td><td>—</td><td>번개머니 정산 시 상품금액의 2.5% 추가 적립 → 실질 약 3.5%</td></tr>
+                <tr><td>당근</td><td>0% (직거래)</td><td>—</td><td>안심결제·바로구매 수수료 3.3%는 구매자 부담</td></tr>
+                <tr><td>중고나라 (안전결제)</td><td>2.5%</td><td>—</td><td>2만 원 이하 면제 · 구매자 수수료 3.5% 별도</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">출처: 네이버 스마트스토어 고객센터(2025.6 개편·2025.10.1 Npay 등급), 쿠팡 마켓플레이스 수수료 안내, 크림 FAQ(2026.12.2 적용), 번개장터 공지(2025.8.18)·고객센터, 당근 고객센터, 중고나라 공지(2026.7.28). 수수료는 수시로 바뀌므로 판매 전 판매자센터에서 확인하세요.</p>
+          <p>쿠팡은 판매수수료에 결제수수료가 포함돼 있고, 유료배송이면 배송비에 3%(부가세 별도)가 따로 붙습니다. 배송비를 제외한 월 매출이 100만 원 이상이면 월 서비스 이용료 55,000원(부가세 포함)도 나갑니다. 크림은 등급이 매월 전월 실적(정산금액·건수)으로 정해지며, 검수 불합격·가품·미입고 시 판매 금액의 최대 15% 페널티가 부과될 수 있으니 이 비용까지 감안해 판매가를 정해야 합니다.</p>
+        </section>
+
+        <section id="vat">
+          <h2>3. 부가세(VAT)를 빼먹으면 마진이 틀린다</h2>
+          <p>플랫폼마다 수수료에 부가세가 포함됐는지, 별도인지가 다릅니다. 이걸 놓치면 1%포인트 안팎, 금액으로는 수백 원 이상이 어긋납니다.</p>
+          <ul>
+            <li><strong>스마트스토어</strong> — 공지에 적힌 2.73%·0.91%는 부가세 제외 수치이고, 실제 정산 때는 부가세를 포함한 3%·1%가 빠집니다. Npay 수수료(1.947~3.63%)는 요율 자체에 부가세가 포함돼 있습니다.</li>
+            <li><strong>쿠팡</strong> — 카테고리별 판매수수료는 부가세 별도입니다. 예를 들어 뷰티 9.6%라면 실제 차감은 9.6% × 1.1 = 10.56%입니다. 유료배송 수수료 3%도 부가세 별도입니다.</li>
+            <li><strong>크림</strong> — 등급 수수료 6%와 기본수수료 2,500원 모두 부가세 별도입니다. 부가세 포함 실효치로는 6.6% + 2,750원입니다.</li>
+            <li><strong>번개장터·중고나라·당근</strong> — 개인 간 거래 성격의 안전결제 수수료는 표시 요율 그대로 적용됩니다.</li>
+          </ul>
+          <p>판매자가 일반과세자라면 수수료에 붙은 부가세는 매입세액공제로 돌려받아 실질 비용이 아니지만, 간이과세자·면세사업자라면 그대로 비용이 됩니다. 어느 쪽이든 <strong>현금 흐름을 예측할 때는 부가세 포함 요율</strong>로 계산해 두고, 부가세 신고·납부는 별도로 챙기는 것이 안전합니다. 계산기의 프리셋에는 부가세 포함 실효율을 넣어 두었습니다.</p>
+        </section>
+
+        <section id="breakeven">
+          <h2>4. 손익분기 판매가와 목표 마진 판매가</h2>
+          <p>손익분기 판매가는 “이 가격 아래로 팔면 손실이 나는 선”입니다. 수수료를 제외한 모든 비용(매입가·고정 수수료·배송비·포장비·광고비·기타)을 더한 뒤 (1 − 수수료율)로 나눠 구합니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>예시 (수수료율 4.947%)</th><th>계산</th><th>결과</th></tr></thead>
+              <tbody>
+                <tr><td>수수료 제외 비용 합계</td><td>매입 50,000 + 배송 3,000 + 포장 500</td><td>53,500원</td></tr>
+                <tr class="is-current"><td><strong>손익분기 판매가</strong></td><td>53,500 ÷ (1 − 0.04947) = 56,284.9… → 10원 올림</td><td><strong>56,290원</strong></td></tr>
+                <tr><td>목표 마진 20% 판매가</td><td>53,500 ÷ (1 − 0.04947 − 0.20) = 71,282.9… → 10원 올림</td><td>71,290원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>손익분기 판매가를 알면 가격을 정할 때 감이 아니라 숫자로 판단할 수 있습니다. 경쟁이 심해 판매가를 내려야 한다면 “내 손익분기선이 어디인지”를 먼저 보고, 그 아래로 내려가야 한다면 상품을 바꾸거나 광고를 줄여야 한다는 신호로 읽으면 됩니다. 목표 마진 판매가는 할인 쿠폰을 붙일 때의 최저 가격을 정하는 데도 유용합니다.</p>
+        </section>
+
+        <section id="example">
+          <h2>5. 계산 예시: 5만 원 사입 → 8.9만 원 판매</h2>
+          <p>매입가 50,000원, 판매가 89,000원, 스마트스토어 네이버 유입·영세 등급(4.947%), 배송비 3,000원, 포장비 500원, 광고비 0원으로 계산해 보겠습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>항목</th><th>금액</th><th>판매가 대비</th></tr></thead>
+              <tbody>
+                <tr><td>판매가</td><td>89,000원</td><td>100.0%</td></tr>
+                <tr><td>매입가</td><td>− 50,000원</td><td>56.2%</td></tr>
+                <tr><td>플랫폼 수수료 (4.947%)</td><td>− 4,403원</td><td>4.9%</td></tr>
+                <tr><td>배송비</td><td>− 3,000원</td><td>3.4%</td></tr>
+                <tr><td>포장비</td><td>− 500원</td><td>0.6%</td></tr>
+                <tr class="is-current"><td><strong>순이익</strong></td><td><strong>31,097원</strong></td><td><strong>34.9%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">계산기(2026.12.27) 산출값 · 매입가 대비 수익률(ROI) 62.2% · 월 30건 판매 시 월 순이익 약 93만 3,000원.</p>
+          <p>판매가와 매입가의 차이(39,000원)에서 수수료·배송·포장이 약 <strong>7,900원</strong>을 가져가 실제 순이익은 31,097원입니다. 마진율은 34.9%, 매입가 대비 수익률은 62.2%입니다. “판매가의 34%가 남는다”는 뜻이지 “매입가의 34%만 남는다”는 뜻이 아니므로, 마진율과 ROI를 구분해서 보는 습관이 중요합니다. 월 30건을 판다면 월 순이익은 약 93만 3,000원, 연 1,120만 원 수준입니다.</p>
+        </section>
+
+        <section id="compare">
+          <h2>6. 같은 상품, 어디서 팔면 남나</h2>
+          <p>같은 매입가(50,000원)·판매가(89,000원)·배송비(3,000원)·포장비(500원)를 모든 프리셋에 똑같이 적용해 순이익을 비교했습니다(계산기의 14개 프리셋 전체를 순이익 높은 순으로 정렬).</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>플랫폼 (프리셋)</th><th>수수료율</th><th>고정 수수료</th><th>순이익</th><th>마진율</th></tr></thead>
+              <tbody>
+                <tr><td>당근 직거래</td><td>0%</td><td>0원</td><td>35,500원</td><td>39.9%</td></tr>
+                <tr><td>중고나라 안전결제</td><td>2.5%</td><td>0원</td><td>33,275원</td><td>37.4%</td></tr>
+                <tr><td>스마트스토어 · 마케팅 링크 · 영세 등급</td><td>2.947%</td><td>0원</td><td>32,877원</td><td>36.9%</td></tr>
+                <tr><td>번개장터 번개머니 정산</td><td>3.5%</td><td>0원</td><td>32,385원</td><td>36.4%</td></tr>
+                <tr class="is-current"><td>스마트스토어 · 네이버 유입 · 영세 등급</td><td>4.947%</td><td>0원</td><td>31,097원</td><td>34.9%</td></tr>
+                <tr><td>쿠팡 · 가전/디지털</td><td>5.5%</td><td>0원</td><td>30,605원</td><td>34.4%</td></tr>
+                <tr><td>번개장터 일반상점</td><td>6%</td><td>0원</td><td>30,160원</td><td>33.9%</td></tr>
+                <tr><td>스마트스토어 · 일반 등급</td><td>6.63%</td><td>0원</td><td>29,599원</td><td>33.3%</td></tr>
+                <tr><td>쿠팡 · 생활용품</td><td>8.58%</td><td>0원</td><td>27,864원</td><td>31.3%</td></tr>
+                <tr><td>크림 · Level 5</td><td>6.05%</td><td>2,750원</td><td>27,366원</td><td>30.7%</td></tr>
+                <tr><td>크림 · Level 1</td><td>6.6%</td><td>2,750원</td><td>26,876원</td><td>30.2%</td></tr>
+                <tr><td>쿠팡 · 뷰티</td><td>10.56%</td><td>0원</td><td>26,102원</td><td>29.3%</td></tr>
+                <tr><td>쿠팡 · 패션</td><td>11.55%</td><td>0원</td><td>25,221원</td><td>28.3%</td></tr>
+                <tr><td>쿠팡 · 가구/주방/도서 등</td><td>11.88%</td><td>0원</td><td>24,927원</td><td>28.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">모든 행에 배송비 3,000원·포장비 500원을 동일 적용했습니다. 당근 직거래는 실제로 배송비가 들지 않으면 순이익이 3,000원 더 큽니다. 쿠팡은 유료배송 3%·월 서비스 이용료 55,000원을 반영하지 않았고, 크림은 검수센터 발송비를 배송비로 계산했습니다.</p>
+          <p>표만 보면 당근·중고나라·번개장터가 유리해 보이지만, 실제 선택은 노출 범위와 구매자층에 따라 달라집니다. 전국 배송이 필요한 신상품·브랜드 상품은 스마트스토어·쿠팡의 유입이, 한정판·스니커즈 리셀은 크림의 검수·보증이 강점입니다. 중요한 것은 <strong>내 상품과 고객에 맞는 채널을 고른 뒤, 그 채널의 실제 수수료로 손익을 따지는 것</strong>입니다.</p>
+        </section>
+
+        <section id="roas">
+          <h2>7. 광고비와 ROAS — 손익분기 ROAS·광고비 상한</h2>
+          <p>광고를 붙이면 판매가 늘 수 있지만, 건당 광고비가 마진을 넘으면 팔수록 손해가 납니다. 이때 기준이 되는 숫자가 <strong>손익분기 ROAS</strong>입니다.</p>
+          <ul>
+            <li><strong>ROAS</strong> = 광고 매출 ÷ 광고비 (광고 1원으로 만든 매출)</li>
+            <li><strong>손익분기 ROAS</strong> = 판매가 ÷ (광고비 제외 마진) = 1 ÷ 기여이익률</li>
+            <li><strong>광고비 상한(건당)</strong> = 광고비를 0원으로 두었을 때의 순이익</li>
+          </ul>
+          <p>앞의 예시에서 광고비가 0원일 때 순이익은 31,097원이므로, 건당 31,097원까지 광고비를 써도 간신히 본전입니다. 판매가 89,000원 기준 손익분기 ROAS는 89,000 ÷ 31,097 ≈ <strong>2.86</strong>입니다. 즉 ROAS가 2.86보다 높으면 광고로 이익이 나고, 낮으면 광고비가 마진을 까먹는 것입니다. 예를 들어 건당 광고비를 3,000원 썼다면 실제 ROAS는 29.67로 손익분기를 크게 넘고, 순이익은 28,097원으로 조금 줄어듭니다.</p>
+          <p>광고를 켜기 전에 손익분기 ROAS를 계산해 두면 “ROAS 300%면 좋다”는 막연한 기준 대신 내 상품의 실제 기준으로 판단할 수 있습니다. 마진율이 낮은 상품일수록 손익분기 ROAS가 높아지므로, 광고비 상한을 넘지 않도록 판매량과 광고비를 함께 조정하세요.</p>
+        </section>
+
+        <section id="hidden">
+          <h2>8. 반품·검수·페널티·세금 — 놓치기 쉬운 비용</h2>
+          <ol>
+            <li><strong>반품·교환 왕복 배송비</strong> — 반품률이 5%라면 건당 기대 비용이 수백~수천 원 늘어납니다. 기타 비용에 반품 충당금을 넣어 보수적으로 계산하세요.</li>
+            <li><strong>크림 검수·페널티</strong> — 검수 불합격·가품·사용감·미입고 시 판매 금액의 최대 15%(최대 100만 원) 페널티와 반송비가 붙을 수 있습니다. 검수센터 발송비도 판매자 부담입니다.</li>
+            <li><strong>쿠팡 월 이용료·유료배송 수수료</strong> — 월 매출 100만 원 이상이면 월 55,000원, 유료배송이면 배송비의 3%가 붙습니다.</li>
+            <li><strong>소득세·부가가치세</strong> — 이 계산기는 수수료와 비용만 반영합니다. 사업소득세(종합소득세)와 부가가치세 신고·납부는 별도이므로, 연간 순이익에서 세금 몫을 빼고 실수령을 판단해야 합니다.</li>
+            <li><strong>환율·결제 수수료</strong> — 해외 소싱이나 해외 플랫폼을 쓴다면 카드 수수료·환전 스프레드·관세도 원가에 들어갑니다.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>9. 자주 묻는 질문</h2>
+          <h3>마진율이 몇 %면 괜찮은가요?</h3>
+          <p>업종과 회전율에 따라 다르지만, 반품·광고비·세금을 감안하면 순마진율 20~30% 이상은 남겨야 광고와 할인을 감당할 수 있습니다. 먼저 손익분기 판매가를 확인하고, 목표 마진율로 판매가를 정하세요.</p>
+          <h3>스마트스토어 수수료는 2.73%인가요, 3%인가요?</h3>
+          <p>공지의 2.73%는 부가세 제외 수치이고 실제 정산은 부가세를 포함한 3%가 빠집니다. 여기에 Npay 수수료(영세 1.947%~일반 3.63%)가 더해져 실제 부담은 약 4.947~6.63%입니다.</p>
+          <h3>크림에서 팔면 수수료가 얼마나 되나요?</h3>
+          <p>2026년 12월 2일 기준 일반 카테고리는 Level 1 6%, Level 5 5.5%의 등급 수수료에 기본수수료 2,500원(부가세 별도)이 붙습니다. 부가세를 포함하면 Level 1 기준 6.6% + 2,750원이며, 검수센터 발송비는 판매자 부담입니다.</p>
+          <h3>손익분기 판매가는 10원 단위로 올려야 하나요?</h3>
+          <p>계산 결과가 56,284.9원처럼 나오는데, 실제 판매가는 보통 100원·1,000원 단위로 정합니다. 10원 올림한 56,290원 이상으로 정하면 수수료를 포함해도 손실이 나지 않습니다.</p>
+          <h3>광고비가 0원이면 ROAS는 어떻게 보나요?</h3>
+          <p>광고비가 0원이면 ROAS는 표시되지 않습니다. 대신 손익분기 ROAS와 광고비 상한(건당)을 참고해 “광고비를 건당 얼마까지 쓸 수 있는지”를 정하면 됩니다.</p>
+        </section>
+
+        <div class="guide-cta">
+          <h3>내 상품으로 마진·손익분기 계산해 보기</h3>
+          <p>매입가·판매가·플랫폼 프리셋·배송비·포장비·광고비를 넣으면 순이익, 마진율, ROI, 손익분기 판매가, 목표 마진 판매가, ROAS와 플랫폼별 비교 표를 바로 보여 줍니다.</p>
+          <div class="guide-cta-row">
+            <a class="btn btn-primary" href="../margin-calculator.html">판매·리셀 마진 계산기 →</a>
+            <a class="btn btn-secondary" href="../salary-calculator.html">실수령액 계산기 →</a>
+            <a class="btn btn-secondary" href="../compound-calculator.html">복리·적립식 투자 계산기 →</a>
+          </div>
+        </div>
+
+        <div class="guide-other">
+          <h2>다른 가이드</h2>
+          <div class="guide-grid">
+            <a class="guide-card" href="./rent-vs-jeonse-guide.html"><span class="guide-tag">부동산</span><h3>전세 vs 월세 손익분기 계산법</h3><p>전환율 5.25%와 세액공제 17%.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./compound-etf-guide.html"><span class="guide-tag">투자</span><h3>복리·적립식 ETF 장기투자 계산법</h3><p>72법칙과 2026년 ETF 세금 구조.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./yearend-tax-checklist.html"><span class="guide-tag">세금</span><h3>연말정산 환급 늘리는 절세 체크리스트</h3><p>카드·연금저축·IRP·월세·기부금.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./local-pdf-image-guide.html"><span class="guide-tag">프라이버시</span><h3>서버 업로드 없이 PDF·이미지 편집하는 법</h3><p>브라우저에서만 처리하는 원리와 안전한 사용 순서.</p><span class="guide-go">읽어 보기 →</span></a>
+          </div>
+        </div>
+
+        <div class="guide-sources">
+          <h3>기준일과 출처</h3>
+          <p>이 글의 수치는 2026년 12월 27일에 확인한 공개 자료를 기준으로 정리했습니다.</p>
+          <ol>
+            <li>네이버 스마트스토어 고객센터, 「매출연동수수료·정산 내역(수수료의 종류)」 및 2025년 6월 2일 수수료 체계 변경 안내, Npay 수수료 매출 등급별 요율(2025.10.1 이후).</li>
+            <li>쿠팡 마켓플레이스, 「카테고리별 판매 수수료」·「알면 알수록 더 좋은, 쿠팡 수수료」·수수료표(2026.11 확인).</li>
+            <li>크림(KREAM) FAQ, 「판매자 등급 및 수수료 기준」(2026.12.2 적용), 페널티·검수 기준(2026.12.17 수정).</li>
+            <li>번개장터 공지, 「번개머니 서비스 출시 및 판매 수수료 변경 안내」(2025.8.18) 및 고객센터(판매 수수료 6%).</li>
+            <li>당근 고객센터(구매자 보호 수수료 3.3%), 중고나라 공지(2026.7.28 안전결제 판매 수수료 2.5%).</li>
+            <li>국세청, 부가가치세·소득세 신고 안내(과세사업자 매입세액공제 등).</li>
+          </ol>
+          <p>이 글은 일반적인 정보 제공을 목적으로 하며 세무·법률 상담이 아닙니다. 수수료율과 정책은 자주 바뀌므로 판매 전 각 사 판매자센터 공지를 확인하세요.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <div class="footer-links">
+      <a href="../../">홈</a>
+      <a href="../">도구 모음</a>
+      <a href="./">가이드</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

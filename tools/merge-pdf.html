@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 합치기 — 여러 PDF를 하나로 병합 (무료, 업로드 없음)</title>
+<meta name="description" content="PDF 여러 개를 순서대로 정렬해 하나로 합칩니다. 페이지 수와 용량을 미리 확인하고, 파일은 서버로 전송되지 않고 브라우저에서만 병합됩니다.">
+<meta name="keywords" content="pdf 합치기, pdf 병합, pdf 합치는 사이트, 여러 pdf 하나로, merge pdf, combine pdf, join pdf online">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/merge-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/merge-pdf.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/merge-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/merge-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="PDF 합치기 — 여러 PDF를 하나로 병합 (무료, 업로드 없음)">
+<meta property="og:description" content="PDF 여러 개를 순서대로 정렬해 하나로 합칩니다. 페이지 수와 용량을 미리 확인하고, 파일은 서버로 전송되지 않고 브라우저에서만 병합됩니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/merge-pdf.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF 합치기 — Free Browser Tools 무료 웹 도구 19종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 합치기 — 여러 PDF를 하나로 병합 (무료, 업로드 없음)">
+<meta name="twitter:description" content="PDF 여러 개를 순서대로 정렬해 하나로 합칩니다. 페이지 수와 용량을 미리 확인하고, 파일은 서버로 전송되지 않고 브라우저에서만 병합됩니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="PDF 합치기 — Free Browser Tools 무료 웹 도구 19종">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=6">
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/merge-pdf.html#app",
+      "name": "PDF 합치기 (Merge PDF)",
+      "url": "https://ohs575-lab.github.io/tools/merge-pdf.html",
+      "description": "여러 PDF 파일의 순서를 정해 브라우저에서 하나의 PDF로 병합하는 무료 도구. 페이지 수와 용량을 미리 확인하고, 파일은 서버로 전송되지 않습니다.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Merge multiple PDF files into one",
+        "Reorder files before merging",
+        "Shows page count and size per file",
+        "No server upload"
+      ],
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "PDF 합치기", "item": "https://ohs575-lab.github.io/tools/merge-pdf.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF도 합칠 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "암호로 보호된 PDF는 열 수 없어 목록에 오류로 표시되며 병합에서 제외됩니다. 암호를 해제한 뒤 다시 추가해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "페이지 순서는 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "목록에 보이는 파일 순서대로 이어 붙이며, 각 파일 안의 페이지 순서는 그대로 유지됩니다. ↑ ↓ 버튼으로 파일 순서를 바꿀 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 병합은 pdf-lib 라이브러리로 브라우저 메모리 안에서만 이루어지며 PDF 파일은 서버로 전송되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "용량이 큰 PDF도 합칠 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 다만 모든 처리가 기기 메모리에서 이루어지므로, 수백 MB가 넘는 아주 큰 파일은 모바일 기기에서 느려질 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./character-counter.html"><span lang="ko">글자수</span><span lang="en">Char Count</span></a>
+      <a href="./qr-generator.html"><span lang="ko">QR 코드</span><span lang="en">QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">PDF 합치기 — 여러 PDF를 하나로</span> <span lang="en">Merge PDF — combine PDF files into one</span></h1>
+      <p class="lede">
+        <span lang="ko">여러 PDF 파일을 끌어다 놓고 원하는 순서로 정렬한 뒤 하나의 PDF로 병합하세요. 각 파일의 페이지 수와 용량을 미리 보여 주고, 병합은 브라우저 안에서만 실행됩니다.</span>
+        <span lang="en">Drop several PDF files, put them in the order you want, and merge them into one document. Each file's page count and size are shown up front, and the merge runs entirely in your browser.</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">서버 업로드 없음</span><span lang="en">No server upload</span></li>
+        <li><span lang="ko">순서 조정 · 페이지 수 미리보기</span><span lang="en">Reorder · page count preview</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" data-aria-ko="PDF 파일 선택 또는 끌어다 놓기" data-aria-en="Choose or drop PDF files">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 15.1"/></svg>
+        <div class="dropzone-title"><span lang="ko">합칠 PDF를 끌어다 놓거나 클릭해서 선택</span><span lang="en">Drop PDFs to merge or click to choose</span></div>
+        <div class="dropzone-sub"><span lang="ko">PDF 파일 여러 개 선택 가능 · 암호가 걸린 PDF는 열 수 없습니다</span><span lang="en">Select several PDF files · password-protected PDFs cannot be opened</span></div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" accept="application/pdf,.pdf" multiple data-aria-ko="PDF 파일 선택" data-aria-en="Choose PDF files">
+
+      <div class="toolbar">
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="sortBtn" disabled><span lang="ko">이름순 정렬</span><span lang="en">Sort by name</span></button>
+          <button type="button" class="btn btn-secondary" id="clearBtn" disabled><span lang="ko">모두 지우기</span><span lang="en">Clear all</span></button>
+          <button type="button" class="btn btn-primary" id="mergeBtn" disabled><span lang="ko">PDF 합치기</span><span lang="en">Merge PDFs</span></button>
+        </div>
+      </div>
+
+      <p class="hint" id="needHint" hidden><span lang="ko">합치려면 PDF를 2개 이상 추가해 주세요.</span><span lang="en">Add at least two PDFs to merge.</span></p>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="emptyMsg"><span lang="ko">아직 PDF가 없습니다. 위 영역에 끌어다 놓거나 클릭해서 선택하세요. 목록의 위에서 아래 순서대로 하나의 PDF로 이어 붙입니다.</span><span lang="en">No PDFs yet. Drop them on the area above or click to choose. Files are joined top to bottom in the order shown.</span></p>
+      <div class="result-box" id="resultBox" hidden>
+        <span class="result-text" id="resultText"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="redownloadBtn"><span lang="ko">다시 다운로드</span><span lang="en">Download again</span></button>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (하단) =========================================================
+      상단과 같은 방식으로 승인 후 주석을 해제하세요.
+
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">합칠 PDF 파일을 끌어다 놓거나 클릭해서 선택합니다. 각 파일의 페이지 수와 용량이 자동으로 표시됩니다.</li>
+          <li lang="ko">↑ ↓ 버튼으로 파일 순서를 바꾸고, 불필요한 파일은 ✕로 뺍니다. '이름순 정렬'로 파일명 순서로 정리할 수도 있습니다.</li>
+          <li lang="ko">'PDF 합치기'를 누르면 하나의 PDF가 자동으로 다운로드됩니다. 완성된 페이지 수와 용량도 표시됩니다.</li>
+          <li lang="en">Drop or choose the PDF files to merge. Page count and size appear automatically for each file.</li>
+          <li lang="en">Use the ↑ ↓ buttons to reorder files and ✕ to remove one, or click 'Sort by name' to arrange by filename.</li>
+          <li lang="en">Click 'Merge PDFs' and the combined PDF downloads automatically, with total pages and size shown.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>계약서·견적서·증빙 PDF 여러 개를 하나의 제출 파일로 합칠 때</li>
+          <li>스캔 문서 조각들을 하나의 PDF로 정리할 때</li>
+          <li>이미지로 만든 PDF와 문서 PDF를 합쳐야 할 때</li>
+          <li>온라인 병합 사이트에 민감한 서류를 올리기 꺼려질 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Combining contracts, quotes or proof documents into one file to submit</li>
+          <li>Organising scanned chunks into a single PDF</li>
+          <li>Merging an image-based PDF with a document PDF</li>
+          <li>When you would rather not upload sensitive documents to a random website</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">암호가 걸린 PDF도 합칠 수 있나요?</span><span lang="en">Can I merge password-protected PDFs?</span></summary>
+          <p lang="ko">암호로 보호된 PDF는 열 수 없어 목록에 오류로 표시되며 병합에서 제외됩니다. 암호를 해제한 뒤 다시 추가해 주세요.</p>
+          <p lang="en">Password-protected PDFs cannot be opened. They are marked as unreadable and skipped; remove the password and add the file again.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">페이지 순서는 어떻게 되나요?</span><span lang="en">How is the page order decided?</span></summary>
+          <p lang="ko">목록에 보이는 파일 순서대로 이어 붙이며, 각 파일 안의 페이지 순서는 그대로 유지됩니다. ↑ ↓ 버튼으로 파일 순서를 바꿀 수 있습니다.</p>
+          <p lang="en">Files are appended in the order shown in the list, and the page order inside each file is preserved. Use ↑ ↓ to change the file order.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">파일이 서버로 업로드되나요?</span><span lang="en">Are my PDFs uploaded?</span></summary>
+          <p lang="ko">아니요. 병합은 pdf-lib 라이브러리로 브라우저 메모리 안에서만 이루어지며 PDF 파일은 서버로 전송되지 않습니다.</p>
+          <p lang="en">No. The merge runs with the pdf-lib library inside your browser's memory. The PDF files never leave your device.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">용량이 큰 PDF도 합칠 수 있나요?</span><span lang="en">Can it merge large PDFs?</span></summary>
+          <p lang="ko">네. 다만 모든 처리가 기기 메모리에서 이루어지므로, 수백 MB가 넘는 아주 큰 파일은 모바일 기기에서 느려질 수 있습니다.</p>
+          <p lang="en">Yes, though everything happens in your device's memory, so files of several hundred MB may be slow on phones.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">다른 도구</span><span lang="en">Other tools</span></h2>
+        <div class="related">
+          <a href="./split-pdf.html"><strong><span lang="ko">PDF 분할</span><span lang="en">Split PDF</span></strong><span><span lang="ko">페이지 추출·삭제·ZIP</span><span lang="en">Extract, delete, ZIP</span></span></a>
+          <a href="./rotate-pdf.html"><strong><span lang="ko">PDF 회전</span><span lang="en">Rotate PDF</span></strong><span><span lang="ko">90°·180°·270° 회전</span><span lang="en">Rotate pages 90/180/270°</span></span></a>
+          <a href="./images-to-pdf.html"><strong><span lang="ko">이미지 → PDF</span><span lang="en">Images to PDF</span></strong><span><span lang="ko">여러 장을 하나의 PDF로</span><span lang="en">Many images, one PDF</span></span></a>
+          <a href="./image-compressor.html"><strong><span lang="ko">이미지 압축</span><span lang="en">Image Compressor</span></strong><span><span lang="ko">사진 용량 줄이기</span><span lang="en">Shrink photo size</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All file processing happens in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+      <a href="./en/merge-pdf.html">English</a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/merge-pdf.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=1" defer></script>
+</body>
+</html>

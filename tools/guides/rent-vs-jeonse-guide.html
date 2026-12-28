@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세 vs 월세 손익분기 계산법 — 전월세 전환율 5.25% (2026)</title>
+<meta name="description" content="2026년 12월 기준금리 3.25%와 법정 전월세 전환율 5.25%, 전세대출 금리, 월세 세액공제 17%를 반영해 전세와 월세의 월 환산 비용·손익분기 전환율을 예시로 설명.">
+<meta name="keywords" content="전세 월세 비교, 전세 vs 월세 계산, 전월세 전환율 5.25%, 전월세 전환율 계산법, 월세 세액공제 17%, 월세 세액공제 15%, 버팀목 전세자금대출 금리, 전세자금대출 금리 비교, 전세 월세 손익분기, 자기자금 기회비용">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/guides/rent-vs-jeonse-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="전세 vs 월세 손익분기 계산법 — 전월세 전환율 5.25% (2026)">
+<meta property="og:description" content="2026년 12월 기준금리 3.25%와 법정 전월세 전환율 5.25%, 전세대출 금리, 월세 세액공제 17%를 반영해 전세와 월세의 월 환산 비용·손익분기 전환율을 예시로 설명.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/guides/rent-vs-jeonse-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전세 vs 월세 손익분기 계산법 — 무료 웹 도구">
+<meta property="article:published_time" content="2026-12-27T23:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T23:30:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세 vs 월세 손익분기 계산법 — 전월세 전환율 5.25% (2026)">
+<meta name="twitter:description" content="2026년 12월 기준금리 3.25%와 법정 전월세 전환율 5.25%, 전세대출 금리, 월세 세액공제 17%를 반영해 전세와 월세의 월 환산 비용·손익분기 전환율을 예시로 설명.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="전세 vs 월세 손익분기 계산법 — 무료 웹 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ohs575-lab.github.io/tools/guides/rent-vs-jeonse-guide.html#article",
+      "headline": "전세 vs 월세 손익분기 계산법 — 전월세 전환율 5.25%·월세 세액공제 17%",
+      "description": "2026년 12월 기준금리 3.25%와 법정 전월세 전환율 5.25%, 전세자금대출 금리, 월세 세액공제 17%·15%, 자기자금 기회비용을 반영해 전세와 월세의 월 환산 비용과 손익분기 전환율을 계산하는 법을 예시로 설명합니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": { "@type": "Organization", "name": "ohs575-lab" },
+      "publisher": { "@type": "Organization", "name": "ohs575-lab", "url": "https://ohs575-lab.github.io/" },
+      "mainEntityOfPage": "https://ohs575-lab.github.io/tools/guides/rent-vs-jeonse-guide.html",
+      "image": "https://ohs575-lab.github.io/tools/assets/og-image.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "실전 가이드", "item": "https://ohs575-lab.github.io/tools/guides/" },
+        { "@type": "ListItem", "position": 4, "name": "전세 vs 월세 손익분기 계산법", "item": "https://ohs575-lab.github.io/tools/guides/rent-vs-jeonse-guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">무료 웹 도구</span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="../image-compressor.html">이미지 압축</a>
+      <a href="../merge-pdf.html">PDF 합치기</a>
+      <a href="../salary-calculator.html">실수령액</a>
+      <a href="../yearend-tax-calculator.html">연말정산</a>
+      <a href="./" aria-current="page">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="guide-article">
+      <header class="hero guide-hero">
+        <ul class="badges"><li>부동산 · 전월세</li><li>2026년 12월 기준</li></ul>
+        <h1>전세 vs 월세 손익분기 계산법</h1>
+        <p class="lede">전세 3억과 월세 보증금 5천만 원·월 130만 원 중 어느 쪽이 유리할까요? 답은 “보증금이 얼마냐”가 아니라, 두 선택을 <strong>매달 드는 비용</strong>으로 바꿔 놓으면 보입니다. 2026년 12월 기준금리와 전세자금대출 금리, 법정 전월세 전환율, 월세 세액공제를 모두 넣어 손익분기를 계산하는 방법을 차근차근 정리했습니다.</p>
+        <p class="guide-meta">2026년 12월 27일 기준 · 약 10분 · 무료 웹 도구 편집팀</p>
+      </header>
+
+      <aside class="summary-box">
+        <h2>한눈에 보기</h2>
+        <ul>
+          <li><strong>법정 전월세 전환율</strong>은 한국은행 기준금리 + 2%포인트(최대 연 10%). 2026년 11월 26일 기준금리 <strong>3.25%</strong>이므로 상한은 <strong>5.25%</strong>입니다.</li>
+          <li><strong>전세 월 비용</strong> = 전세대출 이자 + 자기자금 기회비용 + 관리비. <strong>월세 월 비용</strong> = 월세 + 관리비 − 월세 세액공제.</li>
+          <li><strong>전세대출 금리</strong>: 버팀목 전세자금 기본금리 연 2.5~3.5%(2026.10.19 기준), 시중은행 공시 최저 연 4.45~5.00%(2026.12 금융감독원 공시).</li>
+          <li><strong>월세 세액공제</strong>: 총급여 5,500만 원 이하 17%, 5,500만~8,000만 원 15%. 연 월세 1,000만 원 한도로 연 최대 170만 원·150만 원.</li>
+          <li>예시(전세 3억·대출 2억@4.8% vs 월세 보증금 5천·월 130만)에서 <strong>전세가 월 13만 7,500원, 2년 330만 원</strong> 유리했습니다.</li>
+        </ul>
+      </aside>
+
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#start">비교의 출발점: 두 선택을 월 비용으로 바꾸기</a></li>
+          <li><a href="#loan">2026년 12월 전세자금대출 금리</a></li>
+          <li><a href="#convert">법정 전월세 전환율 5.25% 읽는 법</a></li>
+          <li><a href="#credit">월세 세액공제 17%·15% 요건과 한도</a></li>
+          <li><a href="#example">손익분기 계산 예시: 전세 3억 vs 월세 130만</a></li>
+          <li><a href="#breakeven">손익분기 전환율 — 언제 월세가 유리해지나</a></li>
+          <li><a href="#checklist">계약 전 체크리스트</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+        <section id="start">
+          <h2>1. 비교의 출발점: 두 선택을 월 비용으로 바꾸기</h2>
+          <p>전세와 월세를 비교할 때 흔히 “전세는 이자가 아깝고, 월세는 나가는 돈이 아깝다”는 식으로 감으로 판단합니다. 숫자로 비교하려면 <strong>같은 기준</strong>이 필요합니다. 가장 좋은 기준은 <strong>매달 부담하는 비용</strong>입니다. 전세는 매달 월세를 내지 않는 대신, 빌린 돈의 이자와 내 돈이 묶여 있는 기회비용을 냅니다. 월세는 매달 현금이 나가는 대신, 적은 보증금으로 목돈 부담이 줄어듭니다.</p>
+          <ul>
+            <li><strong>전세 월 환산 비용</strong> = (전세대출 금액 × 연 이자율 ÷ 12) + (자기자금 × 기회비용 수익률 ÷ 12) + 전세 집 관리비</li>
+            <li><strong>월세 월 환산 비용</strong> = 월세 + 월세 집 관리비 − (연간 월세 세액공제 ÷ 12)</li>
+          </ul>
+          <p>여기서 <strong>자기자금 기회비용</strong>은 “전세 보증금에 묶어 두지 않았다면 예금·채권 등에 넣어 얻었을 세후 수익”입니다. 2026년 12월 기준금리가 3.25%이므로 기본값으로 3.25%를 두면 무난하지만, 실제 예금 금리나 투자 성향에 따라 2~4% 사이에서 조정해 보는 것이 좋습니다. 관리비는 두 매물의 실제 고지 금액을 각각 넣어야 공정하게 비교됩니다.</p>
+          <p>두 월 환산 비용의 차이가 곧 한 달 손익입니다. 그 차이에 12개월과 비교 기간을 곱하면 1년·2년(전세 만기), 4년(갱신 1회) 뒤 누적 차이를 볼 수 있습니다. 단, 전세대출 원금 자체는 계약이 끝날 때 돌려받으므로 비용이 아니라 보증금 반환이며, 보증금을 돌려받지 못하는 위험은 별도로 살펴야 합니다.</p>
+        </section>
+
+        <section id="loan">
+          <h2>2. 2026년 12월 전세자금대출 금리</h2>
+          <p>전세대출 이자는 크게 <strong>정책상품(주택도시기금 버팀목)</strong>과 <strong>시중은행 상품</strong>으로 나뉩니다. 2026년 12월 현재 확인된 수치는 다음과 같습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>구분</th><th>금리 (연)</th><th>기준·비고</th></tr></thead>
+              <tbody>
+                <tr><td>버팀목 전세자금대출 (기본)</td><td>2.5% ~ 3.5%</td><td>2026.10.19 고시 기준 · 부부합산 소득·보증금 구간별 차등(예: 소득 2천만 원 이하·보증금 5천만 원 이하 2.5%)</td></tr>
+                <tr><td>신혼가구 버팀목 (기본)</td><td>1.9% ~ 3.3%</td><td>2026.10.19 고시 기준 · 우대금리 적용 시 최저 1.0%</td></tr>
+                <tr><td>시중은행 전세자금대출</td><td>최저 4.45% ~ 5.00%</td><td>2026.12 금융감독원 금융상품통합비교공시 · 신한 4.45%, 국민·우리 4.53%, 카카오뱅크 4.68%, 하나 5.00% 선</td></tr>
+                <tr><td>시중은행 실제 평균</td><td>약 4.4% ~ 5.1%</td><td>2026년 10월 신규 취급분 평균 보도 기준(은행연합회 공시 인용) · 우대조건을 다 채운 최저금리보다 높음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">출처: 국민은행 버팀목 전세자금대출 상품공시(2026.10.19 시행), 금융감독원 금융상품통합비교공시(2026.12), 은행연합회 신규 취급 평균금리 보도(2026.11).</p>
+          <p>버팀목 전세자금대출은 무주택 세대주·부부합산 소득 5,000만 원 이하(2자녀 이상 6,000만 원, 신혼 7,500만 원) 등 요건을 충족해야 하고, 대출한도는 일반가구 기준 수도권 1억 2,000만 원(임차보증금의 70% 이내)입니다. 신혼·2자녀 이상 가구는 한도와 비율이 더 높습니다. 요건에 해당한다면 시중은행보다 1~2%포인트 낮은 금리를 기대할 수 있으니, 계약 전에 주택도시기금 포털이나 수탁은행에서 자격과 한도를 먼저 확인하세요.</p>
+          <p>전세대출에는 이자 외에 <strong>보증료</strong>가 붙습니다. 보증기관(HUG·HF·SGI 서울보증)과 보증금·신용에 따라 요율이 다르고, 보증금 반환보증과 별개로 보험료를 내는 구조입니다. 계산기를 쓸 때는 금융회사에서 안내받은 “이자율”을 넣되, 보증료와 인지세·중도상환수수료는 별도 비용으로 기억해 두는 것이 안전합니다.</p>
+        </section>
+
+        <section id="convert">
+          <h2>3. 법정 전월세 전환율 5.25% 읽는 법</h2>
+          <p>전월세 전환율은 <strong>보증금을 줄이고 그만큼 월세로 돌릴 때</strong> 적용하는 비율입니다. 주택임대차보호법 제7조의2와 시행령 제9조에 따라 <strong>한국은행 기준금리 + 연 2%포인트</strong>이며, 최대 연 10%를 넘을 수 없습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>기준</th><th>값</th><th>설명</th></tr></thead>
+              <tbody>
+                <tr><td>한국은행 기준금리</td><td>연 3.25%</td><td>2026년 11월 26일 3.00% → 3.25% 인상, 12월 현재 유지</td></tr>
+                <tr><td>가산 이율</td><td>연 2%포인트</td><td>주택임대차보호법 시행령 제9조 제2항</td></tr>
+                <tr><td>법정 전환율 상한</td><td><strong>연 5.25%</strong></td><td>기준금리 + 2%p · 최대 10% 한도 내</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>예를 들어 전세 3억 원이던 집을 <strong>보증금 5,000만 원 + 월세</strong>로 바꾸자고 하면, 전환 대상 보증금은 2억 5,000만 원입니다. 여기에 5.25%를 적용하면 연 1,312만 5,000원, 월로는 <strong>109만 3,750원</strong>이 상한선의 참고 월세가 됩니다. 임대인이 이보다 높은 월세를 제시하면 전환율을 다시 확인해 볼 필요가 있습니다.</p>
+          <p>다만 이 상한은 <strong>임대인이 보증금을 월세로 전환할 때</strong> 적용되는 기준입니다. 동네의 다른 매물(전세 3억 vs 월세 보증금 5천·월 130만)을 비교할 때는 법 위반 여부를 따지는 기준이 아니라 <strong>참고 지표</strong>로만 쓰세요. 서로 다른 집의 전세와 월세를 비교할 때는 앞에서 설명한 월 환산 비용 계산이 더 정확합니다.</p>
+        </section>
+
+        <section id="credit">
+          <h2>4. 월세 세액공제 17%·15% 요건과 한도</h2>
+          <p>월세를 내는 무주택 근로자라면 연말정산에서 <strong>월세액 세액공제</strong>를 받을 수 있습니다. 2026년 귀속 기준으로 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 <strong>17%</strong>, 총급여 5,500만 원 초과 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 <strong>15%</strong>입니다. 공제 대상 월세액은 <strong>연 1,000만 원</strong>이 한도이므로 최대 공제액은 각각 연 170만 원, 150만 원입니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>총급여</th><th>공제율</th><th>연 공제 대상 월세 한도</th><th>최대 세액공제</th></tr></thead>
+              <tbody>
+                <tr><td>5,500만 원 이하</td><td>17%</td><td>1,000만 원</td><td>170만 원</td></tr>
+                <tr><td>5,500만 원 초과 ~ 8,000만 원 이하</td><td>15%</td><td>1,000만 원</td><td>150만 원</td></tr>
+                <tr><td>8,000만 원 초과</td><td>—</td><td>—</td><td>해당 없음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">조세특례제한법 제95조의2, 국세청 월세액 세액공제 안내(2026년 개정 반영).</p>
+          <p>요건은 다음 네 가지를 모두 확인해야 합니다. 첫째, 12월 31일 현재 <strong>무주택 세대의 세대주</strong>(세대주가 공제를 받지 않는 경우 세대원, 요건을 갖춘 배우자 포함)여야 합니다. 둘째, 임차 주택이 <strong>국민주택규모(전용 85㎡) 이하이거나 기준시가 4억 원 이하</strong>여야 합니다(주거용 오피스텔·고시원 포함, 기본공제대상 자녀·손자녀가 3명 이상이면 면적 기준 100㎡까지). 셋째, 임대차계약서 주소와 주민등록표등본 주소가 같아야 합니다. 넷째, 본인 또는 기본공제대상자 명의 계약이어야 합니다.</p>
+          <p>2026년부터는 세대주와 <strong>다른 시·군·구에 사는 배우자</strong>도 요건을 갖추면 각자 낸 월세를 공제받을 수 있습니다. 다만 부부가 받는 공제 대상 월세액은 합쳐서 연 1,000만 원까지입니다. 공제는 세금에서 직접 빼 주는 <strong>세액공제</strong>이므로, 월세를 낼 때 계산기에 공제율을 넣어 월 부담이 얼마나 줄어드는지 미리 확인해 보면 전세와의 비교가 정확해집니다. 실제 환급액은 그해 산출세액 이내에서만 적용되므로 연말정산에서 확정됩니다.</p>
+        </section>
+
+        <section id="example">
+          <h2>5. 손익분기 계산 예시: 전세 3억 vs 월세 130만</h2>
+          <p>가정을 하나 세워 직접 계산해 보겠습니다. <strong>전세</strong>는 보증금 3억 원, 전세자금대출 2억 원(연 4.8%), 자기자금 1억 원의 기회비용 3.25%, 관리비 월 10만 원입니다. <strong>월세</strong>는 보증금 5,000만 원, 월세 130만 원, 관리비 월 15만 원이고, 총급여 5,500만 원 이하 근로자로 월세 세액공제 17%를 적용합니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>구분</th><th>계산</th><th>월 금액</th></tr></thead>
+              <tbody>
+                <tr><td>전세 · 대출이자</td><td>2억 × 4.8% ÷ 12</td><td>800,000원</td></tr>
+                <tr><td>전세 · 자기자금 기회비용</td><td>1억 × 3.25% ÷ 12</td><td>270,833원</td></tr>
+                <tr><td>전세 · 관리비</td><td>입력값</td><td>100,000원</td></tr>
+                <tr class="is-current"><td><strong>전세 월 환산 비용</strong></td><td>합계</td><td><strong>1,170,833원</strong></td></tr>
+                <tr><td>월세 · 월세</td><td>입력값</td><td>1,300,000원</td></tr>
+                <tr><td>월세 · 관리비</td><td>입력값</td><td>150,000원</td></tr>
+                <tr><td>월세 · 세액공제</td><td>min(1,560만, 1,000만) × 17% ÷ 12</td><td>−141,667원</td></tr>
+                <tr class="is-current"><td><strong>월세 월 환산 비용</strong></td><td>합계</td><td><strong>1,308,333원</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">2026년 12월 27일 기준 계산기로 산출한 값입니다.</p>
+          <p>결과는 <strong>전세가 월 137,500원 저렴</strong>합니다. 2년이면 330만 원 차이입니다. 월세 세액공제 17%를 반영하고도 전세가 유리한 이유는, 전세대출 금리 4.8%와 자기자금 기회비용을 섞은 전세의 조달 비용률이 월세의 실효 전환율보다 낮기 때문입니다. 만약 월세가 130만 원이 아니라 150만 원이었다면 결과가 달라집니다.</p>
+          <p>반대로 전세대출 금리가 6%까지 오르거나 자기자금 기회비용을 5%로 잡으면 전세의 금융비용이 커져 손익분기가 월세 쪽으로 기웁니다. 금리와 수익률은 변하므로, 계산기에서 금리·기회비용·월세를 각각 바꿔 보며 내 상황에서의 손익분기를 확인하는 것이 좋습니다.</p>
+        </section>
+
+        <section id="breakeven">
+          <h2>6. 손익분기 전환율 — 언제 월세가 유리해지나</h2>
+          <p>같은 예시에서 보증금 차액은 전세 3억 원 − 월세 5,000만 원 = <strong>2억 5,000만 원</strong>입니다. 이 차액을 기준으로 두 비율을 비교해 보겠습니다.</p>
+          <ul>
+            <li><strong>전세 조달 비용률(손익분기 전환율)</strong> = 연 (대출이자 960만 + 기회비용 325만) ÷ 2억 5,000만 = <strong>5.14%</strong></li>
+            <li><strong>월세 실효 전환율</strong> = (연 월세 1,560만 − 세액공제 170만) ÷ 2억 5,000만 = <strong>5.56%</strong></li>
+            <li><strong>법정 전환율 상한</strong> = 3.25% + 2%p = <strong>5.25%</strong></li>
+          </ul>
+          <p>월세 실효 전환율(5.56%)이 손익분기 전환율(5.14%)보다 높으므로 월세가 더 비쌉니다. <strong>월세 실효 전환율이 손익분기 전환율보다 낮으면 월세가 유리</strong>하고, 높으면 전세가 유리하다고 기억하면 됩니다. 이 예시의 월세는 법정 전환율 상한(5.25%) 기준 환산 월세 109만 3,750원보다도 18.9% 높은 수준입니다(다만 법정 상한은 같은 임대인의 전환에 적용되는 기준이라 다른 매물 비교에서는 참고용입니다).</p>
+          <div class="note">관리비를 제외한 금융비용 기준의 비교입니다. 두 집의 관리비 차이가 크다면 손익분기 판단이 달라질 수 있으니, 최종 비교는 관리비와 세액공제까지 모두 반영한 계산기의 ‘월 환산 비용’으로 확인하세요.</div>
+          <p>전세보증금이 클수록, 대출 비중이 클수록, 대출금리가 높을수록 전세의 조달 비용률이 올라갑니다. 반대로 전세대출 금리가 낮은 버팀목 상품을 쓸 수 있거나 목돈 운용 수익률이 낮다면 전세가 유리해집니다. 월세 세액공제는 총급여 5,500만 원 이하에서 17%로 가장 크므로, 소득 구간에 따라 월세의 실효 비용이 달라지는 점도 잊지 마세요.</p>
+        </section>
+
+        <section id="checklist">
+          <h2>7. 계약 전 체크리스트</h2>
+          <ol>
+            <li><strong>전세대출 한도·금리 먼저 확인</strong> — 버팀목 자격(소득·순자산·무주택 세대주)과 한도(일반 수도권 1.2억 원, 보증금의 70% 이내)를 확인하고, 시중은행 상품은 최저금리만 보지 말고 실제 받을 수 있는 금리와 보증료를 함께 확인합니다.</li>
+            <li><strong>보증금 반환보증 가입 가능 여부 확인</strong> — HUG·HF·SGI의 전세보증금 반환보증은 집값·보증금·선순위 채권에 따라 가입이 제한될 수 있습니다. 계약 전에 가능 여부와 보험료를 확인하고, 가입 가능한 매물인지 확인하세요.</li>
+            <li><strong>등기부등본·선순위 채권 확인</strong> — 근저당·가압류·신탁 등록 여부와 임대인과의 관계를 확인합니다. 권리관계가 복잡하면 전세대출과 보증보험 가입이 거절될 수 있습니다.</li>
+            <li><strong>전입신고·확정일자</strong> — 잔금일에 바로 전입신고와 확정일자를 받아야 대항력·우선변제권을 갖춥니다.</li>
+            <li><strong>갱신·증액 규칙 확인</strong> — 계약 갱신 시 차임·보증금 증액은 20분의 1(5%)을 넘지 못하고, 증액 후 1년 이내 재증액은 금지됩니다. 갱신청구권과 전월세 전환율 상한(5.25%)도 함께 기억하세요.</li>
+            <li><strong>월세라면 현금영수증·계좌이체 증빙</strong> — 월세 세액공제를 못 받더라도 현금영수증을 발급받으면 카드 사용액 소득공제(30%)에 반영될 수 있습니다. 계좌이체 영수증은 세액공제 증빙으로 제출합니다.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>8. 자주 묻는 질문</h2>
+          <h3>전세대출 이자만 계산하면 되나요?</h3>
+          <p>아니요. 전세는 내 돈(자기자금)도 보증금에 묶이므로 그 돈을 다른 곳에 두었을 때의 기회비용을 함께 넣어야 월세와 공정하게 비교됩니다. 계산기의 ‘자기자금 기회비용 수익률’에 세후 예금·채권 수익률을 넣으세요.</p>
+          <h3>전월세 전환율과 손익분기 전환율은 무엇이 다른가요?</h3>
+          <p>전월세 전환율은 법에서 정한 상한(기준금리 + 2%p, 2026년 12월 5.25%)이고, 손익분기 전환율은 내 전세 자금 조달 비용률(대출이자 + 기회비용 ÷ 보증금 차액)입니다. 월세의 실효 전환율이 손익분기 전환율보다 높으면 전세가, 낮으면 월세가 유리합니다.</p>
+          <h3>월세 세액공제는 월세를 내는 달마다 바로 돌려받나요?</h3>
+          <p>아니요. 연말정산에서 1년간 낸 월세액을 기준으로 세액공제를 신청해 돌려받습니다. 계산기는 연간 공제액을 12로 나눠 월 비용에서 빼서 보여 주는데, 실제 환급은 근로자가 요건을 충족하고 회사에 서류를 제출해야 반영됩니다.</p>
+          <h3>기준금리가 오르면 월세가 바로 오르나요?</h3>
+          <p>전월세 전환율 상한은 기준금리에 연동되므로 기준금리가 오르면 상한도 오릅니다. 다만 기존 계약의 월세를 바로 바꿀 수 있는 것은 아니고, 갱신이나 전환 시점에 계약 조건과 법정 상한을 확인해야 합니다.</p>
+          <h3>두 집의 전세·월세를 비교할 때 가장 중요한 입력값은 무엇인가요?</h3>
+          <p>전세 쪽은 대출금리와 대출 비중, 월세 쪽은 월세와 세액공제율입니다. 여기에 두 집의 관리비 차이를 정확히 넣어야 실제 부담이 비슷해집니다.</p>
+        </section>
+
+        <div class="guide-cta">
+          <h3>내 조건으로 바로 계산해 보기</h3>
+          <p>전세 보증금·대출 금리·기회비용과 월세·관리비·세액공제를 넣으면 월 환산 비용과 손익분기 전환율을 바로 보여 줍니다.</p>
+          <div class="guide-cta-row">
+            <a class="btn btn-primary" href="../rent-vs-jeonse-calculator.html">전세 vs 월세 비교 계산기 →</a>
+            <a class="btn btn-secondary" href="../loan-calculator.html">대출이자 계산기 →</a>
+            <a class="btn btn-secondary" href="../yearend-tax-calculator.html">연말정산 계산기 →</a>
+          </div>
+        </div>
+
+        <div class="guide-other">
+          <h2>다른 가이드</h2>
+          <div class="guide-grid">
+            <a class="guide-card" href="./compound-etf-guide.html"><span class="guide-tag">투자</span><h3>복리·적립식 ETF 장기투자 계산법</h3><p>72법칙과 2026년 ETF 세금 구조.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./resell-margin-guide.html"><span class="guide-tag">판매</span><h3>온라인 판매·리셀 마진 계산법</h3><p>플랫폼 수수료와 손익분기 판매가.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./yearend-tax-checklist.html"><span class="guide-tag">세금</span><h3>연말정산 환급 늘리는 절세 체크리스트</h3><p>카드·연금저축·IRP·월세·기부금.</p><span class="guide-go">읽어 보기 →</span></a>
+            <a class="guide-card" href="./2026-salary-take-home-guide.html"><span class="guide-tag">직장인</span><h3>2026년 4대보험 요율 &amp; 실수령액</h3><p>요율·상하한과 연봉별 표.</p><span class="guide-go">읽어 보기 →</span></a>
+          </div>
+        </div>
+
+        <div class="guide-sources">
+          <h3>기준일과 출처</h3>
+          <p>이 글의 수치는 2026년 12월 27일에 확인한 공개 자료를 기준으로 정리했습니다.</p>
+          <ol>
+            <li>한국은행, 「통화정책방향」(2026.11.26) — 기준금리 연 3.25% (3.00% → 3.25%).</li>
+            <li>국가법령정보센터, 주택임대차보호법 제7조의2 및 같은 법 시행령 제9조 — 월차임 전환 시 산정률(기준금리 + 연 2%, 최대 연 10%).</li>
+            <li>KB국민은행, 버팀목 전세자금대출 상품공시(2026.10.19 기준) — 기본금리 2.5~3.5%, 신혼가구 1.9~3.3%, 한도·요건.</li>
+            <li>금융감독원 금융상품통합비교공시(2026년 12월) 및 은행연합회 신규 취급 평균금리 보도(2026.11) — 시중은행 전세자금대출 금리.</li>
+            <li>국세청, 월세액 세액공제 안내(2026년 개정 반영) — 공제율 17%·15%, 연 1,000만 원 한도, 요건.</li>
+            <li>조세특례제한법 제95조의2 — 월세액 세액공제.</li>
+          </ol>
+          <p>이 글은 일반적인 정보 제공을 목적으로 하며 부동산·세무·법률 상담이 아닙니다. 금리와 세법은 바뀔 수 있으니 계약 전 금융회사·주택도시기금·국세청 자료를 확인하세요.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>모든 계산과 파일 처리는 브라우저에서만 이루어집니다.</span>
+    <div class="footer-links">
+      <a href="../../">홈</a>
+      <a href="../">도구 모음</a>
+      <a href="./">가이드</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

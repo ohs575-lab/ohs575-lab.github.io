@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator — URL, Wi-Fi &amp; Email (Free, Offline)</title>
+<meta name="description" content="Create QR codes for URLs, text, Wi-Fi credentials and email instantly. Adjust size, colours and error correction, then download PNG. Generated locally.">
+<meta name="keywords" content="qr code generator, qr code maker, wifi qr code, create qr code free, qr code png download, offline qr generator">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/qr-generator.html"><link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/qr-generator.html"><link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/qr-generator.html"><link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/qr-generator.html"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="QR Code Generator — URL, Wi-Fi &amp; Email (Free, Offline)">
+<meta property="og:description" content="Create QR codes for URLs, text, Wi-Fi credentials and email instantly. Adjust size, colours and error correction, then download PNG. Generated locally.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/qr-generator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR Code Generator — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code Generator — URL, Wi-Fi &amp; Email (Free, Offline)">
+<meta name="twitter:description" content="Create QR codes for URLs, text, Wi-Fi credentials and email instantly. Adjust size, colours and error correction, then download PNG. Generated locally.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="QR Code Generator — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/en/qr-generator.html#app",
+      "name": "QR Code Generator",
+      "url": "https://ohs575-lab.github.io/tools/en/qr-generator.html",
+      "description": "Create QR codes for URLs, text, Wi-Fi credentials and email addresses instantly. Adjust size, colours and error correction, then download PNG. Generated locally in your browser.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "QR code from URL or text",
+        "Wi-Fi network QR code (WPA/WEP/open, hidden SSID)",
+        "Email QR code with subject and body",
+        "Adjustable size, foreground and background colours",
+        "Error correction level L/M/Q/H",
+        "PNG download, generated locally with no CDN or upload"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "ohs575-lab",
+        "url": "https://ohs575-lab.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ohs575-lab.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Web Tools",
+          "item": "https://ohs575-lab.github.io/tools/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "QR Code Generator",
+          "item": "https://ohs575-lab.github.io/tools/en/qr-generator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it free for commercial use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QR codes made here are free for print, business cards, posters and shop signage. Your content is encoded directly — no expiring tracking redirect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a Wi-Fi QR code work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The SSID and password are encoded as WIFI:T:WPA;S:name;P:password;; — scanning with a phone camera offers to join the network. Since the password is inside the code, share it with care in public places."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which error correction level should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Higher levels survive more damage or obstruction. Use M (15%) by default; choose Q (25%) or H (30%) for logos or wear-prone placements — the code gets denser for the same content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How large should a printed QR code be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly 1/10 of the scanning distance: 1.5 cm or more on a business card, 3–5 cm or more on posters, with at least 4 modules of light margin around the code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once the page has loaded, the QR library ships with the site, so codes are generated in your browser without any external CDN or server. Your content is never sent anywhere."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script></head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span>Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span>Compress</span></a>
+      <a href="./merge-pdf.html"><span>Merge PDF</span></a>
+      <a href="../salary-calculator.html?lang=en"><span>Take-home Pay</span></a>
+      <a href="../character-counter.html?lang=en"><span>Char Count</span></a>
+      <a href="./qr-generator.html" aria-current="page"><span>QR Code</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current">EN</span><a href="../qr-generator.html" hreflang="ko" title="View this page in Korean">한국어</a></div></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span>QR Code Generator</span></h1>
+      <p class="lede">
+        <span>Enter a URL, text, Wi-Fi credentials or an email address and a QR code appears instantly. Adjust size, foreground/background colours and error correction, then download PNG. It is generated locally by pure JavaScript bundled with this site — no CDN, no upload.</span>
+      </p>
+      <ul class="badges">
+        <li><span>No external CDN</span></li>
+        <li><span>URL · Wi-Fi · Email</span></li>
+        <li><span>Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <section class="card tool-card">
+      <div class="qr-layout">
+        <div>
+          <div class="tabbar" role="tablist" aria-label="QR content type">
+            <button type="button" role="tab" data-tab="text" aria-selected="true" id="tabText"><span>URL · Text</span></button>
+            <button type="button" role="tab" data-tab="wifi" aria-selected="false" id="tabWifi"><span>Wi-Fi</span></button>
+            <button type="button" role="tab" data-tab="email" aria-selected="false" id="tabEmail"><span>Email</span></button>
+          </div>
+
+          <div class="tab-panel" data-panel="text" role="tabpanel" aria-labelledby="tabText" style="margin-top:12px">
+            <div class="field">
+              <label for="qrText"><span>URL or text</span></label>
+              <textarea id="qrText" rows="4" style="min-height:96px" autocomplete="off" spellcheck="false" placeholder="e.g. https://ohs575-lab.github.io/tools/ or any message"></textarea>
+              <p class="hint"><span>Korean and emoji are encoded as UTF-8; longer text makes a denser code.</span></p>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="wifi" role="tabpanel" aria-labelledby="tabWifi" style="margin-top:12px" hidden>
+            <div class="options" style="margin-top:0">
+              <div class="field">
+                <label for="wifiSsid"><span>Network name (SSID)</span></label>
+                <input type="text" id="wifiSsid" autocomplete="off" spellcheck="false" placeholder="e.g. MyHomeWiFi">
+              </div>
+              <div class="field">
+                <label for="wifiSec"><span>Security</span></label>
+                <select id="wifiSec">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (open)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wifiPass"><span>Password</span></label>
+                <input type="text" id="wifiPass" autocomplete="off" spellcheck="false" placeholder="Password">
+              </div>
+              <div class="field">
+                <span class="field-label"><span>Hidden network</span></span>
+                <label class="check-row"><input type="checkbox" id="wifiHidden"> <span>SSID is not broadcast</span></label>
+              </div>
+            </div>
+            <p class="hint"><span>The password is embedded in the QR code itself; take care when posting it in public.</span></p>
+          </div>
+
+          <div class="tab-panel" data-panel="email" role="tabpanel" aria-labelledby="tabEmail" style="margin-top:12px" hidden>
+            <div class="options" style="margin-top:0">
+              <div class="field span-2">
+                <label for="emailTo"><span>Recipient email</span></label>
+                <input type="email" id="emailTo" autocomplete="off" spellcheck="false" placeholder="e.g. hello@example.com">
+              </div>
+              <div class="field span-2">
+                <label for="emailSubject"><span>Subject (optional)</span></label>
+                <input type="text" id="emailSubject" autocomplete="off" placeholder="Subject">
+              </div>
+              <div class="field span-2">
+                <label for="emailBody"><span>Body (optional)</span></label>
+                <textarea id="emailBody" rows="3" style="min-height:96px" placeholder="Message body"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="options">
+            <div class="field">
+              <label for="qrSize"><span>Output size</span></label>
+              <div class="field-row">
+                <input type="range" id="qrSize" min="128" max="1024" step="32" value="320">
+                <span class="range-val" id="qrSizeVal">320px</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qrFg"><span>Foreground (code)</span></label>
+              <input type="color" id="qrFg" value="#000000">
+            </div>
+            <div class="field">
+              <label for="qrBg"><span>Background</span></label>
+              <input type="color" id="qrBg" value="#ffffff">
+            </div>
+            <div class="field">
+              <label for="qrEcc"><span>Error correction</span></label>
+              <select id="qrEcc">
+                <option value="L">L (7%)</option>
+                <option value="M" selected>M (15%)</option>
+                <option value="Q">Q (25%)</option>
+                <option value="H">H (30%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-preview-box">
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="320" height="320" aria-label="QR code preview"></canvas>
+          </div>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled><span>Download PNG</span></button>
+          <div class="small-muted" id="qrInfo" style="text-align:center"></div>
+          <div class="small-muted" id="qrPayload" style="text-align:center;word-break:break-all"></div>
+        </div>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span>How to use</span></h2>
+        <ol class="steps">
+          <li>Enter the content in the 'URL · Text', 'Wi-Fi' or 'Email' tab.</li>
+          <li>Adjust size (128–1024 px), foreground/background colours and error correction (L/M/Q/H); the preview updates instantly.</li>
+          <li>Press 'Download PNG' and use the image on print, screens or business cards.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span>Tips for using QR codes</span></h2>
+        <ul>
+          <li><strong>Quiet zone</strong> — leave at least 4 modules of light margin around the code; this tool adds it automatically.</li>
+          <li><strong>Contrast</strong> — use a dark foreground on a light background; a lighter foreground than background will not scan.</li>
+          <li><strong>Error correction</strong> — M (15%) is fine for most uses; pick Q or H for small prints or wear-prone places.</li>
+          <li><strong>Print size</strong> — about 1/10 of the scanning distance (1.5 cm+ on business cards, 3–5 cm+ on posters).</li>
+          <li><strong>Wi-Fi</strong> — guests can scan and connect directly; remember the password is visible to anyone who scans.</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span>Frequently asked questions</span></h2>
+        <details>
+          <summary><span>Is it free for commercial use?</span></summary>
+          <p>Yes. QR codes made here are free for print, business cards, posters and shop signage. Your content is encoded directly — no expiring tracking redirect.</p>
+        </details>
+        <details>
+          <summary><span>How does a Wi-Fi QR code work?</span></summary>
+          <p>The SSID and password are encoded as WIFI:T:WPA;S:name;P:password;; — scanning with a phone camera offers to join the network. Since the password is inside the code, share it with care in public places.</p>
+        </details>
+        <details>
+          <summary><span>Which error correction level should I choose?</span></summary>
+          <p>Higher levels survive more damage or obstruction. Use M (15%) by default; choose Q (25%) or H (30%) for logos or wear-prone placements — the code gets denser for the same content.</p>
+        </details>
+        <details>
+          <summary><span>How large should a printed QR code be?</span></summary>
+          <p>Roughly 1/10 of the scanning distance: 1.5 cm or more on a business card, 3–5 cm or more on posters, with at least 4 modules of light margin around the code.</p>
+        </details>
+        <details>
+          <summary><span>Does it work offline?</span></summary>
+          <p>Once the page has loaded, the QR library ships with the site, so codes are generated in your browser without any external CDN or server. Your content is never sent anywhere.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span>Other tools</span></h2>
+        <div class="related">
+          <a href="../character-counter.html?lang=en"><strong><span>Character Counter</span></strong><span><span>EUC-KR / UTF-8 bytes</span></span></a>
+          <a href="../date-calculator.html?lang=en"><strong><span>Date &amp; D-day Calculator</span></strong><span><span>Date diff, age, business days</span></span></a>
+          <a href="./image-converter.html"><strong><span>Image Converter</span></strong><span><span>JPG ↔ PNG ↔ WebP</span></span></a>
+          <a href="../salary-calculator.html?lang=en"><strong><span>Take-Home Pay Calculator</span></strong><span><span>2026 deductions &amp; tax</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>All calculations and file processing happen in your browser only.</span>
+    <div class="footer-links"><a href="./">All tools</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a><a href="../qr-generator.html" hreflang="ko">한국어</a></div></div>
+</footer>
+<script src="../assets/app.js?v=4" defer></script>
+<script src="../assets/qrcode-generator.min.js?v=1" defer></script>
+<script src="../assets/qr-generator.js?v=1" defer></script>
+<script src="../assets/hub-ux.js?v=1" defer></script></body>
+</html>
