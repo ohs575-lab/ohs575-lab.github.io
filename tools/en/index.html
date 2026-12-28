@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
 <meta name="twitter:image:alt" content="Free Web Tools — 8 free local image &amp; PDF tools (no upload)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/tools.css?v=6">
+<link rel="stylesheet" href="../assets/tools.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +91,7 @@
         {
           "@type": "Question",
           "name": "Where are the Korean salary and tax calculators?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The full Korean hub at https://ohs575-lab.github.io/tools/ has 22 tools including Korean take-home pay, severance, year-end tax, 2027 car-tax prepayment, bonus take-home, freelance withholding, loan, savings, wage, rent vs jeonse, compound interest and resale margin calculators, plus 10 guides and 3 quizzes. Most calculator pages can also be switched to English with the EN button." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The full Korean hub at https://ohs575-lab.github.io/tools/ has 22 tools including Korean take-home pay, severance, year-end tax, 2027 car-tax prepayment, bonus take-home, freelance withholding, loan, savings, wage, rent vs jeonse, compound interest and resale margin calculators, plus 3 mini games, 4 quizzes and 10 guides. Most calculator pages can also be switched to English with the EN button." }
         }
       ]
     }
@@ -119,6 +119,15 @@
   </div>
 </header>
 
+<nav class="fwt-catnav" aria-label="Category shortcuts">
+  <div class="fwt-catnav-inner">
+    <a href="../" aria-current="page">🧰 Tools</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="../tests/">🧠 Quizzes</a>
+    <a href="../guides/">📖 Guides</a>
+  </div>
+</nav>
+
 <main id="main">
   <div class="wrap">
     <section class="hero">
@@ -144,8 +153,16 @@
       <div class="recent-row" id="recentRow"></div>
     </section>
 
+    <nav class="hub-tabs" id="hubTabs" aria-label="Categories">
+      <div class="hub-tablist" role="tablist" aria-label="Choose a category">
+        <button type="button" class="hub-tab" role="tab" data-cat="all" aria-selected="true">All<span class="hub-tab-n">8</span></button>
+        <button type="button" class="hub-tab" role="tab" data-cat="image" aria-selected="false">🖼 Image &amp; PDF<span class="hub-tab-n">7</span></button>
+        <button type="button" class="hub-tab" role="tab" data-cat="utility" aria-selected="false">⚙ Utilities<span class="hub-tab-n">1</span></button>
+      </div>
+    </nav>
+
     <section aria-label="Tools">
-      <div class="cat-block" id="cat-image">
+      <div class="cat-block" id="cat-image" data-cat="image">
         <div class="cat-head">
           <h2>Image &amp; PDF tools</h2>
           <span class="cat-count">7 tools</span>
@@ -197,7 +214,7 @@
         </div>
       </div>
 
-      <div class="cat-block" id="cat-utility">
+      <div class="cat-block" id="cat-utility" data-cat="utility">
         <div class="cat-head">
           <h2>QR &amp; utilities</h2>
           <span class="cat-count">1 tool</span>
@@ -234,7 +251,7 @@
 
       <section>
         <h2>Looking for Korean salary &amp; tax calculators?</h2>
-        <p>The full Korean tools hub at <a href="../" hreflang="ko">Free Web Tools (Korean hub)</a> has 22 tools, including Korean take-home pay, severance, year-end tax, 2027 car-tax prepayment, bonus take-home, freelance withholding, loan, savings, wage, rent vs jeonse, compound investment and resale margin calculators, plus 10 in-depth guides and 3 fun quizzes. The calculator pages also have an EN toggle.</p>
+        <p>The full Korean tools hub at <a href="../" hreflang="ko">Free Web Tools (Korean hub)</a> has 22 tools, including Korean take-home pay, severance, year-end tax, 2027 car-tax prepayment, bonus take-home, freelance withholding, loan, savings, wage, rent vs jeonse, compound investment and resale margin calculators, plus 3 mini games, 4 fun quizzes and 10 in-depth guides. The calculator pages also have an EN toggle.</p>
       </section>
 
       <section class="faq">
@@ -253,7 +270,7 @@
         </details>
         <details>
           <summary>Where are the Korean salary and tax calculators?</summary>
-          <p>The full Korean hub at <a href="../">/tools/</a> has 22 tools, 10 guides and 3 quizzes, and most calculator pages can be switched to English with the EN button. <a href="../salary-calculator.html?lang=en">Take-home pay</a> · <a href="../yearend-tax-calculator.html?lang=en">Year-end tax</a> · <a href="../severance-calculator.html?lang=en">Severance</a></p>
+          <p>The full Korean hub at <a href="../">/tools/</a> has 22 tools, 3 mini games, 4 quizzes and 10 guides, and most calculator pages can be switched to English with the EN button. <a href="../salary-calculator.html?lang=en">Take-home pay</a> · <a href="../yearend-tax-calculator.html?lang=en">Year-end tax</a> · <a href="../severance-calculator.html?lang=en">Severance</a></p>
         </details>
       </section>
     </div>
@@ -272,6 +289,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/hub-ux.js?v=1" defer></script>
+<script src="../assets/hub-ux.js?v=2" defer></script>
 </body>
 </html>

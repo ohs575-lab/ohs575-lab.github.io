@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2048 미니 퍼즐 — 무료 웹 게임 (방향키·스와이프)</title>
+<meta name="description" content="같은 숫자 두 개를 합쳐 2048을 만드세요. PC 방향키와 모바일 스와이프 모두 지원, 점수·최고점수 저장과 되돌리기 1회까지 가능한 무료 미니 퍼즐.">
+<meta name="keywords" content="2048, 2048 게임, 2048 미니 게임, 숫자 퍼즐, 합치기 게임, 무료 퍼즐 게임, 웹 게임, 스와이프 게임, 두뇌 게임, 미니게임">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/games/game-2048.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2048 미니 퍼즐 — 무료 웹 게임 (방향키·스와이프)">
+<meta property="og:description" content="같은 숫자 두 개를 합쳐 2048을 만드세요. PC 방향키와 모바일 스와이프 모두 지원, 점수·최고점수 저장과 되돌리기 1회까지.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/games/game-2048.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2048 미니 퍼즐 — 무료 웹 게임 (방향키·스와이프)">
+<meta name="twitter:description" content="같은 숫자 두 개를 합쳐 2048을 만드세요. PC 방향키와 모바일 스와이프 모두 지원, 점수·최고점수 저장과 되돌리기 1회까지.">
+<meta name="theme-color" content="#F5F7FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d97706'/%3E%3Ctext x='50' y='68' font-size='40' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E2048%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/games.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "2048 미니 퍼즐",
+      "url": "https://ohs575-lab.github.io/tools/games/game-2048.html",
+      "description": "같은 숫자 두 개를 합쳐 2048을 만드는 미니 퍼즐 게임. PC 방향키와 모바일 스와이프를 모두 지원하며 점수·최고 점수 저장, 되돌리기 1회, 2048 달성과 게임 오버 처리를 제공합니다.",
+      "genre": "숫자 퍼즐",
+      "gamePlatform": "웹 브라우저 (PC·모바일)",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Free Web Tools",
+        "url": "https://ohs575-lab.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "도구 허브", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "미니게임", "item": "https://ohs575-lab.github.io/tools/games/" },
+        { "@type": "ListItem", "position": 4, "name": "2048 미니 퍼즐", "item": "https://ohs575-lab.github.io/tools/games/game-2048.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Free Web Tools 미니게임 홈">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">Free Web Tools <small>미니게임</small></span>
+    </a>
+    <nav class="header-nav" aria-label="게임">
+      <a href="index.html">미니게임 허브</a>
+      <a href="reaction-test.html">반응속도</a>
+      <a href="fast-tap-game.html">1~25 누르기</a>
+      <a href="game-2048.html" aria-current="page">2048</a>
+      <a href="../tests/">심리테스트</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="../">🧰 도구</a>
+    <a href="../games/" aria-current="page">🎮 게임</a>
+    <a href="../tests/">🧠 테스트</a>
+    <a href="../guides/">📖 가이드</a>
+  </div>
+</nav>
+
+<main class="wrap game-main">
+  <section class="page-head">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>미니게임 03 · 2048 미니 퍼즐</p>
+    <h1>2048 미니 퍼즐<br><em>합쳐서 2048까지</em></h1>
+    <p class="lede">같은 숫자 두 개가 만나면 하나로 합쳐집니다. PC에서는 방향키, 모바일에서는 스와이프로 타일을 밀어 2048을 만들어 보세요.</p>
+    <ul class="badges">
+      <li>방향키 · 스와이프</li>
+      <li>점수 · 최고 점수 저장</li>
+      <li>되돌리기 1회</li>
+    </ul>
+  </section>
+
+  <div class="hud" aria-label="점수">
+    <div class="hud-item">
+      <span class="hud-label">점수</span>
+      <span class="hud-value" id="hudScore">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">최고 점수</span>
+      <span class="hud-value" id="hudBest">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">이동 횟수</span>
+      <span class="hud-value" id="hudMoves">0</span>
+    </div>
+  </div>
+
+  <div class="game-layout game-layout--split">
+    <section class="play-panel" aria-label="2048 게임">
+      <div class="g2048-wrap">
+        <div class="g2048-board" id="gBoard" role="application" aria-label="2048 게임판 — 방향키 또는 스와이프로 이동">
+          <div class="g2048-grid" aria-hidden="true">
+            <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+            <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+            <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+            <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+          </div>
+          <div class="g2048-tiles" id="gTiles"></div>
+        </div>
+        <div class="g2048-overlay" id="gOverlay" hidden></div>
+      </div>
+
+      <div class="g2048-dpad" role="group" aria-label="이동 방향 버튼">
+        <button type="button" class="dp-up" data-dir="up" aria-label="위로 이동">↑</button>
+        <button type="button" class="dp-left" data-dir="left" aria-label="왼쪽으로 이동">←</button>
+        <button type="button" class="dp-down" data-dir="down" aria-label="아래로 이동">↓</button>
+        <button type="button" class="dp-right" data-dir="right" aria-label="오른쪽으로 이동">→</button>
+      </div>
+
+      <div class="g2048-toolbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="undoBtn" disabled>↶ 되돌리기 (1회)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="newBtn">새 게임</button>
+      </div>
+      <p class="status-line" id="gStatus" role="status" aria-live="polite">방향키 또는 스와이프로 타일을 움직이세요.</p>
+    </section>
+
+    <aside class="panel info-card" aria-label="게임 방법">
+      <h2>이렇게 해요</h2>
+      <ul class="info-list">
+        <li>PC에서는 <span class="kbd">←</span> <span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">→</span> 방향키(또는 <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span>), 모바일에서는 <strong>스와이프</strong>로 타일을 밀어요.</li>
+        <li>같은 숫자 두 개가 만나면 하나로 합쳐지고, 합쳐진 숫자만큼 <strong>점수</strong>가 올라가요.</li>
+        <li>한 번 합쳐진 타일은 같은 이동에서 다시 합쳐지지 않습니다.</li>
+        <li>이동할 때마다 빈 칸에 <strong>2 또는 4</strong>가 새로 나타나요.</li>
+        <li>실수했다 싶으면 <strong>되돌리기 1회</strong>로 직전 상태로 돌아갈 수 있어요.</li>
+      </ul>
+      <h2>2048을 넘으면?</h2>
+      <p style="margin:0;font-size:0.9rem;color:var(--muted)">2048을 만들면 달성 화면이 뜨고, ‘계속하기’를 누르면 더 큰 숫자에 도전할 수 있어요. 점수와 최고 점수는 이 브라우저에만 저장됩니다.</p>
+    </aside>
+  </div>
+
+  <section aria-label="다른 미니게임" style="margin-top:28px">
+    <h2 class="section-title-lg">다른 미니게임도 해보세요</h2>
+    <div class="related-grid">
+      <a class="related-link" href="reaction-test.html">
+        <span class="rl-emoji" aria-hidden="true">⚡</span>
+        <span class="rl-body"><span class="rl-title">반응속도 테스트</span><span class="rl-desc">초록불이 켜지면 바로 탭</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="fast-tap-game.html">
+        <span class="rl-emoji" aria-hidden="true">🔢</span>
+        <span class="rl-body"><span class="rl-title">1~25 빠르게 누르기</span><span class="rl-desc">5×5 랜덤 격자 타임어택</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="../tests/relationship-test.html">
+        <span class="rl-emoji" aria-hidden="true">💌</span>
+        <span class="rl-body"><span class="rl-title">연애·인간관계 스타일 테스트</span><span class="rl-desc">10문항 · 8유형 심리테스트</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="index.html">
+        <span class="rl-emoji" aria-hidden="true">🎮</span>
+        <span class="rl-body"><span class="rl-title">미니게임 허브</span><span class="rl-desc">3종 한눈에 보기</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Free Web Tools · 점수와 최고 점수는 이 브라우저에만 저장됩니다.</span>
+      <div class="footer-links">
+        <a href="../../">홈</a>
+        <a href="../">도구 허브</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/games.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var FWT = window.FWT;
+  var KEY = FWT.KEYS.g2048;
+  var SIZE = 4;
+  var MOVE_MS = 120;
+
+  var tilesEl = document.getElementById('gTiles');
+  var boardEl = document.getElementById('gBoard');
+  var overlay = document.getElementById('gOverlay');
+  var hudScore = document.getElementById('hudScore');
+  var hudBest = document.getElementById('hudBest');
+  var hudMoves = document.getElementById('hudMoves');
+  var undoBtn = document.getElementById('undoBtn');
+  var newBtn = document.getElementById('newBtn');
+  var statusEl = document.getElementById('gStatus');
+
+  var tiles = [];
+  var nextId = 1;
+  var score = 0;
+  var best = 0;
+  var moves = 0;
+  var busy = false;
+  var gameOver = false;
+  var reached2048 = false;
+  var undoSnap = null;
+  var undoUsed = false;
+  var overlayOpen = false;
+
+  var VECTORS = { left: [0, -1], right: [0, 1], up: [-1, 0], down: [1, 0] };
+
+  function setStatus(text, tone) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('is-warn', tone === 'warn');
+    statusEl.classList.toggle('is-ok', tone === 'ok');
+  }
+
+  function pos(r, c) {
+    return 'translate(' + c * 100 + '%, ' + r * 100 + '%)';
+  }
+
+  function faceKey(v) {
+    return v <= 2048 ? String(v) : 'super';
+  }
+
+  function makeTileEl(v, r, c, cls) {
+    var el = document.createElement('div');
+    el.className = 'g-tile' + (cls ? ' ' + cls : '');
+    var face = document.createElement('div');
+    face.className = 'g-face';
+    face.setAttribute('data-v', faceKey(v));
+    var len = String(v).length;
+    if (len >= 3) face.setAttribute('data-len', String(len));
+    face.textContent = String(v);
+    el.appendChild(face);
+    el.style.transform = pos(r, c);
+    return el;
+  }
+
+  function addTile(v, r, c, cls) {
+    var el = makeTileEl(v, r, c, cls);
+    var t = { id: nextId++, v: v, r: r, c: c, el: el };
+    tiles.push(t);
+    tilesEl.appendChild(el);
+    return t;
+  }
+
+  function clearTiles() {
+    for (var i = 0; i < tiles.length; i++) {
+      if (tiles[i].el && tiles[i].el.parentNode) tiles[i].el.parentNode.removeChild(tiles[i].el);
+    }
+    tiles = [];
+  }
+
+  function gridOf() {
+    var g = [];
+    for (var r = 0; r < SIZE; r++) {
+      g.push([null, null, null, null]);
+    }
+    for (var i = 0; i < tiles.length; i++) {
+      g[tiles[i].r][tiles[i].c] = tiles[i];
+    }
+    return g;
+  }
+
+  function emptyCells(g) {
+    var out = [];
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        if (!g[r][c]) out.push([r, c]);
+      }
+    }
+    return out;
+  }
+
+  function spawn(g) {
+    var empties = emptyCells(g || gridOf());
+    if (!empties.length) return null;
+    var pick = empties[Math.floor(Math.random() * empties.length)];
+    var v = Math.random() < 0.9 ? 2 : 4;
+    return addTile(v, pick[0], pick[1], 'is-new');
+  }
+
+  function updateHud() {
+    hudScore.textContent = FWT.fmt(score);
+    hudBest.textContent = FWT.fmt(best);
+    hudMoves.textContent = String(moves);
+  }
+
+  function saveBestIfNeeded() {
+    if (score > best) {
+      best = score;
+      FWT.store.set(KEY, { best: best, date: FWT.today() });
+      hudBest.classList.add('is-hot');
+      return true;
+    }
+    return false;
+  }
+
+  function updateUndoBtn() {
+    if (undoUsed) {
+      undoBtn.textContent = '↶ 되돌리기 사용 완료';
+      undoBtn.disabled = true;
+    } else if (undoSnap) {
+      undoBtn.textContent = '↶ 되돌리기 (1회)';
+      undoBtn.disabled = false;
+    } else {
+      undoBtn.textContent = '↶ 되돌리기 (1회)';
+      undoBtn.disabled = true;
+    }
+  }
+
+  function getLines(dir) {
+    var lines = [];
+    var r, c;
+    if (dir === 'left') {
+      for (r = 0; r < SIZE; r++) lines.push([[r, 0], [r, 1], [r, 2], [r, 3]]);
+    } else if (dir === 'right') {
+      for (r = 0; r < SIZE; r++) lines.push([[r, 3], [r, 2], [r, 1], [r, 0]]);
+    } else if (dir === 'up') {
+      for (c = 0; c < SIZE; c++) lines.push([[0, c], [1, c], [2, c], [3, c]]);
+    } else {
+      for (c = 0; c < SIZE; c++) lines.push([[3, c], [2, c], [1, c], [0, c]]);
+    }
+    return lines;
+  }
+
+  function isGameOver() {
+    var g = gridOf();
+    var empties = 0;
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var t = g[r][c];
+        if (!t) {
+          empties++;
+          continue;
+        }
+        if (c + 1 < SIZE && g[r][c + 1] && g[r][c + 1].v === t.v) return false;
+        if (r + 1 < SIZE && g[r + 1][c] && g[r + 1][c].v === t.v) return false;
+      }
+    }
+    return empties === 0;
+  }
+
+  function hideOverlay() {
+    overlayOpen = false;
+    overlay.hidden = true;
+    overlay.innerHTML = '';
+    overlay.removeAttribute('data-kind');
+  }
+
+  function showOverlay(kind) {
+    overlayOpen = true;
+    overlay.dataset.kind = kind;
+    overlay.hidden = false;
+    if (kind === 'win') {
+      overlay.innerHTML =
+        '<span class="ov-emoji" aria-hidden="true">🎉</span>' +
+        '<h2 class="ov-title">2048 달성!</h2>' +
+        '<p class="ov-desc">같은 숫자를 계속 합쳐 더 큰 숫자에 도전해 보세요.</p>' +
+        '<p class="ov-score">현재 점수 <strong>' + FWT.fmt(score) + '점</strong></p>' +
+        '<div class="ov-actions">' +
+        '<button type="button" class="btn btn-primary" id="ovContinue">계속하기</button>' +
+        '<button type="button" class="btn btn-secondary" id="ovNew">새 게임</button>' +
+        '</div>';
+      document.getElementById('ovContinue').addEventListener('click', function () {
+        hideOverlay();
+        setStatus('2048 달성! 계속해서 더 큰 숫자에 도전해 보세요.', 'ok');
+      });
+      document.getElementById('ovNew').addEventListener('click', newGame);
+      setStatus('🎉 2048 달성! 계속하거나 새 게임을 시작하세요.', 'ok');
+    } else {
+      var canUndo = !!undoSnap && !undoUsed;
+      overlay.innerHTML =
+        '<span class="ov-emoji" aria-hidden="true">🧩</span>' +
+        '<h2 class="ov-title">게임 오버</h2>' +
+        '<p class="ov-desc">더 이상 움직일 수 있는 칸이 없어요.</p>' +
+        '<p class="ov-score">점수 <strong>' + FWT.fmt(score) + '점</strong> · 최고 <strong>' + FWT.fmt(best) + '점</strong></p>' +
+        '<div class="ov-actions">' +
+        (canUndo ? '<button type="button" class="btn btn-secondary" id="ovUndo">한 수 되돌리기</button>' : '') +
+        '<button type="button" class="btn btn-primary" id="ovNew">새 게임</button>' +
+        '</div>';
+      document.getElementById('ovNew').addEventListener('click', newGame);
+      if (canUndo) document.getElementById('ovUndo').addEventListener('click', undo);
+      setStatus('게임 오버! 점수 ' + FWT.fmt(score) + '점', 'warn');
+    }
+  }
+
+  function move(dir) {
+    if (busy || gameOver || overlayOpen) return false;
+    var vec = VECTORS[dir];
+    if (!vec) return false;
+
+    var g = gridOf();
+    var lines = getLines(dir);
+    var snapshotCells = tiles.map(function (t) { return { v: t.v, r: t.r, c: t.c }; });
+    var snapshotScore = score;
+    var snapshotMoves = moves;
+
+    var moved = false;
+    var merges = [];
+
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      var seq = [];
+      for (var ci = 0; ci < line.length; ci++) {
+        var cell = line[ci];
+        var t = g[cell[0]][cell[1]];
+        if (t) seq.push(t);
+      }
+      var out = [];
+      var i = 0;
+      while (i < seq.length) {
+        var a = seq[i];
+        var b = seq[i + 1];
+        if (b && b.v === a.v) {
+          out.push({ a: a, b: b, value: a.v * 2 });
+          i += 2;
+        } else {
+          out.push({ a: a, b: null, value: a.v });
+          i += 1;
+        }
+      }
+      for (var k = 0; k < out.length; k++) {
+        var e = out[k];
+        var tr = line[k][0];
+        var tc = line[k][1];
+        if (e.a.r !== tr || e.a.c !== tc) moved = true;
+        e.a.r = tr;
+        e.a.c = tc;
+        if (e.b) {
+          moved = true;
+          e.b.r = tr;
+          e.b.c = tc;
+          merges.push({ a: e.a, b: e.b, r: tr, c: tc, value: e.value });
+        }
+      }
+    }
+
+    if (!moved) return false;
+
+    /* 한 번의 이동: 직전 상태를 되돌리기용으로 저장 */
+    undoSnap = { cells: snapshotCells, score: snapshotScore, moves: snapshotMoves };
+
+    var gained = 0;
+    for (var m = 0; m < merges.length; m++) gained += merges[m].value;
+    score += gained;
+    moves += 1;
+    saveBestIfNeeded();
+    updateHud();
+    updateUndoBtn();
+
+    /* 모든 타일을 새 위치로 슬라이드 */
+    for (var ti = 0; ti < tiles.length; ti++) {
+      tiles[ti].el.style.transform = pos(tiles[ti].r, tiles[ti].c);
+    }
+
+    busy = true;
+    setTimeout(function () {
+      /* 합쳐진 타일 정리 후 새 타일 등장 */
+      for (var mi = 0; mi < merges.length; mi++) {
+        var mg = merges[mi];
+        [mg.a, mg.b].forEach(function (dead) {
+          if (dead.el && dead.el.parentNode) dead.el.parentNode.removeChild(dead.el);
+        });
+        tiles = tiles.filter(function (x) {
+          return x !== mg.a && x !== mg.b;
+        });
+        addTile(mg.value, mg.r, mg.c, 'is-merged');
+      }
+      spawn();
+      busy = false;
+
+      if (!reached2048 && tiles.some(function (x) { return x.v >= 2048; })) {
+        reached2048 = true;
+        showOverlay('win');
+        return;
+      }
+      if (isGameOver()) {
+        gameOver = true;
+        showOverlay('over');
+        return;
+      }
+      if (merges.length) {
+        setStatus('+' + gained + '점! 최고 점수 ' + FWT.fmt(best) + '점', 'ok');
+      } else {
+        setStatus('이동 완료 — 점수 ' + FWT.fmt(score) + '점', '');
+      }
+    }, MOVE_MS);
+
+    return true;
+  }
+
+  function undo() {
+    if (busy || undoUsed || !undoSnap) return false;
+    var snap = undoSnap;
+    clearTiles();
+    for (var i = 0; i < snap.cells.length; i++) {
+      var c = snap.cells[i];
+      addTile(c.v, c.r, c.c, null);
+    }
+    score = snap.score;
+    moves = snap.moves;
+    undoSnap = null;
+    undoUsed = true;
+    gameOver = false;
+    hideOverlay();
+    updateHud();
+    updateUndoBtn();
+    setStatus('한 수 되돌렸어요. 되돌리기는 이제 사용할 수 없습니다.', '');
+    return true;
+  }
+
+  function newGame() {
+    busy = false;
+    gameOver = false;
+    reached2048 = false;
+    undoSnap = null;
+    undoUsed = false;
+    overlayOpen = false;
+    overlay.hidden = true;
+    overlay.innerHTML = '';
+    clearTiles();
+    score = 0;
+    moves = 0;
+    hudBest.classList.remove('is-hot');
+    updateHud();
+    spawn();
+    spawn();
+    updateUndoBtn();
+    setStatus('새 게임 시작! 방향키 또는 스와이프로 타일을 움직이세요.', '');
+  }
+
+  function requestMove(dir) {
+    if (busy || gameOver || overlayOpen) return;
+    move(dir);
+  }
+
+  /* ---------- 키보드 (방향키 + WASD) ---------- */
+  var KEYMAP = {
+    ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+    a: 'left', d: 'right', w: 'up', s: 'down',
+    A: 'left', D: 'right', W: 'up', S: 'down'
+  };
+  window.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var dir = KEYMAP[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    requestMove(dir);
+  });
+
+  /* ---------- 터치 / 마우스 스와이프 ---------- */
+  var swipeStart = null;
+  boardEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    swipeStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!swipeStart || e.pointerId !== swipeStart.id) return;
+    var dx = e.clientX - swipeStart.x;
+    var dy = e.clientY - swipeStart.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+    var dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    swipeStart = null;
+    requestMove(dir);
+  });
+  window.addEventListener('pointerup', function () {
+    swipeStart = null;
+  });
+  window.addEventListener('pointercancel', function () {
+    swipeStart = null;
+  });
+
+  /* ---------- 방향 버튼 ---------- */
+  var dpad = document.querySelectorAll('.g2048-dpad button');
+  Array.prototype.forEach.call(dpad, function (btn) {
+    btn.addEventListener('click', function () {
+      requestMove(btn.dataset.dir);
+    });
+  });
+
+  undoBtn.addEventListener('click', undo);
+  newBtn.addEventListener('click', newGame);
+
+  /* ---------- 초기화 ---------- */
+  var saved = FWT.store.get(KEY, null);
+  if (saved && typeof saved.best === 'number' && saved.best > 0) best = saved.best;
+  newGame();
+
+  /* ---------- 검증용 핸들 ---------- */
+  window.__game2048 = {
+    getState: function () {
+      return {
+        score: score,
+        best: best,
+        moves: moves,
+        busy: busy,
+        gameOver: gameOver,
+        reached2048: reached2048,
+        undoUsed: undoUsed,
+        hasUndo: !!undoSnap,
+        overlay: overlayOpen ? overlay.dataset.kind : null,
+        tiles: tiles.map(function (t) { return { v: t.v, r: t.r, c: t.c }; })
+      };
+    },
+    setBoard: function (cells, sc) {
+      busy = false;
+      gameOver = false;
+      reached2048 = false;
+      undoSnap = null;
+      undoUsed = false;
+      hideOverlay();
+      clearTiles();
+      for (var i = 0; i < cells.length; i++) addTile(cells[i].v, cells[i].r, cells[i].c, null);
+      score = typeof sc === 'number' ? sc : 0;
+      moves = 0;
+      updateHud();
+      updateUndoBtn();
+    },
+    move: move,
+    undo: undo,
+    newGame: newGame,
+    isGameOver: isGameOver,
+    forceCheck: function () {
+      if (isGameOver()) {
+        gameOver = true;
+        showOverlay('over');
+        return true;
+      }
+      return false;
+    }
+  };
+})();
+</script>
+</body>
+</html>

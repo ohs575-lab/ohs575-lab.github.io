@@ -1,4 +1,4 @@
-/* Free Web Tools — hub UX helpers: quick search filter + "Recently used tools" (localStorage only, no network). */
+/* Free Web Tools — hub UX helpers: category tabs, quick search filter + "Recently used tools" (localStorage only, no network). */
 (function () {
   'use strict';
 
@@ -57,7 +57,7 @@
   function currentToolSlug() {
     var p = location.pathname;
     if (/\/$/.test(p)) return '';
-    if (/\/(guides|tests)\//.test(p)) return '';
+    if (/\/(guides|tests|games)\//.test(p)) return '';
     var m = p.match(/\/([a-z0-9-]+)\.html$/);
     if (!m || !Object.prototype.hasOwnProperty.call(TOOLS, m[1])) return '';
     return m[1];
@@ -116,52 +116,149 @@
     box.hidden = false;
   }
 
-  function initSearch() {
+  /* ---------- Category tabs + search (hub pages) ---------- */
+  function initHub() {
+    var tabsWrap = document.getElementById('hubTabs');
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('main .cat-block'));
+    if (!blocks.length) return;
+
+    var buttons = tabsWrap ? Array.prototype.slice.call(tabsWrap.querySelectorAll('.hub-tab')) : [];
     var input = document.getElementById('hubSearch');
-    if (!input) return;
     var status = document.getElementById('searchStatus');
     var empty = document.getElementById('searchEmpty');
-    var blocks = Array.prototype.slice.call(document.querySelectorAll('main .cat-block'));
+
+    /* old anchor ids still work as aliases (#cat-tests → games, #cat-util → utility) */
+    var ALIAS = { 'cat-text': 'utility', 'cat-util': 'utility', 'cat-tests': 'games', 'cat-games': 'games' };
+
+    function hasCat(cat) {
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].getAttribute('data-cat') === cat) return true;
+      }
+      return false;
+    }
+
+    function catFromHash() {
+      var h = String(location.hash || '').replace(/^#/, '');
+      if (!h) return 'all';
+      var mapped = ALIAS[h] || h;
+      if (mapped.indexOf('cat-') === 0) mapped = mapped.slice(4);
+      return hasCat(mapped) ? mapped : 'all';
+    }
+
+    function hashFor(cat) {
+      if (cat === 'all') return location.pathname + location.search;
+      for (var i = 0; i < blocks.length; i++) {
+        if (blocks[i].getAttribute('data-cat') === cat && blocks[i].id) return '#' + blocks[i].id;
+      }
+      return '#cat-' + cat;
+    }
+
+    var state = { cat: catFromHash() };
+
+    function tokensOf() {
+      if (!input) return [];
+      var q = input.value.trim().toLowerCase();
+      return q ? q.split(/\s+/) : [];
+    }
 
     function apply() {
-      var q = input.value.trim().toLowerCase();
-      var tokens = q ? q.split(/\s+/) : [];
+      var tokens = tokensOf();
+      var searching = tokens.length > 0;
       var total = 0;
       for (var b = 0; b < blocks.length; b++) {
         var blk = blocks[b];
+        var cat = blk.getAttribute('data-cat') || '';
+        var catOk = searching || state.cat === 'all' || cat === state.cat;
         var cards = blk.querySelectorAll('.tool-link, .guide-card');
         var shown = 0;
         for (var i = 0; i < cards.length; i++) {
           var card = cards[i];
-          var hay = ((card.getAttribute('data-tags') || '') + ' ' + card.textContent).toLowerCase();
           var ok = true;
-          for (var t = 0; t < tokens.length; t++) {
-            if (hay.indexOf(tokens[t]) === -1) { ok = false; break; }
+          if (searching) {
+            var hay = ((card.getAttribute('data-tags') || '') + ' ' + card.textContent).toLowerCase();
+            for (var t = 0; t < tokens.length; t++) {
+              if (hay.indexOf(tokens[t]) === -1) { ok = false; break; }
+            }
           }
-          card.hidden = !ok;
-          if (ok) shown++;
+          card.hidden = !(catOk && ok);
+          if (catOk && ok) shown++;
         }
-        if (cards.length) blk.hidden = shown === 0;
+        blk.hidden = !(catOk && (cards.length ? shown > 0 : true));
         total += shown;
       }
-      if (status) {
-        status.textContent = q ? (getLang() === 'en' ? total + ' found' : total + '개 결과') : '';
+      for (var k = 0; k < buttons.length; k++) {
+        var on = buttons[k].getAttribute('data-cat') === state.cat;
+        buttons[k].setAttribute('aria-selected', on ? 'true' : 'false');
       }
-      if (empty) empty.hidden = !(q && total === 0);
+      if (status) {
+        status.textContent = searching ? (getLang() === 'en' ? total + ' found' : total + '개 결과') : '';
+      }
+      if (empty) empty.hidden = !(searching && total === 0);
     }
 
-    input.addEventListener('input', apply);
-    input.addEventListener('search', apply);
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && input.value) { input.value = ''; apply(); }
-    });
+    function scrollToResults() {
+      var first = null;
+      for (var i = 0; i < blocks.length; i++) {
+        if (!blocks[i].hidden) { first = blocks[i]; break; }
+      }
+      if (!first) return;
+      var tabH = tabsWrap ? tabsWrap.getBoundingClientRect().height : 0;
+      var stickyTop = tabsWrap ? (parseFloat(window.getComputedStyle(tabsWrap).top) || 0) : 0;
+      var docTop = first.getBoundingClientRect().top + window.scrollY;
+      var target = Math.max(0, Math.round(docTop - tabH - stickyTop - 10));
+      if (Math.abs(window.scrollY - target) > 4) {
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+    }
+
+    function setCat(cat, opts) {
+      opts = opts || {};
+      state.cat = hasCat(cat) ? cat : 'all';
+      if (opts.updateHash !== false) {
+        try { history.replaceState(null, '', hashFor(state.cat)); } catch (e) { /* ignore */ }
+      }
+      apply();
+      if (opts.scroll) scrollToResults();
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          if (input && input.value) input.value = '';
+          setCat(btn.getAttribute('data-cat'), { scroll: true });
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          var idx = buttons.indexOf(btn);
+          var next = buttons[(idx + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length];
+          next.focus();
+          if (input && input.value) input.value = '';
+          setCat(next.getAttribute('data-cat'), { scroll: true });
+        });
+      })(buttons[i]);
+    }
+
+    if (input) {
+      input.addEventListener('input', function () { apply(); });
+      input.addEventListener('search', function () { apply(); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && input.value) { input.value = ''; apply(); }
+      });
+    }
+
     document.addEventListener('langchange', apply);
+    window.addEventListener('hashchange', function () {
+      state.cat = catFromHash();
+      apply();
+    });
+
     apply();
   }
 
   recordVisit();
   renderRecent();
-  initSearch();
+  initHub();
 
   document.addEventListener('langchange', renderRecent);
   window.addEventListener('storage', function (e) {

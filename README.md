@@ -1,11 +1,11 @@
-# Free Web Tools (무료 웹 도구 22종 + 실전 가이드 10편 + 테스트 3종)
+# Free Web Tools (무료 웹 도구 22종 + 미니게임 3종 + 심리테스트 4종 + 실전 가이드 10편)
 
-22 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 10 in-depth Korean guides, 3 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
+22 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 3 free Korean mini games, 10 in-depth Korean guides, 4 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).
 
-서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 22종과 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 3종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
+서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 22종, 무료 미니게임 3종(반응속도·1~25 누르기·2048), 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
 
-**Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
+**Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Games → <https://ohs575-lab.github.io/tools/games/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
 
 ## Tools / 도구 목록
 
@@ -51,23 +51,37 @@
 
 - Guide hub: <https://ohs575-lab.github.io/tools/guides/>
 
-## Fun viral quizzes / 재밌는 테스트 3종 (한국어)
+## Free mini games / 무료 미니게임 3종 (한국어)
 
-10문항 안팎으로 답하면 유형과 4지표를 보여 주고, 결과 카드(1080×1350 PNG)를 저장해 단톡방·인스타 스토리에 공유할 수 있는 로컬 실행 심리테스트 3종입니다. 로그인·서버 업로드 없음.
+설치·로그인·외부 요청 없이 브라우저에서 바로 즐기는 미니게임 3종입니다. 최고 기록은 이 브라우저(localStorage)에만 저장됩니다.
+
+| # | 게임 | 내용 | Link |
+|---|---|---|---|
+| 1 | 미니게임 허브 | 3종 카드 · localStorage 최고 기록 · /tools/·/tools/tests/ 연결 | <https://ohs575-lab.github.io/tools/games/> |
+| 2 | 반응속도 테스트 | 대기→초록불→ms, 5회 평균, 성급 클릭 감지, 등급, 최고 기록, 결과 복사 | <https://ohs575-lab.github.io/tools/games/reaction-test.html> |
+| 3 | 1~25 빠르게 누르기 타임어택 | 랜덤 5×5, 실시간 타이머, 오답 흔들림, 최고 기록, 재도전 | <https://ohs575-lab.github.io/tools/games/fast-tap-game.html> |
+| 4 | 2048 미니 퍼즐 | 방향키·스와이프·방향 버튼, 점수/최고 점수, 되돌리기 1회, 2048 달성, 게임 오버 | <https://ohs575-lab.github.io/tools/games/game-2048.html> |
+
+- 게임 허브: <https://ohs575-lab.github.io/tools/games/>
+
+## Fun viral quizzes / 재밌는 테스트 4종 (한국어)
+
+10문항 안팎으로 답하면 유형과 4지표를 보여 주고, 결과 카드(1080×1350 PNG)를 저장해 단톡방·인스타 스토리에 공유할 수 있는 로컬 실행 심리테스트 4종입니다. 로그인·서버 업로드 없음. 총 38문항·30유형.
 
 | # | 테스트 | 내용 | Link |
 |---|---|---|---|
-| 1 | 테스트 모음 허브 | 3종 카드·소요시간·문항수, `?r={type}` 공유 배너 | <https://ohs575-lab.github.io/tools/tests/> |
+| 1 | 테스트 모음 허브 | 4종 카드·소요시간·문항수, `?r={type}` 공유 배너 | <https://ohs575-lab.github.io/tools/tests/> |
 | 2 | 나의 소비·재테크 흑우력 테스트 | 10문항 → 8유형 · 충동·가격탐색·저축·혜택최적화 4지표 | <https://ohs575-lab.github.io/tools/tests/spending-test.html> |
 | 3 | 직장인 멘탈·생존 유형 테스트 | 10문항 → 8유형 · 경계·눈치·책임흡수·회복 4지표 | <https://ohs575-lab.github.io/tools/tests/office-survival-test.html> |
 | 4 | 2027 갓생·도파민 밸런스 테스트 | 8문항 → 6유형 · 도파민·집중력·수면·돈 레이더 + 2027 한 줄 처방전 | <https://ohs575-lab.github.io/tools/tests/dopamine-test.html> |
+| 5 | 2027 연애·인간관계 스타일 테스트 | 10문항 → 8유형 · 표현·밀당·헌신·경계 4지표 + 2027 한 줄 처방전 · 결과 카드 PNG | <https://ohs575-lab.github.io/tools/tests/relationship-test.html> |
 
 - 퀴즈 허브: <https://ohs575-lab.github.io/tools/tests/>
 
 
 ## English tools — dedicated URLs (`/tools/en/`)
 
-8 English-only pages (100% English title, meta, H1, body, FAQ and JSON-LD; `lang="en"`; own canonical with reciprocal `hreflang` en ↔ ko) that reuse the verified `/tools/assets/` JS/CSS. The Korean hub has instant search and a localStorage "recently used tools" row.
+8 English-only pages (100% English title, meta, H1, body, FAQ and JSON-LD; `lang="en"`; own canonical with reciprocal `hreflang` en ↔ ko) that reuse the verified `/tools/assets/` JS/CSS. The Korean hub has category tabs (전체·금융·세금·이미지·PDF·게임·테스트·가이드·유틸), instant search, a sticky category tab bar and a localStorage "recently used tools" row; mobile gets a compact 2-column card grid.
 
 | # | Tool | Link |
 |---|---|---|

@@ -1,4 +1,4 @@
-/* 유형 ID → 테스트 매핑 (허브 공유 배너용, 데이터에서 자동 생성) */
+/* 유형 ID → 테스트 매핑 (허브 공유 배너용, 데이터에서 자동 생성 · relationship 8유형 추가) */
 window.TYPE_INDEX = {
   "delivery": {
     "id": "delivery",
@@ -175,5 +175,69 @@ window.TYPE_INDEX = {
     "emoji": "🔋",
     "href": "dopamine-test.html",
     "testTitle": "2027 갓생·도파민 밸런스 테스트"
+  },
+  "dog": {
+    "id": "dog",
+    "test": "relationship",
+    "name": "다정한 리트리버",
+    "emoji": "🐕",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "cat": {
+    "id": "cat",
+    "test": "relationship",
+    "name": "도도한 고양이",
+    "emoji": "🐈",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "planner": {
+    "id": "planner",
+    "test": "relationship",
+    "name": "로맨스 기획자",
+    "emoji": "🪄",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "surfer": {
+    "id": "surfer",
+    "test": "relationship",
+    "name": "썸 서핑러",
+    "emoji": "🌊",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "fortress": {
+    "id": "fortress",
+    "test": "relationship",
+    "name": "마음의 요새",
+    "emoji": "🛡️",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "fire": {
+    "id": "fire",
+    "test": "relationship",
+    "name": "올인 스트라이커",
+    "emoji": "🔥",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "butterfly": {
+    "id": "butterfly",
+    "test": "relationship",
+    "name": "자유 영혼",
+    "emoji": "🦋",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
+  },
+  "buddy": {
+    "id": "buddy",
+    "test": "relationship",
+    "name": "편안한 단짝",
+    "emoji": "🤝",
+    "href": "relationship-test.html",
+    "testTitle": "2027 연애·인간관계 스타일 테스트"
   }
 };

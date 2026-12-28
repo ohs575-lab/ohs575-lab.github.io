@@ -2154,3 +2154,56 @@ body[data-theme='dopamine'] .toast {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 2027 연애·인간관계 스타일 테스트 테마 (relationship) ---------- */
+body[data-theme='relationship'] {
+  --bg: #fbeef2;
+  --bg-2: #fff8fa;
+  --surface: #fffdfd;
+  --surface-2: #ffeef3;
+  --ink: #241419;
+  --ink-2: #6b4e56;
+  --muted: #8f737c;
+  --accent: #d5325f;
+  --accent-2: #5b5bd6;
+  --accent-ink: #ffffff;
+  --soft: #ffd9e2;
+  --line: rgba(36, 20, 25, 0.12);
+  --shadow: 0 26px 64px -28px rgba(110, 30, 60, 0.34);
+  --glow-1: rgba(213, 50, 95, 0.2);
+  --glow-2: rgba(91, 91, 214, 0.14);
+}
+
+.test-card[data-card='relationship'] {
+  --card-bg: linear-gradient(165deg, #fff8fa 0%, #f6e3ea 100%);
+  --card-ink: #241419;
+  --card-sub: #6b4e56;
+  --card-accent: #d5325f;
+  --card-accent-2: #5b5bd6;
+  --card-line: rgba(36, 20, 25, 0.1);
+  --card-chip: rgba(36, 20, 25, 0.06);
+  --card-glow-1: rgba(213, 50, 95, 0.28);
+  --card-glow-2: rgba(91, 91, 214, 0.2);
+  --card-shadow: rgba(110, 30, 60, 0.38);
+}
+
+/* ---------- 슬림 카테고리 네비 (도구 · 게임 · 테스트 · 가이드) ---------- */
+.fwt-catnav { padding: 0 20px; }
+.fwt-catnav-inner {
+  display: flex; align-items: center; gap: 2px; max-width: var(--maxw); margin: 0 auto;
+  min-height: 44px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid var(--line);
+}
+body[data-theme='hub'] .fwt-catnav-inner { max-width: 1120px; }
+.fwt-catnav-inner::-webkit-scrollbar { display: none; }
+.fwt-catnav a {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-bottom: -1px;
+  font-size: 0.84rem; font-weight: 700; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.fwt-catnav a:hover { color: var(--ink); }
+.fwt-catnav a[aria-current='page'] { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 560px) {
+  .fwt-catnav { padding: 0 16px; }
+  .fwt-catnav a { padding: 0 11px; font-size: 0.82rem; }
+}
