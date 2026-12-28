@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가상 1,000만 원 모의투자 게임 — 50턴 주식 체험 (무료)</title>
+<meta name="description" content="가상 자금 1,000만 원으로 가상 종목 4종을 50턴 동안 매매하며 평균단가·평가손익·승률을 체험하는 모의투자 미니게임. 실제 투자 권유가 아닙니다.">
+<meta name="keywords" content="모의투자 게임, 가상 주식 투자, 주식 시뮬레이션, 1000만원 모의투자, 주식 매매 연습, 투자 게임, 무료 주식 게임">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/games/mock-stock-game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가상 1,000만 원 모의투자 게임 — 50턴 주식 체험 (무료)">
+<meta property="og:description" content="가상 자금 1,000만 원으로 가상 종목 4종을 50턴 동안 매매하며 평균단가·평가손익·승률을 체험하는 모의투자 미니게임. 실제 투자 권유가 아닙니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/games/mock-stock-game.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="가상 1,000만 원 모의투자 게임 — 50턴 주식 체험 (무료)">
+<meta name="twitter:description" content="가상 자금 1,000만 원으로 가상 종목 4종을 50턴 동안 매매하며 평균단가·평가손익·승률을 체험하는 모의투자 미니게임. 실제 투자 권유가 아닙니다.">
+<meta name="theme-color" content="#F5F7FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2310b981'/%3E%3Ctext x='50' y='70' font-size='52' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%24%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fivepack.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "가상 1,000만 원 모의투자 게임",
+      "url": "https://ohs575-lab.github.io/tools/games/mock-stock-game.html",
+      "description": "가상 자금 1,000만 원으로 가상 종목 4종을 50턴 동안 매매하며 평균단가·평가손익·승률·최고 자산을 체험하는 모의투자 미니게임. 실제 투자 권유가 아닙니다.",
+      "genre": "모의투자 시뮬레이션 게임",
+      "gamePlatform": "웹 브라우저 (PC·모바일)",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "가상 종목 4종(안정형 ETF·성장주·변동성 테마주·배당주)",
+        "실시간 캔버스 가격 차트와 스파크라인",
+        "10%·50%·전액 매수와 매도",
+        "평균단가·평가손익·매도 승률 계산",
+        "50턴 결산 리포트와 결과 복사",
+        "최고 자산 localStorage 저장"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "도구 허브", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "미니게임", "item": "https://ohs575-lab.github.io/tools/games/" },
+        { "@type": "ListItem", "position": 4, "name": "가상 1,000만 원 모의투자 게임", "item": "https://ohs575-lab.github.io/tools/games/mock-stock-game.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 모의투자 게임은 실제 주식과 관련 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 등장하는 종목 이름과 가격은 모두 게임용 가상 데이터이며 실제 기업·금융상품과 무관합니다. 가상 자금 체험용이며 실제 투자 권유가 아닙니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 종목이 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "든든국채플러스 ETF(안정형 ETF), 초록바이오 성장주(성장주), 별빛테마랩(변동성 테마주), 한결배당주(배당주) 4종의 가상 종목이 있으며 가격은 매 턴 무작위로 변동합니다. 한결배당주는 5턴마다 주당 180원의 가상 배당금을 지급합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "매수·매도는 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "매수는 보유 현금의 10%·50%·전액, 매도는 보유 수량의 10%·50%·전액 기준으로 버튼 한 번에 체결됩니다. 거래 수수료는 가상 0.15%이며 평균 단가는 수수료를 포함해 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "50턴이 지나면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "50턴이 끝나면 최종 자산·수익률·실현 손익·평가 손익·매도 승률·최고 자산을 담은 결산 리포트가 열리고 결과를 텍스트로 복사할 수 있습니다. 최고 자산은 이 브라우저의 localStorage에만 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "승률은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "매도가 체결될 때마다 수수료를 뺀 매도 금액이 보유 평균단가보다 크면 이익 매도로 세고, 이익 매도 횟수를 전체 매도 횟수로 나눈 비율입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ---------------- 모의투자 페이지 전용 ---------------- */
+.stk-hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 14px;
+}
+@media (min-width: 760px) { .stk-hud { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stk-hud .hud-value { font-size: clamp(1.05rem, 3.4vw, 1.35rem); }
+
+.stk-turnbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+.stk-turninfo { display: flex; flex-direction: column; gap: 2px; min-width: 110px; margin-right: auto; }
+.stk-turninfo .t { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+.stk-turninfo .v { font-size: 1rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+.stk-turnbar .btn { flex: 1 1 130px; min-height: 44px; }
+@media (min-width: 720px) { .stk-turnbar .btn { flex: 0 0 auto; } }
+.turn-meter { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; width: 100%; margin-top: 4px; }
+.turn-meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #0ea5e9); border-radius: inherit; transition: width 0.25s ease; }
+
+.stk-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+@media (min-width: 860px) { .stk-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stk-card {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
+}
+.stk-card:hover { border-color: var(--border-strong); }
+.stk-card:active { transform: scale(0.99); }
+.stk-card[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+}
+.stk-card-top { display: flex; align-items: center; gap: 7px; }
+.stk-icon {
+  width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 0.95rem; flex: none; color: #fff;
+}
+.stk-card-name { font-size: 0.82rem; font-weight: 850; line-height: 1.25; letter-spacing: -0.01em; }
+.stk-card-type { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+.stk-card-price { font-size: 1.02rem; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; margin-top: 3px; }
+.stk-chg { font-size: 0.76rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stk-chg.up { color: var(--ok); }
+.stk-chg.down { color: var(--danger); }
+.stk-chg.flat { color: var(--muted); }
+.spark { width: 100%; height: 26px; display: block; margin-top: 2px; overflow: visible; }
+.spark polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.stk-card-hold { font-size: 0.7rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.stk-card-hold b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.stk-detail-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.stk-detail-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.stk-detail-title .stk-icon { width: 38px; height: 38px; border-radius: 12px; font-size: 1.2rem; }
+.stk-detail-title h2 { margin: 0; font-size: 1.12rem; font-weight: 850; letter-spacing: -0.02em; }
+.stk-detail-title .meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+.stk-detail-price { text-align: right; flex: none; }
+.stk-detail-price strong { display: block; font-size: 1.45rem; font-weight: 860; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.stk-desc { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
+
+.stk-main { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 900px) { .stk-main { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); align-items: start; } }
+.stk-chart-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+  padding: 8px 8px 4px;
+  min-width: 0;
+}
+#priceChart { display: block; width: 100%; height: 230px; touch-action: pan-y; }
+@media (max-width: 520px) { #priceChart { height: 200px; } }
+.stk-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--muted); font-weight: 700; padding: 0 6px 4px; }
+.stk-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+.stk-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stk-holding {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.stk-holding .hcell { min-width: 0; }
+.stk-holding .hk { display: block; font-size: 0.7rem; font-weight: 800; color: var(--muted); }
+.stk-holding .hv { display: block; font-size: 0.95rem; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.stk-holding .hv.pos { color: var(--ok); }
+.stk-holding .hv.neg { color: var(--danger); }
+.trade-group { display: flex; flex-direction: column; gap: 6px; }
+.trade-label { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+.trade-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.trade-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  font-weight: 850;
+  font-size: 0.82rem;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  padding: 6px 4px;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.trade-btn:active { transform: scale(0.97); }
+.trade-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.trade-btn--buy { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.trade-btn--sell { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.stk-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+.stk-news { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 10px; }
+.stk-news h3 { margin: 0 0 5px; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.stk-news ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.stk-news li { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stk-news li:first-child { color: var(--text); font-weight: 700; }
+
+/* 결산 리포트 오버레이 */
+.stk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 12, 24, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  padding: 18px 12px 30px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.stk-report {
+  width: 100%;
+  max-width: 720px;
+  margin: 4vh auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+}
+@media (max-width: 420px) { .stk-report { padding: 16px; } }
+.stk-report-head { text-align: center; margin-bottom: 12px; }
+.stk-report-emoji { font-size: 2.3rem; line-height: 1.1; display: block; }
+.stk-report-head h2 { margin: 4px 0 2px; font-size: 1.3rem; font-weight: 860; letter-spacing: -0.03em; }
+.stk-report-head p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+.report-final { text-align: center; margin: 10px 0 14px; }
+.report-final .label { display: block; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+.report-final .amount { display: block; font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 860; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.report-final .ret { display: inline-block; margin-top: 4px; font-weight: 850; font-size: 0.95rem; padding: 3px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.report-final .ret.pos { background: var(--ok-soft); color: var(--ok); }
+.report-final .ret.neg { background: var(--danger-soft); color: var(--danger); }
+.report-note { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Free Web Tools 미니게임 홈">
+      <span class="brand-logo" aria-hidden="true">$</span>
+      <span class="brand-text">Free Web Tools <small>미니게임</small></span>
+    </a>
+    <nav class="header-nav" aria-label="게임">
+      <a href="index.html">미니게임 허브</a>
+      <a href="lotto-simulator.html">로또 시뮬레이터</a>
+      <a href="mock-stock-game.html" aria-current="page">모의투자</a>
+      <a href="lucky-draw.html">룰렛·사다리</a>
+      <a href="pottery-wheel-game.html">도자기 물레</a>
+      <a href="../">도구 허브</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="../">🧰 도구</a>
+    <a href="../games/" aria-current="page">🎮 게임</a>
+    <a href="../tests/">🧠 테스트</a>
+    <a href="../guides/">📖 가이드</a>
+  </div>
+</nav>
+
+<main class="wrap game-main">
+  <section class="page-head">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>미니게임 05 · 가상 모의투자</p>
+    <h1>가상 1,000만 원<br><em>50턴 모의투자 게임</em></h1>
+    <p class="lede">가상 종목 4종의 가격 차트를 보며 10%·50%·전액 버튼으로 사고팔아 보세요. 50턴이 끝나면 최종 자산·수익률·승률을 담은 결산 리포트가 열립니다.</p>
+    <ul class="badges">
+      <li>가상 자금 1,000만 원</li>
+      <li>가상 종목 4종 차트</li>
+      <li>50턴 결산 리포트</li>
+    </ul>
+  </section>
+
+  <div class="fp-note" role="note">
+    <span class="ic" aria-hidden="true">ℹ️</span>
+    <span><strong>가상 자금 체험용이며 실제 투자 권유가 아닙니다.</strong> 등장하는 종목 이름·가격·뉴스는 모두 게임용 가상 데이터로 실제 기업이나 금융상품과 무관합니다. 실제 투자 결정과 손익의 책임은 본인에게 있습니다.</span>
+  </div>
+
+  <div class="stk-hud" aria-label="내 투자 현황">
+    <div class="hud-item"><span class="hud-label">총 자산</span><span class="hud-value" id="hudTotal">10,000,000원</span></div>
+    <div class="hud-item"><span class="hud-label">수익률</span><span class="hud-value" id="hudReturn">0.00%</span></div>
+    <div class="hud-item"><span class="hud-label">현재 턴</span><span class="hud-value" id="hudTurn">1 / 50</span></div>
+    <div class="hud-item"><span class="hud-label">최고 자산</span><span class="hud-value" id="hudBest">—</span></div>
+  </div>
+
+  <div class="stk-turnbar" aria-label="턴 진행">
+    <div class="stk-turninfo">
+      <span class="t">턴 진행</span>
+      <span class="v" id="turnLabel">턴 1 / 50</span>
+      <div class="turn-meter" aria-hidden="true"><i id="turnMeter" style="width:2%"></i></div>
+    </div>
+    <button type="button" class="btn btn-primary" id="nextTurnBtn">다음 턴 ▶</button>
+    <button type="button" class="btn btn-secondary" id="autoBtn" aria-pressed="false">▶ 자동 진행</button>
+    <button type="button" class="btn btn-ghost" id="resetBtn">새 게임</button>
+  </div>
+
+  <section aria-label="가상 종목 4종">
+    <div class="stk-cards" id="stockCards"></div>
+  </section>
+
+  <section class="panel" id="detailPanel" aria-label="선택한 종목 상세">
+    <div class="stk-detail-head">
+      <div class="stk-detail-title">
+        <span class="stk-icon" id="detailIcon" aria-hidden="true">🛡️</span>
+        <div>
+          <h2 id="detailName">든든국채플러스 ETF</h2>
+          <span class="meta" id="detailMeta">DDEUN · 안정형 ETF</span>
+        </div>
+      </div>
+      <div class="stk-detail-price">
+        <strong id="detailPrice">10,000원</strong>
+        <span class="stk-chg flat" id="detailChg">0.00%</span>
+      </div>
+    </div>
+    <p class="stk-desc" id="detailDesc"></p>
+
+    <div class="stk-main">
+      <div class="stk-chart-wrap">
+        <canvas id="priceChart" role="img" aria-label="선택한 종목의 턴별 가격 차트"></canvas>
+        <div class="stk-legend">
+          <span><i id="legendStock" style="background:#0ea5e9"></i>주가</span>
+          <span><i style="background:#f59e0b"></i>내 평균단가</span>
+          <span style="margin-left:auto" id="chartRange">1턴 ~ 1턴</span>
+        </div>
+      </div>
+
+      <div class="stk-side">
+        <div class="stk-holding" aria-label="보유 현황">
+          <div class="hcell"><span class="hk">보유 수량</span><span class="hv" id="holdQty">0주</span></div>
+          <div class="hcell"><span class="hk">평균 단가</span><span class="hv" id="holdAvg">—</span></div>
+          <div class="hcell"><span class="hk">평가 금액</span><span class="hv" id="holdValue">0원</span></div>
+          <div class="hcell"><span class="hk">평가 손익</span><span class="hv" id="holdPnl">0원</span></div>
+        </div>
+
+        <div class="trade-group">
+          <span class="trade-label">매수 — 보유 현금 기준</span>
+          <div class="trade-btns">
+            <button type="button" class="trade-btn trade-btn--buy" data-side="buy" data-pct="0.1">10% 매수</button>
+            <button type="button" class="trade-btn trade-btn--buy" data-side="buy" data-pct="0.5">50% 매수</button>
+            <button type="button" class="trade-btn trade-btn--buy" data-side="buy" data-pct="1">전액 매수</button>
+          </div>
+        </div>
+        <div class="trade-group">
+          <span class="trade-label">매도 — 보유 수량 기준</span>
+          <div class="trade-btns">
+            <button type="button" class="trade-btn trade-btn--sell" data-side="sell" data-pct="0.1">10% 매도</button>
+            <button type="button" class="trade-btn trade-btn--sell" data-side="sell" data-pct="0.5">50% 매도</button>
+            <button type="button" class="trade-btn trade-btn--sell" data-side="sell" data-pct="1">전액 매도</button>
+          </div>
+        </div>
+        <p class="fp-hint">보유 현금 <strong id="cashNow">10,000,000원</strong> · 거래 수수료 가상 0.15% (평균단가에 포함)</p>
+      </div>
+    </div>
+
+    <div class="stk-metrics">
+      <span class="fp-pill">실현 손익 <strong id="pillRealized" style="margin-left:4px">0원</strong></span>
+      <span class="fp-pill">매도 승률 <strong id="pillWinRate" style="margin-left:4px">—</strong></span>
+      <span class="fp-pill">거래 <strong id="pillTrades" style="margin-left:4px">0회</strong></span>
+      <span class="fp-pill">게임 번호 <strong id="pillSeed" style="margin-left:4px">—</strong></span>
+    </div>
+
+    <div class="stk-news" aria-live="polite">
+      <h3>시장 소식</h3>
+      <ul id="newsList"><li>아직 시장 소식이 없어요. ‘다음 턴’을 눌러 가격 변동을 시작해 보세요.</li></ul>
+    </div>
+  </section>
+
+  <!-- 결산 리포트 오버레이 -->
+  <div class="stk-overlay" id="reportOverlay" hidden>
+    <section class="stk-report" role="dialog" aria-modal="true" aria-labelledby="reportTitle" id="reportCard">
+      <div class="stk-report-head">
+        <span class="stk-report-emoji" id="reportEmoji" aria-hidden="true">🏆</span>
+        <h2 id="reportTitle">50턴 결산 리포트</h2>
+        <p id="reportGrade">노련한 투자자</p>
+      </div>
+      <div class="report-final">
+        <span class="label">50턴 후 최종 자산</span>
+        <span class="amount" id="reportTotal">—</span>
+        <span class="ret pos" id="reportReturn">—</span>
+      </div>
+      <div class="fp-stats fp-stats--4">
+        <div class="fp-stat"><span class="k">시작 자금</span><span class="v" id="reportStart">10,000,000원</span></div>
+        <div class="fp-stat"><span class="k">실현 손익</span><span class="v" id="reportRealized">—</span></div>
+        <div class="fp-stat"><span class="k">평가 손익</span><span class="v" id="reportUnrealized">—</span></div>
+        <div class="fp-stat"><span class="k">매도 승률</span><span class="v" id="reportWinRate">—</span></div>
+        <div class="fp-stat"><span class="k">매매 횟수</span><span class="v" id="reportTrades">—</span></div>
+        <div class="fp-stat"><span class="k">보유 현금</span><span class="v" id="reportCash">—</span></div>
+        <div class="fp-stat"><span class="k">최고 자산</span><span class="v" id="reportBest">—</span></div>
+        <div class="fp-stat"><span class="k">최고 수익률</span><span class="v" id="reportBestRet">—</span></div>
+      </div>
+      <div class="fp-tablewrap" style="margin-top:12px">
+        <table class="fp-table" aria-label="종목별 50턴 수익률">
+          <thead><tr><th>종목</th><th>시작가</th><th>최종가</th><th>50턴 등락</th></tr></thead>
+          <tbody id="reportStocks"></tbody>
+        </table>
+      </div>
+      <p class="report-note">※ 가상 자금 체험용이며 실제 투자 권유가 아닙니다. 모든 종목·가격은 게임용 가상 데이터입니다. 결과는 무작위 시세에 따라 매번 달라집니다.</p>
+      <div class="fp-actions" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="reportCopy">결과 복사</button>
+        <button type="button" class="btn btn-secondary" id="reportRestart">다시 도전</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="fp-section">
+    <h2 class="fp-h2">모의투자 게임, 이렇게 즐겨요</h2>
+    <p class="lede" style="max-width:760px;font-size:0.94rem">① 종목 카드를 눌러 차트와 설명을 확인하고, ② 10%·50%·전액 버튼으로 매수·매도한 뒤, ③ ‘다음 턴’을 눌러 가격을 움직입니다. ‘자동 진행’을 켜면 1초마다 턴이 넘어가고, 50턴이 끝나면 결산 리포트가 열립니다.</p>
+    <p class="lede" style="max-width:760px;font-size:0.94rem">든든국채플러스 ETF는 변동성이 낮은 안정형, 초록바이오 성장주는 성장 기대가 큰 대신 출렁임이 큰 성장주, 별빛테마랩은 뉴스에 민감한 고변동 테마주, 한결배당주는 5턴마다 주당 180원의 가상 배당금을 주는 배당주입니다. 분산투자와 손절·익절 같은 투자 습관을 부담 없이 연습해 보세요.</p>
+  </section>
+
+  <section class="fp-section fp-faq">
+    <h2 class="fp-h2">자주 묻는 질문</h2>
+    <details>
+      <summary>이 모의투자 게임은 실제 주식과 관련 있나요?</summary>
+      <p>아니요. 등장하는 종목 이름과 가격은 모두 게임용 가상 데이터이며 실제 기업·금융상품과 무관합니다. 가상 자금 체험용이며 실제 투자 권유가 아닙니다.</p>
+    </details>
+    <details>
+      <summary>어떤 종목이 있나요?</summary>
+      <p>든든국채플러스 ETF(안정형 ETF), 초록바이오 성장주(성장주), 별빛테마랩(변동성 테마주), 한결배당주(배당주) 4종의 가상 종목이 있으며 가격은 매 턴 무작위로 변동합니다. 한결배당주는 5턴마다 주당 180원의 가상 배당금을 지급합니다.</p>
+    </details>
+    <details>
+      <summary>매수·매도는 어떻게 하나요?</summary>
+      <p>매수는 보유 현금의 10%·50%·전액, 매도는 보유 수량의 10%·50%·전액 기준으로 버튼 한 번에 체결됩니다. 거래 수수료는 가상 0.15%이며 평균 단가는 수수료를 포함해 계산합니다.</p>
+    </details>
+    <details>
+      <summary>50턴이 지나면 어떻게 되나요?</summary>
+      <p>50턴이 끝나면 최종 자산·수익률·실현 손익·평가 손익·매도 승률·최고 자산을 담은 결산 리포트가 열리고 결과를 텍스트로 복사할 수 있습니다. 최고 자산은 이 브라우저의 localStorage에만 저장됩니다.</p>
+    </details>
+    <details>
+      <summary>승률은 어떻게 계산하나요?</summary>
+      <p>매도가 체결될 때마다 수수료를 뺀 매도 금액이 보유 평균단가보다 크면 이익 매도로 세고, 이익 매도 횟수를 전체 매도 횟수로 나눈 비율입니다.</p>
+    </details>
+  </section>
+
+  <section aria-label="다른 미니게임" style="margin-top:28px">
+    <h2 class="section-title-lg">다른 미니게임도 해보세요</h2>
+    <div class="related-grid">
+      <a class="related-link" href="lotto-simulator.html">
+        <span class="rl-emoji" aria-hidden="true">🎱</span>
+        <span class="rl-body"><span class="rl-title">로또 6/45 번호 생성기·시뮬레이터</span><span class="rl-desc">1등까지 몇 주·얼마가 들까?</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="lucky-draw.html">
+        <span class="rl-emoji" aria-hidden="true">🎡</span>
+        <span class="rl-body"><span class="rl-title">룰렛·사다리타기·제비뽑기</span><span class="rl-desc">3종 랜덤 추첨기</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="pottery-wheel-game.html">
+        <span class="rl-emoji" aria-hidden="true">🏺</span>
+        <span class="rl-body"><span class="rl-title">도자기 물레 힐링 게임</span><span class="rl-desc">빚고 굽고 감정가까지</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="index.html">
+        <span class="rl-emoji" aria-hidden="true">🎮</span>
+        <span class="rl-body"><span class="rl-title">미니게임 허브</span><span class="rl-desc">무료 미니게임 한눈에 보기</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Free Web Tools · 모든 종목과 가격은 가상이며 기록은 이 브라우저에만 저장됩니다.</span>
+      <div class="footer-links">
+        <a href="../../">홈</a>
+        <a href="../">도구 허브</a>
+        <a href="./">게임 허브</a>
+        <a href="../tests/">테스트</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/fivepack.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var FWT = window.FWT;
+
+  /* ============================== 설정 ============================== */
+  var START_CASH = 10000000;
+  var MAX_TURN = 50;
+  var FEE = 0.0015;
+  var AUTO_MS = 1000;
+
+  var STOCKS = [
+    {
+      id: 'dd', name: '든든국채플러스 ETF', ticker: 'DDEUN', type: '안정형 ETF', icon: '🛡️', color: '#0ea5e9',
+      start: 10000, drift: 0.0006, vol: 0.006,
+      desc: '국채와 우량채권 중심의 저변동 ETF예요. 하루 등락이 작고 완만하게 우상향하는 편이라 안정적으로 굴리기 좋아요.'
+    },
+    {
+      id: 'bio', name: '초록바이오 성장주', ticker: 'CHBIO', type: '성장주', icon: '🚀', color: '#8b5cf6',
+      start: 25000, drift: 0.0032, vol: 0.024,
+      desc: '매출이 빠르게 크는 바이오 기업이에요. 성장 기대가 큰 만큼 하루 변동 폭도 커서 타이밍이 중요해요.'
+    },
+    {
+      id: 'star', name: '별빛테마랩', ticker: 'BYLAB', type: '변동성 테마주', icon: '⚡', color: '#f59e0b',
+      start: 5000, drift: -0.0008, vol: 0.058,
+      desc: '뉴스 한 줄에 크게 출렁이는 테마주예요. 하루 만에 ±10% 이상 움직일 수 있어 고위험·고수익을 노릴 때 쓰는 카드예요.'
+    },
+    {
+      id: 'div', name: '한결배당주', ticker: 'HGDIV', type: '배당주', icon: '🌾', color: '#10b981',
+      start: 15000, drift: 0.0012, vol: 0.010,
+      desc: '5턴마다 주당 180원의 가상 배당금을 현금으로 지급해요. 가격 변동은 완만하고 꾸준한 현금 흐름이 매력이에요.',
+      dividendPerShare: 180, dividendEvery: 5
+    }
+  ];
+  var STOCK_BY_ID = {};
+  STOCKS.forEach(function (s) { STOCK_BY_ID[s.id] = s; });
+
+  /* ============================== 난수 (seed 지원) ============================== */
+  function mulberry32(a) {
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeGaussian(rnd) {
+    return function () {
+      var u1 = Math.max(rnd(), 1e-12);
+      var u2 = rnd();
+      var z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      if (z > 2.6) z = 2.6;
+      if (z < -2.6) z = -2.6;
+      return z;
+    };
+  }
+
+  function readSeedFromUrl() {
+    try {
+      var m = new URLSearchParams(location.search).get('seed');
+      if (m && /^\d+$/.test(m)) return (Number(m) % 900000) + 100000;
+    } catch (e) {}
+    return FWT.randInt(100000, 999999);
+  }
+
+  /* ============================== 상태 ============================== */
+  var state = null;
+  var autoTimer = null;
+  var chartCanvas = document.getElementById('priceChart');
+  var reportOverlay = document.getElementById('reportOverlay');
+  var lastReportText = '';
+  var firstSeed = readSeedFromUrl();
+
+  function newGame(seed) {
+    stopAuto();
+    var s = typeof seed === 'number' ? seed : FWT.randInt(100000, 999999);
+    var rnd = mulberry32(s);
+    var gauss = makeGaussian(rnd);
+    state = {
+      seed: s,
+      rnd: rnd,
+      gauss: gauss,
+      turn: 1,
+      cash: START_CASH,
+      holdings: {},
+      prices: {},
+      quotes: {},
+      selected: 'dd',
+      realized: 0,
+      sellWins: 0,
+      sellCount: 0,
+      tradeCount: 0,
+      events: [],
+      finished: false,
+      peakTotal: START_CASH,
+      peakTurn: 1
+    };
+    STOCKS.forEach(function (st) {
+      state.holdings[st.id] = { qty: 0, avg: 0 };
+      state.prices[st.id] = [st.start];
+      state.quotes[st.id] = { price: st.start, prev: st.start, chgPct: 0 };
+    });
+    reportOverlay.hidden = true;
+    document.body.style.overflow = '';
+    document.getElementById('detailIcon').style.background = STOCK_BY_ID[state.selected].color;
+    renderAll();
+  }
+
+  /* ============================== 계산 ============================== */
+  function stockValue(id) {
+    var h = state.holdings[id];
+    return h.qty * state.quotes[id].price;
+  }
+  function totalAssets() {
+    var total = state.cash;
+    for (var i = 0; i < STOCKS.length; i++) total += stockValue(STOCKS[i].id);
+    return total;
+  }
+  function totalReturnPct() {
+    return ((totalAssets() - START_CASH) / START_CASH) * 100;
+  }
+  function unrealizedPnl() {
+    var sum = 0;
+    STOCKS.forEach(function (st) {
+      var h = state.holdings[st.id];
+      if (h.qty > 0) sum += h.qty * state.quotes[st.id].price - h.qty * h.avg;
+    });
+    return sum;
+  }
+  function winRate() {
+    if (!state.sellCount) return null;
+    return Math.round((state.sellWins / state.sellCount) * 100);
+  }
+  function signedWon(n) {
+    var r = Math.round(n);
+    return (r > 0 ? '+' : r < 0 ? '-' : '') + FWT.fmt(Math.abs(r)) + '원';
+  }
+  function signedPct(n) {
+    return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+  }
+
+  function updatePeak() {
+    var t = totalAssets();
+    if (t > state.peakTotal) {
+      state.peakTotal = t;
+      state.peakTurn = state.turn;
+    }
+    var bestRec = FWT.store.get(FWT.KEYS.stockBest, null);
+    if (!bestRec || typeof bestRec.best !== 'number' || t > bestRec.best) {
+      FWT.store.set(FWT.KEYS.stockBest, { best: Math.round(t), date: FWT.today(), seed: state.seed });
+    }
+  }
+
+  /* ============================== 턴 진행 ============================== */
+  function evolvePrices() {
+    state.turn += 1;
+    var news = [];
+    for (var i = 0; i < STOCKS.length; i++) {
+      var st = STOCKS[i];
+      var prev = state.quotes[st.id].price;
+      var z = state.gauss();
+      var factor = 1 + st.drift + st.vol * z;
+      if (factor < 0.5) factor = 0.5;
+      var price = prev * factor;
+      var floor = Math.max(100, Math.round(st.start * 0.12 / 10) * 10);
+      price = Math.round(price / 10) * 10;
+      if (price < floor) price = floor;
+      state.quotes[st.id] = { price: price, prev: prev, chgPct: prev ? ((price - prev) / prev) * 100 : 0 };
+      state.prices[st.id].push(price);
+    }
+    /* 이번 턴 가장 큰 변동 종목 뉴스 */
+    var top = STOCKS[0];
+    STOCKS.forEach(function (st) {
+      if (Math.abs(state.quotes[st.id].chgPct) > Math.abs(state.quotes[top.id].chgPct)) top = st;
+    });
+    var tc = state.quotes[top.id].chgPct;
+    var word = tc >= 0 ? '상승' : '하락';
+    if (Math.abs(tc) >= 5) word = tc > 0 ? '급등' : '급락';
+    news.push(state.turn + '턴 · ' + top.name + ' ' + signedPct(tc) + ' ' + word);
+
+    /* 배당 지급 */
+    for (var j = 0; j < STOCKS.length; j++) {
+      var sd = STOCKS[j];
+      if (sd.dividendEvery && state.turn % sd.dividendEvery === 0) {
+        var h = state.holdings[sd.id];
+        if (h.qty > 0) {
+          var amount = h.qty * sd.dividendPerShare;
+          state.cash += amount;
+          news.push(state.turn + '턴 · ' + sd.name + ' 배당금 지급: ' + FWT.fmt(h.qty) + '주 × ' + FWT.fmt(sd.dividendPerShare) + '원 = +' + FWT.fmt(amount) + '원');
+        }
+      }
+    }
+    state.events = news.concat(state.events).slice(0, 4);
+    updatePeak();
+    return news;
+  }
+
+  function nextTurn() {
+    if (!state || state.finished) return;
+    if (state.turn >= MAX_TURN) {
+      finishGame();
+      return;
+    }
+    evolvePrices();
+    renderAll();
+    if (state.turn >= MAX_TURN) {
+      document.getElementById('nextTurnBtn').textContent = '50턴 종료 · 결산 보기';
+    }
+  }
+
+  /* ============================== 매매 ============================== */
+  function doBuy(id, pct) {
+    if (state.finished) return;
+    var st = STOCK_BY_ID[id];
+    var price = state.quotes[id].price;
+    var budget = state.cash * pct;
+    var qty = Math.floor(budget / (price * (1 + FEE)));
+    if (qty < 1) {
+      FWT.toast('현금이 부족해 1주도 살 수 없어요.');
+      return;
+    }
+    var cost = qty * price;
+    var fee = Math.round(cost * FEE);
+    var total = cost + fee;
+    while (total > state.cash && qty > 0) {
+      qty -= 1;
+      cost = qty * price;
+      fee = Math.round(cost * FEE);
+      total = cost + fee;
+    }
+    if (qty < 1) {
+      FWT.toast('현금이 부족해 1주도 살 수 없어요.');
+      return;
+    }
+    var h = state.holdings[id];
+    var newQty = h.qty + qty;
+    h.avg = (h.qty * h.avg + total) / newQty;
+    h.qty = newQty;
+    state.cash -= total;
+    state.tradeCount += 1;
+    updatePeak();
+    FWT.toast(st.name + ' ' + FWT.fmt(qty) + '주 매수 (' + FWT.won(total) + ')');
+    renderAll();
+  }
+
+  function doSell(id, pct) {
+    if (state.finished) return;
+    var st = STOCK_BY_ID[id];
+    var h = state.holdings[id];
+    if (h.qty < 1) {
+      FWT.toast('보유한 수량이 없어요.');
+      return;
+    }
+    var price = state.quotes[id].price;
+    var qty = pct >= 1 ? h.qty : Math.max(1, Math.floor(h.qty * pct));
+    if (qty > h.qty) qty = h.qty;
+    var proceeds = qty * price;
+    var fee = Math.round(proceeds * FEE);
+    var net = proceeds - fee;
+    var pnl = net - qty * h.avg;
+    state.cash += net;
+    state.realized += pnl;
+    state.sellCount += 1;
+    if (pnl > 0) state.sellWins += 1;
+    h.qty -= qty;
+    if (h.qty <= 0) {
+      h.qty = 0;
+      h.avg = 0;
+    }
+    state.tradeCount += 1;
+    updatePeak();
+    FWT.toast(st.name + ' ' + FWT.fmt(qty) + '주 매도 (' + FWT.won(net) + ', ' + (pnl >= 0 ? '이익 ' : '손실 ') + FWT.won(Math.abs(pnl)) + ')');
+    renderAll();
+  }
+
+  /* ============================== 렌더 ============================== */
+  function sparkPoints(prices, w, h) {
+    var n = prices.length;
+    var min = Math.min.apply(null, prices);
+    var max = Math.max.apply(null, prices);
+    if (max === min) { max = min + 1; min = min - 1; }
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var x = n === 1 ? w : (i / (n - 1)) * w;
+      var y = h - 2 - ((prices[i] - min) / (max - min)) * (h - 4);
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    if (n === 1) pts.push(w.toFixed(1) + ',' + pts[0].split(',')[1]);
+    return pts.join(' ');
+  }
+
+  function renderCards() {
+    var el = document.getElementById('stockCards');
+    el.innerHTML = STOCKS.map(function (st) {
+      var q = state.quotes[st.id];
+      var h = state.holdings[st.id];
+      var dir = q.chgPct > 0.0001 ? 'up' : q.chgPct < -0.0001 ? 'down' : 'flat';
+      var arrow = dir === 'up' ? '▲' : dir === 'down' ? '▼' : '–';
+      var pnl = h.qty > 0 ? h.qty * q.price - h.qty * h.avg : 0;
+      var holdHtml = h.qty > 0
+        ? '<span>보유 <b>' + FWT.fmt(h.qty) + '주</b></span><span class="' + (pnl >= 0 ? 'stk-chg up' : 'stk-chg down') + '">' + signedPct((pnl / (h.qty * h.avg)) * 100) + '</span>'
+        : '<span>보유 없음</span><span>—</span>';
+      return '<button type="button" class="stk-card" data-stock="' + st.id + '" aria-pressed="' + (state.selected === st.id ? 'true' : 'false') + '" aria-label="' + st.name + ' 선택, 현재가 ' + FWT.fmt(q.price) + '원">' +
+        '<span class="stk-card-top"><span class="stk-icon" style="background:' + st.color + '" aria-hidden="true">' + st.icon + '</span>' +
+        '<span><span class="stk-card-name">' + st.name + '</span><br><span class="stk-card-type">' + st.type + '</span></span></span>' +
+        '<span class="stk-card-price">' + FWT.fmt(q.price) + '원</span>' +
+        '<span class="stk-chg ' + dir + '">' + arrow + ' ' + signedPct(q.chgPct) + '</span>' +
+        '<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="' +
+          sparkPoints(state.prices[st.id], 100, 26) + '" stroke="' + st.color + '"></polyline></svg>' +
+        '<span class="stk-card-hold">' + holdHtml + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  function renderHud() {
+    var total = totalAssets();
+    var ret = totalReturnPct();
+    var bestRec = FWT.store.get(FWT.KEYS.stockBest, null);
+    var best = bestRec && typeof bestRec.best === 'number' ? Math.max(bestRec.best, total) : total;
+
+    document.getElementById('hudTotal').textContent = FWT.won(total);
+    var retEl = document.getElementById('hudReturn');
+    retEl.textContent = signedPct(ret);
+    retEl.classList.toggle('is-hot', ret > 0);
+    if (ret < 0) retEl.style.color = 'var(--danger)';
+    else if (ret > 0) retEl.style.color = 'var(--ok)';
+    else retEl.style.color = '';
+    document.getElementById('hudTurn').textContent = state.turn + ' / ' + MAX_TURN;
+    document.getElementById('hudBest').textContent = FWT.won(best);
+
+    document.getElementById('turnLabel').textContent = '턴 ' + state.turn + ' / ' + MAX_TURN;
+    document.getElementById('turnMeter').style.width = Math.round((state.turn / MAX_TURN) * 100) + '%';
+    document.getElementById('nextTurnBtn').textContent = state.turn >= MAX_TURN ? '50턴 종료 · 결산 보기' : '다음 턴 ▶';
+  }
+
+  function renderDetail() {
+    var st = STOCK_BY_ID[state.selected];
+    var q = state.quotes[st.id];
+    var h = state.holdings[st.id];
+    var dir = q.chgPct > 0.0001 ? 'up' : q.chgPct < -0.0001 ? 'down' : 'flat';
+    var arrow = dir === 'up' ? '▲' : dir === 'down' ? '▼' : '–';
+
+    document.getElementById('detailIcon').textContent = st.icon;
+    document.getElementById('detailIcon').style.background = st.color;
+    document.getElementById('detailName').textContent = st.name;
+    document.getElementById('detailMeta').textContent = st.ticker + ' · ' + st.type + ' · 가상 종목';
+    document.getElementById('detailDesc').textContent = st.desc;
+    document.getElementById('detailPrice').textContent = FWT.won(q.price);
+    var chgEl = document.getElementById('detailChg');
+    chgEl.className = 'stk-chg ' + dir;
+    chgEl.textContent = arrow + ' ' + signedPct(q.chgPct) + ' (전 턴 대비)';
+    document.getElementById('legendStock').style.background = st.color;
+    document.getElementById('chartRange').textContent = '1턴 ~ ' + state.turn + '턴';
+
+    document.getElementById('holdQty').textContent = FWT.fmt(h.qty) + '주';
+    document.getElementById('holdAvg').textContent = h.qty > 0 ? FWT.won(Math.round(h.avg)) : '—';
+    var val = h.qty * q.price;
+    var pnl = h.qty > 0 ? val - h.qty * h.avg : 0;
+    var pnlPct = h.qty > 0 && h.qty * h.avg > 0 ? (pnl / (h.qty * h.avg)) * 100 : 0;
+    document.getElementById('holdValue').textContent = FWT.won(val);
+    var pnlEl = document.getElementById('holdPnl');
+    pnlEl.textContent = h.qty > 0 ? signedWon(pnl) + ' (' + signedPct(pnlPct) + ')' : '0원';
+    pnlEl.className = 'hv' + (pnl > 0 ? ' pos' : pnl < 0 ? ' neg' : '');
+    document.getElementById('cashNow').textContent = FWT.won(state.cash);
+
+    var wr = winRate();
+    document.getElementById('pillRealized').textContent = signedWon(state.realized);
+    document.getElementById('pillWinRate').textContent = wr === null ? '—' : wr + '% (' + state.sellWins + '/' + state.sellCount + ')';
+    document.getElementById('pillTrades').textContent = state.tradeCount + '회';
+    document.getElementById('pillSeed').textContent = '#' + state.seed;
+
+    /* 매수/매도 버튼 활성화 */
+    var canBuy = state.cash >= q.price * (1 + FEE) && !state.finished;
+    var canSell = h.qty > 0 && !state.finished;
+    Array.prototype.forEach.call(document.querySelectorAll('.trade-btn'), function (b) {
+      var side = b.getAttribute('data-side');
+      b.disabled = side === 'buy' ? !canBuy : !canSell;
+    });
+    document.getElementById('cashNow').closest('p').style.opacity = state.finished ? '0.55' : '1';
+
+    /* 뉴스 */
+    var newsEl = document.getElementById('newsList');
+    if (state.events.length) {
+      newsEl.innerHTML = state.events.map(function (t) {
+        return '<li>' + FWT.escapeHtml(t) + '</li>';
+      }).join('');
+    } else {
+      newsEl.innerHTML = '<li>아직 시장 소식이 없어요. ‘다음 턴’을 눌러 가격 변동을 시작해 보세요.</li>';
+    }
+  }
+
+  /* ---------------- 차트 ---------------- */
+  function drawChart() {
+    if (!state) return;
+    var st = STOCK_BY_ID[state.selected];
+    var prices = state.prices[st.id];
+    var h = state.holdings[st.id];
+    var cssW = chartCanvas.clientWidth;
+    var cssH = chartCanvas.clientHeight;
+    if (!cssW || !cssH) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (chartCanvas.width !== Math.round(cssW * dpr) || chartCanvas.height !== Math.round(cssH * dpr)) {
+      chartCanvas.width = Math.round(cssW * dpr);
+      chartCanvas.height = Math.round(cssH * dpr);
+    }
+    var ctx = chartCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var styles = getComputedStyle(document.documentElement);
+    var textColor = styles.getPropertyValue('--muted').trim() || '#5b6b80';
+    var gridColor = styles.getPropertyValue('--border').trim() || '#e2e8f0';
+    var surface2 = styles.getPropertyValue('--surface-2').trim() || '#f1f5f9';
+
+    var padL = 10, padR = 56, padT = 14, padB = 22;
+    var plotW = cssW - padL - padR;
+    var plotH = cssH - padT - padB;
+
+    var allVals = prices.slice();
+    if (h.qty > 0) allVals.push(h.avg);
+    var min = Math.min.apply(null, allVals);
+    var max = Math.max.apply(null, allVals);
+    if (max === min) { max = min * 1.02 + 1; min = min * 0.98 - 1; }
+    var span = max - min;
+    min -= span * 0.08;
+    max += span * 0.08;
+
+    function xAt(i) {
+      if (prices.length === 1) return padL + plotW / 2;
+      return padL + (i / (prices.length - 1)) * plotW;
+    }
+    function yAt(v) {
+      return padT + (1 - (v - min) / (max - min)) * plotH;
+    }
+
+    /* 배경 */
+    ctx.fillStyle = surface2;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    /* 가로 그리드 + 가격 라벨 */
+    ctx.font = '600 10px Pretendard, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + (g / 4) * plotH;
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, Math.round(gy) + 0.5);
+      ctx.lineTo(padL + plotW, Math.round(gy) + 0.5);
+      ctx.stroke();
+      var val = max - (g / 4) * (max - min);
+      ctx.fillStyle = textColor;
+      ctx.fillText(FWT.fmt(Math.round(val / 10) * 10), padL + plotW + 6, gy);
+    }
+
+    /* x축 라벨 */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = textColor;
+    var xTicks = [0, Math.floor((prices.length - 1) / 2), prices.length - 1];
+    var seen = {};
+    xTicks.forEach(function (ti) {
+      if (seen[ti]) return;
+      seen[ti] = true;
+      var tx = xAt(ti);
+      tx = Math.max(padL + 12, Math.min(padL + plotW - 12, tx));
+      ctx.fillText((ti + 1) + '턴', tx, cssH - 6);
+    });
+
+    /* 영역 + 선 */
+    var grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+    grad.addColorStop(0, st.color + '55');
+    grad.addColorStop(1, st.color + '05');
+
+    ctx.beginPath();
+    if (prices.length === 1) {
+      var y0 = yAt(prices[0]);
+      ctx.moveTo(padL, y0);
+      ctx.lineTo(padL + plotW, y0);
+    } else {
+      prices.forEach(function (p, i) {
+        if (i === 0) ctx.moveTo(xAt(i), yAt(p));
+        else ctx.lineTo(xAt(i), yAt(p));
+      });
+    }
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    /* 영역 채우기 */
+    ctx.beginPath();
+    if (prices.length === 1) {
+      ctx.moveTo(padL, yAt(prices[0]));
+      ctx.lineTo(padL + plotW, yAt(prices[0]));
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.lineTo(padL, padT + plotH);
+    } else {
+      prices.forEach(function (p, i) {
+        if (i === 0) ctx.moveTo(xAt(i), yAt(p));
+        else ctx.lineTo(xAt(i), yAt(p));
+      });
+      ctx.lineTo(xAt(prices.length - 1), padT + plotH);
+      ctx.lineTo(xAt(0), padT + plotH);
+    }
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    /* 평균단가 점선 */
+    if (h.qty > 0) {
+      var avgY = yAt(h.avg);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, avgY);
+      ctx.lineTo(padL + plotW, avgY);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#b45309';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.font = '700 10px Pretendard, sans-serif';
+      ctx.fillText('평단 ' + FWT.fmt(Math.round(h.avg)), padL + 4, Math.max(padT + 10, avgY - 3));
+    }
+
+    /* 마지막 점 */
+    var li = prices.length - 1;
+    var lx = xAt(li);
+    var ly = yAt(prices[li]);
+    ctx.beginPath();
+    ctx.arc(lx, ly, 7, 0, Math.PI * 2);
+    ctx.fillStyle = st.color + '33';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(lx, ly, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = st.color;
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  function renderAll() {
+    renderCards();
+    renderHud();
+    renderDetail();
+    drawChart();
+  }
+
+  /* ============================== 자동 진행 ============================== */
+  function stopAuto() {
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    var b = document.getElementById('autoBtn');
+    if (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = '▶ 자동 진행';
+      b.classList.remove('btn-primary');
+      b.classList.add('btn-secondary');
+    }
+  }
+  function scheduleAuto() {
+    autoTimer = setTimeout(function () {
+      if (!state || state.finished) { stopAuto(); return; }
+      nextTurn();
+      if (state && !state.finished) scheduleAuto();
+      else stopAuto();
+    }, AUTO_MS);
+  }
+  document.getElementById('autoBtn').addEventListener('click', function () {
+    var b = document.getElementById('autoBtn');
+    if (autoTimer) {
+      stopAuto();
+      FWT.toast('자동 진행을 멈췄어요.');
+    } else {
+      if (!state || state.finished) return;
+      b.setAttribute('aria-pressed', 'true');
+      b.textContent = '⏸ 자동 진행 중…';
+      b.classList.remove('btn-secondary');
+      b.classList.add('btn-primary');
+      scheduleAuto();
+      FWT.toast('자동 진행을 시작했어요. (1초마다 1턴)');
+    }
+  });
+
+  /* ============================== 결산 리포트 ============================== */
+  function gradeFor(retPct) {
+    if (retPct >= 20) return { emoji: '🏆', name: '투자 고수', msg: '시장을 읽는 감각이 대단해요! 수익률 상위권입니다.' };
+    if (retPct >= 5) return { emoji: '😎', name: '노련한 투자자', msg: '리스크를 잘 다루며 안정적으로 자산을 불렸어요.' };
+    if (retPct >= -2) return { emoji: '🙂', name: '본전 방어 성공', msg: '큰 손실 없이 50턴을 버텼어요. 다음엔 수익에 도전!' };
+    if (retPct >= -12) return { emoji: '😅', name: '배움을 얻은 투자자', msg: '조금 아쉽지만 좋은 경험이에요. 분산투자를 기억해요.' };
+    return { emoji: '🫠', name: '뼈아픈 수업', msg: '변동성 큰 종목에 몰빵하면 자산이 크게 흔들려요. 다음엔 나눠 담아요.' };
+  }
+
+  function finishGame() {
+    if (!state || state.finished) return;
+    state.finished = true;
+    stopAuto();
+    var total = totalAssets();
+    var ret = totalReturnPct();
+    var realized = state.realized;
+    var unreal = unrealizedPnl();
+    var wr = winRate();
+    var g = gradeFor(ret);
+    var bestRec = FWT.store.get(FWT.KEYS.stockBest, null);
+    var best = bestRec && typeof bestRec.best === 'number' ? Math.max(bestRec.best, total) : total;
+    var bestRet = ((best - START_CASH) / START_CASH) * 100;
+
+    document.getElementById('reportEmoji').textContent = g.emoji;
+    document.getElementById('reportGrade').textContent = g.name + ' — ' + g.msg;
+    document.getElementById('reportTotal').textContent = FWT.won(total);
+    var retEl = document.getElementById('reportReturn');
+    retEl.textContent = '수익률 ' + signedPct(ret);
+    retEl.className = 'ret ' + (ret >= 0 ? 'pos' : 'neg');
+    document.getElementById('reportStart').textContent = FWT.won(START_CASH);
+    document.getElementById('reportRealized').textContent = signedWon(realized);
+    document.getElementById('reportUnrealized').textContent = signedWon(unreal);
+    document.getElementById('reportWinRate').textContent = wr === null ? '매도 없음' : wr + '% (' + state.sellWins + '/' + state.sellCount + ')';
+    document.getElementById('reportTrades').textContent = state.tradeCount + '회';
+    document.getElementById('reportCash').textContent = FWT.won(state.cash);
+    document.getElementById('reportBest').textContent = FWT.won(best);
+    document.getElementById('reportBestRet').textContent = signedPct(bestRet);
+
+    var rows = STOCKS.map(function (st) {
+      var sp = state.prices[st.id];
+      var start = sp[0];
+      var end = sp[sp.length - 1];
+      var pct = ((end - start) / start) * 100;
+      return '<tr><td>' + st.icon + ' ' + st.name + '</td><td>' + FWT.fmt(start) + '원</td><td>' + FWT.fmt(end) + '원</td><td class="' +
+        (pct >= 0 ? 'fp-stat--ok' : 'fp-stat--danger') + '" style="font-weight:800">' + signedPct(pct) + '</td></tr>';
+    }).join('');
+    document.getElementById('reportStocks').innerHTML = rows;
+
+    lastReportText = buildReportText(total, ret, realized, unreal, wr, g, best, bestRet);
+    FWT.store.set(FWT.KEYS.stockLast, {
+      total: Math.round(total), ret: Number(ret.toFixed(2)), realized: Math.round(realized), unrealized: Math.round(unreal),
+      winRate: wr, trades: state.tradeCount, best: Math.round(best), date: FWT.today(), seed: state.seed
+    });
+
+    reportOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderAll();
+    try {
+      document.getElementById('reportCopy').focus({ preventScroll: true });
+    } catch (e) {}
+  }
+
+  function buildReportText(total, ret, realized, unreal, wr, g, best, bestRet) {
+    var lines = [];
+    lines.push('[Free Web Tools] 가상 1,000만 원 모의투자 — 50턴 결산 리포트');
+    lines.push('등급: ' + g.emoji + ' ' + g.name);
+    lines.push('게임 번호: #' + state.seed + ' · ' + FWT.today());
+    lines.push('최종 자산: ' + FWT.won(total) + ' (수익률 ' + signedPct(ret) + ')');
+    lines.push('실현 손익: ' + signedWon(realized) + ' / 평가 손익: ' + signedWon(unreal));
+    lines.push('매도 승률: ' + (wr === null ? '매도 없음' : wr + '% (' + state.sellWins + '승 / ' + state.sellCount + '매도)'));
+    lines.push('총 매매: ' + state.tradeCount + '회 · 보유 현금: ' + FWT.won(state.cash));
+    lines.push('최고 자산: ' + FWT.won(best) + ' (최고 수익률 ' + signedPct(bestRet) + ')');
+    lines.push('종목별 50턴 등락:');
+    STOCKS.forEach(function (st) {
+      var sp = state.prices[st.id];
+      var pct = ((sp[sp.length - 1] - sp[0]) / sp[0]) * 100;
+      lines.push('- ' + st.name + ': ' + FWT.fmt(sp[0]) + '원 → ' + FWT.fmt(sp[sp.length - 1]) + '원 (' + signedPct(pct) + ')');
+    });
+    lines.push('※ 가상 자금 체험용이며 실제 투자 권유가 아닙니다. 모든 종목·가격은 게임용 가상 데이터입니다.');
+    return lines.join('\n');
+  }
+
+  document.getElementById('reportCopy').addEventListener('click', function () {
+    FWT.copy(lastReportText, '결산 리포트를 복사했어요!');
+  });
+  document.getElementById('reportRestart').addEventListener('click', function () {
+    newGame();
+    FWT.toast('새 게임을 시작했어요! (게임 번호 #' + state.seed + ')');
+  });
+
+  /* ============================== 이벤트 ============================== */
+  document.getElementById('stockCards').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.stk-card') : null;
+    if (!card) return;
+    state.selected = card.getAttribute('data-stock');
+    renderCards();
+    renderDetail();
+    drawChart();
+  });
+
+  document.querySelectorAll('.trade-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var side = b.getAttribute('data-side');
+      var pct = Number(b.getAttribute('data-pct'));
+      if (side === 'buy') doBuy(state.selected, pct);
+      else doSell(state.selected, pct);
+    });
+  });
+
+  document.getElementById('nextTurnBtn').addEventListener('click', nextTurn);
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    newGame();
+    FWT.toast('새 게임을 시작했어요! (게임 번호 #' + state.seed + ')');
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawChart, 120);
+  });
+
+  /* 키보드 접근: 오버레이 열림 시 ESC로 닫지 않고(결산은 필수 흐름) 배경 스크롤만 잠금 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !reportOverlay.hidden) {
+      /* 결산 리포트는 닫기 대신 '다시 도전'을 명확히 선택하도록 유지 */
+    }
+  });
+
+  /* ============================== 시작 ============================== */
+  newGame(firstSeed);
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
-# Free Web Tools (무료 웹 도구 22종 + 미니게임 3종 + 심리테스트 4종 + 실전 가이드 10편)
+# Free Web Tools (무료 웹 도구 23종 + 미니게임 7종 + 심리테스트 4종 + 실전 가이드 10편)
 
-22 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins), plus 3 free Korean mini games, 10 in-depth Korean guides, 4 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
+23 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, an Instagram follower/following comparison tool), plus 7 free Korean mini games, 10 in-depth Korean guides, 4 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).
 
-서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 22종, 무료 미니게임 3종(반응속도·1~25 누르기·2048), 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
+서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 23종, 무료 미니게임 7종(반응속도·1~25 누르기·2048·로또 시뮬레이터·모의투자·룰렛·사다리·제비뽑기·도자기 물레), 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
 
 **Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Games → <https://ohs575-lab.github.io/tools/games/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
 
@@ -33,6 +33,7 @@
 | 20 | 자동차세 연납 할인 계산기 (2027 · 1월·3월·6월·9월) | Car Tax Prepayment Calculator | <https://ohs575-lab.github.io/tools/car-tax-calculator.html> |
 | 21 | 성과급·상여금 실수령액 계산기 (지급대상기간 원천징수) | Bonus Take-Home Pay Calculator | <https://ohs575-lab.github.io/tools/bonus-calculator.html> |
 | 22 | 프리랜서 3.3% 원천징수·실수령 계산기 (2027년 2.2%) | Freelancer Withholding Calculator | <https://ohs575-lab.github.io/tools/freelancer-tax-calculator.html> |
+| 23 | 인스타 언팔·맞팔 로컬 비교기 (followers_1.json·following.json) | Instagram Follow Checker (local, CSV) | <https://ohs575-lab.github.io/tools/insta-unfollow-checker.html> |
 
 ## Guides / 실전 가이드 (한국어)
 
@@ -51,16 +52,20 @@
 
 - Guide hub: <https://ohs575-lab.github.io/tools/guides/>
 
-## Free mini games / 무료 미니게임 3종 (한국어)
+## Free mini games / 무료 미니게임 7종 (한국어)
 
-설치·로그인·외부 요청 없이 브라우저에서 바로 즐기는 미니게임 3종입니다. 최고 기록은 이 브라우저(localStorage)에만 저장됩니다.
+설치·로그인·외부 요청 없이 브라우저에서 바로 즐기는 미니게임 7종입니다. 최고 기록은 이 브라우저(localStorage)에만 저장됩니다.
 
 | # | 게임 | 내용 | Link |
 |---|---|---|---|
-| 1 | 미니게임 허브 | 3종 카드 · localStorage 최고 기록 · /tools/·/tools/tests/ 연결 | <https://ohs575-lab.github.io/tools/games/> |
+| 1 | 미니게임 허브 | 7종 카드 · localStorage 최고 기록 · /tools/·/tools/tests/ 연결 | <https://ohs575-lab.github.io/tools/games/> |
 | 2 | 반응속도 테스트 | 대기→초록불→ms, 5회 평균, 성급 클릭 감지, 등급, 최고 기록, 결과 복사 | <https://ohs575-lab.github.io/tools/games/reaction-test.html> |
 | 3 | 1~25 빠르게 누르기 타임어택 | 랜덤 5×5, 실시간 타이머, 오답 흔들림, 최고 기록, 재도전 | <https://ohs575-lab.github.io/tools/games/fast-tap-game.html> |
 | 4 | 2048 미니 퍼즐 | 방향키·스와이프·방향 버튼, 점수/최고 점수, 되돌리기 1회, 2048 달성, 게임 오버 | <https://ohs575-lab.github.io/tools/games/game-2048.html> |
+| 5 | 로또 6/45 번호 생성기·시뮬레이터 | 고정수·제외수 번호 5게임, 1~5등 확률 초고속 시뮬레이션, 주수·구매액·손익, 최근 5건 저장 · 교육용 | <https://ohs575-lab.github.io/tools/games/lotto-simulator.html> |
+| 6 | 가상 모의투자 주식 게임 | 가상 1,000만 원·가상 종목 4종, Canvas 차트, 10%/50%/전액 매매, 50턴 결산 리포트 · 투자 권유 아님 | <https://ohs575-lab.github.io/tools/games/mock-stock-game.html> |
+| 7 | 룰렛·사다리타기·제비뽑기 | 회전 룰렛, 경로 추적 사다리(1:1), 중복 없는 제비뽑기, 항목·참가자 자동 저장 | <https://ohs575-lab.github.io/tools/games/lucky-draw.html> |
+| 8 | 도자기 물레 게임 | 실시간 빚기, 유약 6종, 가마 소성, 감정가·등급, 감정서 PNG(1080×1350) 저장 | <https://ohs575-lab.github.io/tools/games/pottery-wheel-game.html> |
 
 - 게임 허브: <https://ohs575-lab.github.io/tools/games/>
 

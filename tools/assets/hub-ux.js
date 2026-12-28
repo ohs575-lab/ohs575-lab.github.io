@@ -37,7 +37,8 @@
     'margin-calculator': ['판매·리셀 마진 계산기', 'Resale Margin Calculator'],
     'car-tax-calculator': ['자동차세 연납 할인 계산기', 'Car Tax Prepayment Calculator'],
     'bonus-calculator': ['성과급·상여금 실수령액 계산기', 'Bonus Take-Home Calculator'],
-    'freelancer-tax-calculator': ['프리랜서 3.3% 원천징수 계산기', 'Freelancer Withholding Calculator']
+    'freelancer-tax-calculator': ['프리랜서 3.3% 원천징수 계산기', 'Freelancer Withholding Calculator'],
+    'insta-unfollow-checker': ['인스타 언팔·맞팔 로컬 비교기', 'Instagram Follow Checker']
   };
 
   /* Tool pages that exist as separate English URLs under /tools/en/ */

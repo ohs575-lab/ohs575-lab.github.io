@@ -241,7 +241,7 @@ window.QUIZ = {
     { href: "office-survival-test.html", emoji: "🏢", title: "직장인 멘탈·생존 유형 테스트", sub: "칼퇴 수호자부터 읽씹 마스터까지 8유형" },
     { href: "spending-test.html", emoji: "💸", title: "소비·재테크 흑우력 테스트", sub: "배달비 역전 전략가부터 연말정산 벼락치기러까지 8유형" },
     { href: "dopamine-test.html", emoji: "🌙", title: "2027 갓생·도파민 밸런스 테스트", sub: "4가지 밸런스 지표와 2027 한 줄 처방전" },
-    { href: "../games/", emoji: "🎮", title: "무료 미니게임 3종", sub: "반응속도·1~25 누르기·2048 미니 퍼즐" }
+    { href: "../games/", emoji: "🎮", title: "무료 미니게임 7종", sub: "반응속도·2048·로또·모의투자·룰렛·도자기" }
   ]
 };
 

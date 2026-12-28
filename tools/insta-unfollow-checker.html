@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석</title>
+<meta name="description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
+<meta name="keywords" content="인스타 언팔 확인, 인스타 맞팔 확인, 인스타 맞팔로우 비교, followers_1.json, following.json, 인스타 데이터 다운로드, 인스타 정리, 언팔 추정">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/insta-unfollow-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석">
+<meta property="og:description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/insta-unfollow-checker.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석">
+<meta name="twitter:description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
+<meta name="theme-color" content="#F5F7FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d946ef'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%40%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="games/assets/fivepack.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "인스타 언팔·맞팔 로컬 비교기",
+      "url": "https://ohs575-lab.github.io/tools/insta-unfollow-checker.html",
+      "description": "인스타그램에서 사용자가 직접 내려받은 followers_1.json과 following.json 파일만 브라우저 메모리에서 비교해 맞팔로우·나만 팔로우(언팔 추정)·상대만 팔로우 목록을 보여 주는 무료 도구.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "followers_1.json·following.json 드래그 앤 드롭 비교",
+        "배열형·relationships_following 객체형 JSON 모두 지원",
+        "나만 팔로우(언팔 추정)·상대만 팔로우·맞팔로우 3분류",
+        "아이디·이름 검색",
+        "현재 목록 텍스트 복사와 CSV 다운로드",
+        "로그인·서버 전송 없이 브라우저 메모리에서만 처리"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "도구 허브", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "인스타 언팔·맞팔 로컬 비교기", "item": "https://ohs575-lab.github.io/tools/insta-unfollow-checker.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "인스타그램 로그인 없이 정말 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 이 도구는 인스타그램 계정·비밀번호를 요청하지 않고 공식 API나 크롤링도 사용하지 않습니다. 사용자가 인스타그램에서 직접 내려받은 JSON 파일만 브라우저 메모리에서 비교하며 파일은 어디에도 전송되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일을 준비해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "인스타그램 앱 또는 웹에서 '내 활동 → 내 데이터 다운로드'로 JSON 형식을 요청하면 압축 파일을 받게 됩니다. 압축을 풀고 connections/followers_and_following 폴더의 followers_1.json(팔로워)과 following.json(내가 팔로우) 파일을 올리면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "언팔 추정 목록이 실제 언팔과 다른 이유가 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "데이터 다운로드 시점과 실제 확인 시점의 차이, 비공개 계정·차단·탈퇴 계정, followers_2.json 등 분할 파일을 일부만 올린 경우 등에 따라 달라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되거나 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 파일은 브라우저 메모리에서만 읽고 비교하며 서버로 전송하거나 localStorage에 저장하지 않습니다. 페이지를 새로고침하면 불러온 내용이 사라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "CSV에는 어떤 내용이 들어가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "구분(나만 팔로우·상대만 팔로우·맞팔로우), 아이디, 이름, 프로필 링크 열이 들어간 CSV를 내려받습니다. 엑셀에서도 한글이 깨지지 않도록 UTF-8 BOM을 포함합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ---------------- 인스타 맞팔 비교기 전용 ---------------- */
+.ig-drop-grid { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 680px) { .ig-drop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ig-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 20px 14px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 18px;
+  background: var(--surface-2);
+  text-align: center;
+  cursor: pointer;
+  min-height: 172px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  touch-action: manipulation;
+}
+.ig-drop:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ig-drop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.ig-drop.is-drag { border-color: var(--accent); background: var(--accent-soft); }
+.ig-drop.has-file { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.ig-drop-icon { font-size: 1.7rem; line-height: 1.1; }
+.ig-drop strong { font-size: 1rem; font-weight: 850; }
+.ig-drop-file { font-size: 0.78rem; font-weight: 800; color: var(--accent); word-break: break-all; }
+.ig-drop.has-file .ig-drop-file { color: var(--ok); }
+.ig-drop-desc { font-size: 0.78rem; color: var(--muted); }
+.ig-drop-status { margin-top: 6px; font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+.ig-drop.has-file .ig-drop-status { color: var(--ok); }
+.ig-upload-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ig-msg { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin: 10px 0 0; min-height: 20px; line-height: 1.55; }
+.ig-msg.is-err { color: var(--danger); }
+.ig-msg.is-ok { color: var(--ok); }
+
+.ig-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-2);
+  margin: 12px 0 8px;
+  border: 1px solid var(--border);
+}
+.ig-bar i { display: block; height: 100%; min-width: 0; }
+.ig-bar .s-un { background: #ef4444; }
+.ig-bar .s-fan { background: #f59e0b; }
+.ig-bar .s-match { background: #10b981; }
+.ig-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.ig-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+.ig-legend .ldot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+.ig-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; align-items: center; }
+.ig-toolbar .fp-input { flex: 1 1 190px; min-width: 0; }
+.ig-toolbar .btn { flex: 0 1 auto; min-height: 40px; }
+.ig-tab-desc { font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; line-height: 1.55; }
+.ig-tabcount { display: inline-block; margin-left: 3px; font-variant-numeric: tabular-nums; font-weight: 850; }
+.ig-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 470px;
+  overflow-y: auto;
+}
+.ig-acc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.ig-avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 850;
+  font-size: 0.86rem;
+  background: var(--av, #6366f1);
+}
+.ig-acc-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ig-acc-id {
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ig-acc-id:hover { color: var(--accent); text-decoration: underline; }
+.ig-acc-name { font-size: 0.76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-acc-go {
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.ig-acc-go:hover { color: var(--accent); border-color: var(--accent); }
+.ig-empty { padding: 18px 10px; text-align: center; color: var(--muted); font-size: 0.88rem; margin: 0; }
+.ig-steps { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.62; }
+.ig-steps li::marker { font-weight: 800; color: var(--accent); }
+.ig-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 5px;
+  word-break: break-all;
+}
+.ig-guide-note {
+  margin-top: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+.ig-result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.ig-result-head h2 { margin: 0; font-size: 1.1rem; font-weight: 850; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools 도구 허브">
+      <span class="brand-logo" aria-hidden="true">@</span>
+      <span class="brand-text">Free Web Tools <small>도구</small></span>
+    </a>
+    <nav class="header-nav" aria-label="도구">
+      <a href="./">도구 허브</a>
+      <a href="games/">미니게임 허브</a>
+      <a href="tests/">심리테스트</a>
+      <a href="insta-unfollow-checker.html" aria-current="page">인스타 맞팔 비교</a>
+      <a href="../">홈</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="./" aria-current="page">🧰 도구</a>
+    <a href="games/">🎮 게임</a>
+    <a href="tests/">🧠 테스트</a>
+    <a href="guides/">📖 가이드</a>
+  </div>
+</nav>
+
+<main class="wrap game-main">
+  <section class="page-head">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>무료 도구 · 인스타그램 맞팔 정리</p>
+    <h1>인스타 언팔·맞팔<br><em>로컬 비교기</em></h1>
+    <p class="lede">인스타그램에서 직접 내려받은 <strong>followers_1.json</strong>과 <strong>following.json</strong> 파일을 끌어다 놓으면, 나만 팔로우(언팔 추정)·상대만 팔로우·맞팔로우 목록을 한눈에 나눠 줍니다. 검색하고 CSV로 저장해 보세요.</p>
+    <ul class="badges">
+      <li>로그인 0%</li>
+      <li>크롤링 0%</li>
+      <li>서버 전송 0%</li>
+    </ul>
+  </section>
+
+  <div class="fp-note fp-note--ok" role="note">
+    <span class="ic" aria-hidden="true">🔒</span>
+    <span><strong>공식 API/로그인 없이 사용자가 직접 내려받은 파일만 브라우저 메모리에서 비교합니다.</strong> 파일은 어디에도 업로드·전송·저장되지 않으며, 페이지를 새로고침하면 바로 사라집니다. 인스타그램 비밀번호를 요청하지 않습니다.</span>
+  </div>
+
+  <!-- ================= 업로드 ================= -->
+  <section class="panel" aria-labelledby="uploadTitle">
+    <h2 class="fp-h3" id="uploadTitle">① 두 파일을 올려 주세요</h2>
+    <p class="fp-hint">파일을 끌어다 놓거나, 칸을 탭해서 선택하세요. 파일 종류는 내용을 보고 자동으로 알맞은 칸에 넣어 드려요.</p>
+    <div class="ig-drop-grid">
+      <div class="ig-drop" id="dropFollowers" data-kind="followers" role="button" tabindex="0" aria-label="팔로워 파일 followers_1.json 선택 또는 끌어다 놓기">
+        <span class="ig-drop-icon" aria-hidden="true">👥</span>
+        <strong>① 팔로워 파일</strong>
+        <span class="ig-drop-file">followers_1.json · followers_2.json …</span>
+        <span class="ig-drop-desc">나를 팔로우하는 사람 목록</span>
+        <span class="ig-drop-status" id="followersStatus">아직 파일 없음</span>
+        <input type="file" id="followersInput" accept=".json,application/json" multiple hidden>
+      </div>
+      <div class="ig-drop" id="dropFollowing" data-kind="following" role="button" tabindex="0" aria-label="팔로잉 파일 following.json 선택 또는 끌어다 놓기">
+        <span class="ig-drop-icon" aria-hidden="true">➡️</span>
+        <strong>② 팔로잉 파일</strong>
+        <span class="ig-drop-file">following.json</span>
+        <span class="ig-drop-desc">내가 팔로우하는 사람 목록</span>
+        <span class="ig-drop-status" id="followingStatus">아직 파일 없음</span>
+        <input type="file" id="followingInput" accept=".json,application/json" multiple hidden>
+      </div>
+    </div>
+    <div class="ig-upload-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="sampleBtn">🧪 샘플 JSON으로 체험하기</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">🗑️ 불러온 파일 비우기</button>
+    </div>
+    <p class="ig-msg" id="uploadMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section class="panel" id="resultPanel" hidden aria-labelledby="resultTitle" style="margin-top:16px">
+    <div class="ig-result-head">
+      <h2 id="resultTitle">② 비교 결과</h2>
+      <span class="fp-pill fp-pill--accent" id="samplePill" hidden>샘플 데이터 · 가상 계정</span>
+    </div>
+
+    <div class="fp-stats fp-stats--4">
+      <div class="fp-stat"><span class="k">팔로워 (나를 팔로우)</span><span class="v" id="sumFollowers">0명</span></div>
+      <div class="fp-stat"><span class="k">팔로잉 (내가 팔로우)</span><span class="v" id="sumFollowing">0명</span></div>
+      <div class="fp-stat fp-stat--ok"><span class="k">맞팔로우</span><span class="v" id="sumMatch">0명</span><span class="s" id="sumRate"></span></div>
+      <div class="fp-stat fp-stat--danger"><span class="k">나만 팔로우 (언팔 추정)</span><span class="v" id="sumUnfollow">0명</span><span class="s">내가 팔로우 · 상대는 안 함</span></div>
+    </div>
+
+    <div class="ig-bar" id="ratioBar" aria-hidden="true">
+      <i class="s-un" id="barUn"></i><i class="s-fan" id="barFan"></i><i class="s-match" id="barMatch"></i>
+    </div>
+    <div class="ig-legend">
+      <span><i class="ldot" style="background:#ef4444"></i>나만 팔로우(언팔 추정) <b id="legUn">0</b></span>
+      <span><i class="ldot" style="background:#f59e0b"></i>상대만 팔로우 <b id="legFan">0</b></span>
+      <span><i class="ldot" style="background:#10b981"></i>맞팔로우 <b id="legMatch">0</b></span>
+    </div>
+
+    <div class="fp-tabs" role="tablist" aria-label="비교 결과 분류">
+      <button type="button" class="fp-tab" role="tab" id="tabUnfollow" aria-selected="true" aria-controls="accountListWrap" data-tab="unfollow">나만 팔로우(언팔 추정)<span class="ig-tabcount" id="cntUnfollow">0</span></button>
+      <button type="button" class="fp-tab" role="tab" id="tabFanOnly" aria-selected="false" aria-controls="accountListWrap" data-tab="fanOnly" tabindex="-1">상대만 팔로우<span class="ig-tabcount" id="cntFanOnly">0</span></button>
+      <button type="button" class="fp-tab" role="tab" id="tabMatch" aria-selected="false" aria-controls="accountListWrap" data-tab="match" tabindex="-1">맞팔로우<span class="ig-tabcount" id="cntMatch">0</span></button>
+    </div>
+
+    <div class="ig-toolbar">
+      <input type="search" class="fp-input" id="searchInput" placeholder="아이디·이름 검색 (예: mina)" aria-label="계정 검색" autocomplete="off">
+      <button type="button" class="btn btn-secondary btn-sm" id="copyBtn">현재 목록 복사</button>
+      <button type="button" class="btn btn-primary btn-sm" id="csvBtn">CSV 다운로드 (전체)</button>
+    </div>
+    <p class="ig-tab-desc" id="tabDesc"></p>
+    <div id="accountListWrap">
+      <ul class="ig-list" id="accountList" aria-live="polite"></ul>
+      <p class="ig-empty" id="listEmpty" hidden></p>
+    </div>
+  </section>
+
+  <!-- ================= 안내 ================= -->
+  <section class="panel" id="guidePanel" style="margin-top:16px" aria-labelledby="guideTitle">
+    <h2 class="fp-h3" id="guideTitle">📥 인스타그램에서 JSON 파일 내려받는 방법</h2>
+    <ol class="ig-steps">
+      <li>인스타그램 앱 또는 웹에서 <strong>내 프로필 → 메뉴(☰) → 설정 및 활동 → 내 활동(Your activity) → 내 데이터 다운로드(Download your information)</strong>로 들어가요.</li>
+      <li>데이터 형식을 <strong>JSON</strong>으로 고르고(HTML이 아닌 JSON), 기간은 전체로 선택한 뒤 다운로드를 요청해요. 준비가 끝나면 가입한 이메일로 링크가 와요.</li>
+      <li>이메일 링크로 받은 압축 파일을 풀고, <span class="ig-code">connections/followers_and_following/</span> 폴더에서 <span class="ig-code">followers_1.json</span>(팔로워)과 <span class="ig-code">following.json</span>(팔로잉)을 찾아요.</li>
+      <li>위의 ① 팔로워 칸과 ② 팔로잉 칸에 파일을 끌어다 놓거나 탭해서 선택하면 비교가 끝나요! 팔로워가 많으면 <span class="ig-code">followers_2.json</span>처럼 나뉠 수 있는데, 여러 개를 한 번에 선택해도 모두 합쳐서 비교해 드려요.</li>
+    </ol>
+    <div class="ig-guide-note">
+      <strong>파일 형식 안내</strong> — 예전 내보내기는 배열형(<span class="ig-code">[ { "string_list_data": [...] } ]</span>), 최신 내보내기는 객체형(<span class="ig-code">{ "relationships_following": [...] }</span>)으로 제공됩니다. 이 도구는 두 형식을 모두 읽고, <span class="ig-code">href</span>만 있거나 <span class="ig-code">value</span>만 있어도 아이디를 찾아냅니다. HTML 파일을 받으신 경우에는 다시 JSON 형식으로 요청해 주세요.
+    </div>
+  </section>
+
+  <section class="fp-section">
+    <h2 class="fp-h2">인스타 언팔·맞팔 비교, 이렇게 확인했어요</h2>
+    <p class="lede" style="max-width:780px;font-size:0.94rem">‘나만 팔로우(언팔 추정)’는 내가 팔로우하고 있지만 상대는 나를 팔로우하지 않는 계정, ‘상대만 팔로우’는 나를 팔로우하지만 내가 팔로우하지 않는 계정, ‘맞팔로우’는 서로 팔로우하는 계정입니다. 데이터 다운로드 시점과 실제 확인 시점 사이에 팔로우 관계가 바뀌었거나, 비공개 계정·차단·탈퇴 계정이 있으면 목록이 실제와 조금 다를 수 있어요.</p>
+    <p class="lede" style="max-width:780px;font-size:0.94rem">이 도구는 인스타그램에 로그인하거나 대신 접속하지 않고, 사용자가 직접 내려받은 파일만 사용합니다. 불러온 목록은 현재 탭을 닫거나 새로고침하면 곧바로 사라지고 어디에도 저장되지 않습니다.</p>
+  </section>
+
+  <section class="fp-section fp-faq">
+    <h2 class="fp-h2">자주 묻는 질문</h2>
+    <details>
+      <summary>인스타그램 로그인 없이 정말 쓸 수 있나요?</summary>
+      <p>네. 이 도구는 인스타그램 계정·비밀번호를 요청하지 않고 공식 API나 크롤링도 사용하지 않습니다. 사용자가 인스타그램에서 직접 내려받은 JSON 파일만 브라우저 메모리에서 비교하며 파일은 어디에도 전송되지 않습니다.</p>
+    </details>
+    <details>
+      <summary>어떤 파일을 준비해야 하나요?</summary>
+      <p>인스타그램 앱 또는 웹에서 '내 활동 → 내 데이터 다운로드'로 JSON 형식을 요청하면 압축 파일을 받게 됩니다. 압축을 풀고 connections/followers_and_following 폴더의 followers_1.json(팔로워)과 following.json(내가 팔로우) 파일을 올리면 됩니다.</p>
+    </details>
+    <details>
+      <summary>언팔 추정 목록이 실제 언팔과 다른 이유가 있나요?</summary>
+      <p>데이터 다운로드 시점과 실제 확인 시점의 차이, 비공개 계정·차단·탈퇴 계정, followers_2.json 등 분할 파일을 일부만 올린 경우 등에 따라 달라질 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>파일이 서버로 전송되거나 저장되나요?</summary>
+      <p>아니요. 파일은 브라우저 메모리에서만 읽고 비교하며 서버로 전송하거나 localStorage에 저장하지 않습니다. 페이지를 새로고침하면 불러온 내용이 사라집니다.</p>
+    </details>
+    <details>
+      <summary>CSV에는 어떤 내용이 들어가나요?</summary>
+      <p>구분(나만 팔로우·상대만 팔로우·맞팔로우), 아이디, 이름, 프로필 링크 열이 들어간 CSV를 내려받습니다. 엑셀에서도 한글이 깨지지 않도록 UTF-8 BOM을 포함합니다.</p>
+    </details>
+  </section>
+
+  <section aria-label="다른 도구와 게임" style="margin-top:28px">
+    <h2 class="section-title-lg">다른 무료 도구도 써보세요</h2>
+    <div class="related-grid">
+      <a class="related-link" href="games/lucky-draw.html">
+        <span class="rl-emoji" aria-hidden="true">🎡</span>
+        <span class="rl-body"><span class="rl-title">룰렛·사다리타기·제비뽑기</span><span class="rl-desc">3종 랜덤 추첨기</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="games/lotto-simulator.html">
+        <span class="rl-emoji" aria-hidden="true">🎱</span>
+        <span class="rl-body"><span class="rl-title">로또 6/45 번호 생성기·시뮬레이터</span><span class="rl-desc">1등까지 몇 주·얼마가 들까?</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="games/mock-stock-game.html">
+        <span class="rl-emoji" aria-hidden="true">📈</span>
+        <span class="rl-body"><span class="rl-title">가상 1,000만 원 모의투자</span><span class="rl-desc">50턴 동안 사고팔며 수익률 체험</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="games/pottery-wheel-game.html">
+        <span class="rl-emoji" aria-hidden="true">🏺</span>
+        <span class="rl-body"><span class="rl-title">도자기 물레 힐링 게임</span><span class="rl-desc">빚고 굽고 감정가까지</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Free Web Tools · 파일은 브라우저 메모리에서만 처리되며 저장·전송되지 않습니다.</span>
+      <div class="footer-links">
+        <a href="../">홈</a>
+        <a href="./">도구 허브</a>
+        <a href="games/">게임 허브</a>
+        <a href="tests/">테스트</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="games/assets/fivepack.js?v=1"></script>
+<script src="./assets/hub-ux.js?v=3" defer></script>
+<script>
+(function () {
+  'use strict';
+  var FWT = window.FWT;
+
+  /* ============================== 상태 ============================== */
+  var state = {
+    followers: new Map(), /* key: lowercase username → {username, name, ts} */
+    following: new Map(),
+    loaded: { followers: '', following: '' },
+    sample: false,
+    tab: 'unfollow',
+    query: '',
+    current: { unfollow: [], fanOnly: [], match: [] }
+  };
+
+  var dropFollowers = document.getElementById('dropFollowers');
+  var dropFollowing = document.getElementById('dropFollowing');
+  var inputFollowers = document.getElementById('followersInput');
+  var inputFollowing = document.getElementById('followingInput');
+  var followersStatus = document.getElementById('followersStatus');
+  var followingStatus = document.getElementById('followingStatus');
+  var uploadMsg = document.getElementById('uploadMsg');
+  var resultPanel = document.getElementById('resultPanel');
+  var samplePill = document.getElementById('samplePill');
+  var searchInput = document.getElementById('searchInput');
+  var accountList = document.getElementById('accountList');
+  var listEmpty = document.getElementById('listEmpty');
+  var tabDesc = document.getElementById('tabDesc');
+  var copyBtn = document.getElementById('copyBtn');
+  var csvBtn = document.getElementById('csvBtn');
+
+  var TAB_ORDER = ['unfollow', 'fanOnly', 'match'];
+  var TAB_LABEL = { unfollow: '나만 팔로우(언팔 추정)', fanOnly: '상대만 팔로우', match: '맞팔로우' };
+  var TAB_DESC = {
+    unfollow: '내가 팔로우하고 있지만 나를 팔로우하지 않는 계정이에요. 데이터 다운로드 시점 차이, 비공개 계정, 차단, 탈퇴 등으로 실제와 다를 수 있어요.',
+    fanOnly: '나를 팔로우하지만 내가 팔로우하지 않는 계정이에요. 내가 언팔했거나 상대가 새로 나를 팔로우한 경우에 해당해요.',
+    match: '서로 팔로우하는 계정이에요. 가장 신뢰할 수 있는 맞팔 목록이에요.'
+  };
+
+  /* ============================== JSON 파싱 ============================== */
+  function usernameFromHref(href) {
+    if (typeof href !== 'string' || !href) return '';
+    try {
+      var u = new URL(href, 'https://www.instagram.com');
+      var parts = u.pathname.split('/').filter(Boolean);
+      if (parts[0] === '_u' && parts[1]) return decodeURIComponent(parts[1]).replace(/^@/, '').toLowerCase();
+      if (parts[0]) return decodeURIComponent(parts[0]).replace(/^@/, '').toLowerCase();
+    } catch (e) {}
+    return '';
+  }
+
+  function cleanUsername(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return usernameFromHref(s);
+    s = s.replace(/^@+/, '').replace(/\/+$/, '').trim();
+    if (s.indexOf('instagram.com/') >= 0) return usernameFromHref('https://' + s.replace(/^https?:\/\//i, ''));
+    return s.toLowerCase();
+  }
+
+  function extractInfo(entry) {
+    if (entry == null) return null;
+    if (typeof entry === 'string') {
+      var u0 = cleanUsername(entry);
+      return u0 ? { username: u0, name: '', ts: 0 } : null;
+    }
+    if (typeof entry !== 'object') return null;
+    var username = '';
+    var ts = 0;
+    var sld = entry.string_list_data;
+    if (Array.isArray(sld)) {
+      for (var i = 0; i < sld.length && !username; i++) {
+        var d = sld[i];
+        if (d && typeof d === 'object') {
+          if (d.value) username = cleanUsername(d.value);
+          else if (d.href) username = usernameFromHref(d.href);
+          if (d.timestamp != null) {
+            var t = Number(d.timestamp);
+            if (isFinite(t) && t > 0) ts = t;
+          }
+        } else if (typeof d === 'string') {
+          username = cleanUsername(d);
+        }
+      }
+    }
+    if (!username && entry.value) username = cleanUsername(entry.value);
+    if (!username && entry.username) username = cleanUsername(entry.username);
+    if (!username && entry.href) username = usernameFromHref(entry.href);
+    if (!username && entry.title) username = cleanUsername(entry.title);
+    if (!username) return null;
+
+    var name = '';
+    if (typeof entry.name === 'string' && entry.name.trim()) name = entry.name.trim();
+    else if (typeof entry.full_name === 'string' && entry.full_name.trim()) name = entry.full_name.trim();
+    else if (typeof entry.title === 'string' && entry.title.trim() && cleanUsername(entry.title) !== username) name = entry.title.trim();
+    if (!ts && entry.timestamp != null) {
+      var t2 = Number(entry.timestamp);
+      if (isFinite(t2) && t2 > 0) ts = t2;
+    }
+    return { username: username, name: name, ts: ts };
+  }
+
+  function parseInstagramFile(text, filenameHint, slotKind) {
+    var raw = String(text == null ? '' : text).replace(/^\ufeff/, '').trim();
+    if (!raw) throw new Error('파일이 비어 있어요.');
+    if (raw.charAt(0) === '<') throw new Error('HTML 파일 같아요. 인스타그램에서 데이터 형식을 JSON으로 선택해 다시 받아 주세요.');
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      throw new Error('JSON을 읽지 못했어요. 인스타그램에서 내려받은 JSON 파일이 맞는지 확인해 주세요.');
+    }
+    var hint = String(filenameHint || '').toLowerCase();
+    var list = null;
+    var kind = null;
+    if (Array.isArray(data)) {
+      list = data;
+      if (hint.indexOf('following') >= 0) kind = 'following';
+      else if (hint.indexOf('follower') >= 0) kind = 'followers';
+    } else if (data && typeof data === 'object') {
+      if (Array.isArray(data.relationships_following)) { list = data.relationships_following; kind = 'following'; }
+      else if (Array.isArray(data.relationships_followers)) { list = data.relationships_followers; kind = 'followers'; }
+      else {
+        var keys = Object.keys(data);
+        for (var k = 0; k < keys.length; k++) {
+          if (Array.isArray(data[keys[k]])) {
+            list = data[keys[k]];
+            if (/following/i.test(keys[k])) kind = 'following';
+            else if (/follower/i.test(keys[k])) kind = 'followers';
+            break;
+          }
+        }
+        if (!kind) {
+          if (hint.indexOf('following') >= 0) kind = 'following';
+          else if (hint.indexOf('follower') >= 0) kind = 'followers';
+        }
+      }
+    }
+    if (!Array.isArray(list)) throw new Error('인스타그램 팔로워·팔로잉 JSON 구조를 찾지 못했어요.');
+    if (!kind) kind = slotKind || 'followers';
+    var map = new Map();
+    for (var i = 0; i < list.length; i++) {
+      var info = extractInfo(list[i]);
+      if (!info) continue;
+      if (!map.has(info.username)) map.set(info.username, info);
+      else if (!map.get(info.username).name && info.name) map.get(info.username).name = info.name;
+    }
+    return { kind: kind, map: map };
+  }
+
+  /* ============================== 파일 읽기 ============================== */
+  function setUploadMsg(text, tone) {
+    uploadMsg.textContent = text || '';
+    uploadMsg.className = 'ig-msg' + (tone ? ' is-' + tone : '');
+  }
+
+  function updateDropzoneUI() {
+    var fLoaded = state.followers.size > 0;
+    var gLoaded = state.following.size > 0;
+    dropFollowers.classList.toggle('has-file', fLoaded);
+    dropFollowing.classList.toggle('has-file', gLoaded);
+    followersStatus.textContent = fLoaded
+      ? '팔로워 ' + FWT.fmt(state.followers.size) + '명 불러옴' + (state.loaded.followers ? ' · ' + state.loaded.followers : '')
+      : '아직 파일 없음';
+    followingStatus.textContent = gLoaded
+      ? '팔로잉 ' + FWT.fmt(state.following.size) + '명 불러옴' + (state.loaded.following ? ' · ' + state.loaded.following : '')
+      : '아직 파일 없음';
+    samplePill.hidden = !state.sample;
+  }
+
+  function readFilesAsText(fileList) {
+    return Promise.all(Array.prototype.slice.call(fileList).map(function (file) {
+      if (file.text) return file.text().then(function (t) { return { file: file, text: t }; });
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { resolve({ file: file, text: String(r.result || '') }); };
+        r.onerror = function () { reject(new Error('파일을 읽지 못했어요.')); };
+        r.readAsText(file);
+      });
+    }));
+  }
+
+  function handleFiles(fileList, slotKind) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    readFilesAsText(files).then(function (items) {
+      var errors = [];
+      var buckets = { followers: new Map(), following: new Map() };
+      var names = { followers: [], following: [] };
+      var okFiles = 0;
+      items.forEach(function (it) {
+        var nm = it.file.name || '';
+        try {
+          var parsed = parseInstagramFile(it.text, nm, slotKind);
+          var target = buckets[parsed.kind];
+          parsed.map.forEach(function (v, k) {
+            if (!target.has(k)) target.set(k, v);
+          });
+          if (names[parsed.kind].indexOf(nm) < 0) names[parsed.kind].push(nm);
+          okFiles += 1;
+        } catch (err) {
+          errors.push(nm + ': ' + (err && err.message ? err.message : '읽지 못했어요.'));
+        }
+      });
+
+      /* 같은 데이터를 새로 받은 경우(절반 이상 겹침)는 교체, 분할 파일(followers_2 등)은 합치기 */
+      function mergeOrReplace(existing, incoming) {
+        if (!existing || existing.size === 0) return { map: new Map(incoming), merged: false };
+        var overlap = 0;
+        incoming.forEach(function (v, k) { if (existing.has(k)) overlap += 1; });
+        var smaller = Math.min(existing.size, incoming.size);
+        if (overlap >= Math.max(1, Math.floor(smaller * 0.5))) {
+          return { map: new Map(incoming), merged: false };
+        }
+        var out = new Map(existing);
+        incoming.forEach(function (v, k) { if (!out.has(k)) out.set(k, v); });
+        return { map: out, merged: true };
+      }
+      if (buckets.followers.size > 0) {
+        var rf = mergeOrReplace(state.followers, buckets.followers);
+        state.followers = rf.map;
+        state.loaded.followers = rf.merged && state.loaded.followers
+          ? state.loaded.followers + ', ' + names.followers.join(', ')
+          : names.followers.join(', ');
+      }
+      if (buckets.following.size > 0) {
+        var rg = mergeOrReplace(state.following, buckets.following);
+        state.following = rg.map;
+        state.loaded.following = rg.merged && state.loaded.following
+          ? state.loaded.following + ', ' + names.following.join(', ')
+          : names.following.join(', ');
+      }
+      if (okFiles > 0) state.sample = false;
+
+      updateDropzoneUI();
+      refreshResults();
+
+      var fN = state.followers.size, gN = state.following.size;
+      if (errors.length) {
+        setUploadMsg(errors.join(' / '), 'err');
+        if (okFiles > 0 && fN && gN) {
+          uploadMsg.textContent = errors.join(' / ') + ' — 나머지 파일로 비교했어요.';
+        }
+      } else if (fN && gN) {
+        setUploadMsg('비교 준비 완료! 팔로워 ' + FWT.fmt(fN) + '명 · 팔로잉 ' + FWT.fmt(gN) + '명을 비교했어요.', 'ok');
+        if (okFiles > 0 && resultPanel.hidden === false) {
+          try { resultPanel.scrollIntoView({ behavior: FWT.prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+        }
+      } else if (fN && !gN) {
+        setUploadMsg('팔로워 ' + FWT.fmt(fN) + '명을 불러왔어요. 이제 following.json(팔로잉) 파일도 올려 주세요.', '');
+      } else if (gN && !fN) {
+        setUploadMsg('팔로잉 ' + FWT.fmt(gN) + '명을 불러왔어요. 이제 followers_1.json(팔로워) 파일도 올려 주세요.', '');
+      }
+    }).catch(function (err) {
+      setUploadMsg(err && err.message ? err.message : '파일을 읽지 못했어요.', 'err');
+    });
+  }
+
+  /* ============================== 비교 ============================== */
+  function sortAccounts(list) {
+    return list.slice().sort(function (a, b) {
+      return a.username.localeCompare(b.username, 'en', { sensitivity: 'base' });
+    });
+  }
+
+  function computeAll() {
+    var unfollow = [], fanOnly = [], match = [];
+    state.following.forEach(function (v, k) {
+      if (state.followers.has(k)) match.push(v);
+      else unfollow.push(v);
+    });
+    state.followers.forEach(function (v, k) {
+      if (!state.following.has(k)) fanOnly.push(v);
+    });
+    return {
+      unfollow: sortAccounts(unfollow),
+      fanOnly: sortAccounts(fanOnly),
+      match: sortAccounts(match)
+    };
+  }
+
+  function refreshResults() {
+    if (!state.followers.size || !state.following.size) {
+      resultPanel.hidden = true;
+      return;
+    }
+    state.current = computeAll();
+    resultPanel.hidden = false;
+
+    var fN = state.followers.size, gN = state.following.size;
+    var mN = state.current.match.length;
+    var uN = state.current.unfollow.length;
+    var fanN = state.current.fanOnly.length;
+    var rate = gN ? Math.round((mN / gN) * 1000) / 10 : 0;
+
+    document.getElementById('sumFollowers').textContent = FWT.fmt(fN) + '명';
+    document.getElementById('sumFollowing').textContent = FWT.fmt(gN) + '명';
+    document.getElementById('sumMatch').textContent = FWT.fmt(mN) + '명';
+    document.getElementById('sumUnfollow').textContent = FWT.fmt(uN) + '명';
+    document.getElementById('sumRate').textContent = '팔로잉의 ' + rate + '%가 맞팔';
+    document.getElementById('legUn').textContent = FWT.fmt(uN);
+    document.getElementById('legFan').textContent = FWT.fmt(fanN);
+    document.getElementById('legMatch').textContent = FWT.fmt(mN);
+
+    /* 비율 막대 (서로 겹치지 않는 3분류 합 기준) */
+    var union = uN + fanN + mN;
+    var barUn = document.getElementById('barUn');
+    var barFan = document.getElementById('barFan');
+    var barMatch = document.getElementById('barMatch');
+    barUn.style.width = union ? (uN / union * 100).toFixed(2) + '%' : '0%';
+    barFan.style.width = union ? (fanN / union * 100).toFixed(2) + '%' : '0%';
+    barMatch.style.width = union ? (mN / union * 100).toFixed(2) + '%' : '0%';
+
+    document.getElementById('cntUnfollow').textContent = FWT.fmt(uN);
+    document.getElementById('cntFanOnly').textContent = FWT.fmt(fanN);
+    document.getElementById('cntMatch').textContent = FWT.fmt(mN);
+
+    updateTabsUI();
+    renderList();
+  }
+
+  function updateTabsUI() {
+    var tabs = document.querySelectorAll('#resultPanel .fp-tab');
+    Array.prototype.forEach.call(tabs, function (t) {
+      var on = t.getAttribute('data-tab') === state.tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    tabDesc.textContent = TAB_DESC[state.tab];
+  }
+
+  function filteredList() {
+    var list = state.current[state.tab] || [];
+    var q = state.query.trim().toLowerCase();
+    if (!q) return list;
+    var qq = q.replace(/^@+/, '');
+    return list.filter(function (a) {
+      return a.username.indexOf(qq) >= 0 || (a.name && a.name.toLowerCase().indexOf(qq) >= 0);
+    });
+  }
+
+  function dateStr(ts) {
+    if (!ts) return '';
+    var d = new Date(ts * 1000);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + FWT.pad2(d.getMonth() + 1) + '-' + FWT.pad2(d.getDate());
+  }
+
+  function avatarHue(username) {
+    var h = 0;
+    for (var i = 0; i < username.length; i++) h = (h * 31 + username.charCodeAt(i)) % 360;
+    return h;
+  }
+
+  function renderList() {
+    var list = filteredList();
+    var total = (state.current[state.tab] || []).length;
+    var q = state.query.trim();
+    accountList.innerHTML = '';
+
+    if (!list.length) {
+      listEmpty.hidden = false;
+      listEmpty.textContent = q
+        ? '‘' + q + '’와 일치하는 계정이 없어요.'
+        : (state.tab === 'unfollow'
+          ? '나만 팔로우하는 계정이 없어요. 모두 맞팔이에요! 🎉'
+          : state.tab === 'fanOnly'
+            ? '나를 팔로우하지만 내가 팔로우하지 않는 계정이 없어요.'
+            : '서로 팔로우하는 계정이 없어요.');
+      return;
+    }
+    listEmpty.hidden = true;
+
+    var frag = document.createDocumentFragment();
+    list.forEach(function (acc) {
+      var li = document.createElement('li');
+      li.className = 'ig-acc';
+      li.setAttribute('data-username', acc.username);
+
+      var av = document.createElement('span');
+      av.className = 'ig-avatar';
+      av.setAttribute('aria-hidden', 'true');
+      av.style.setProperty('--av', 'hsl(' + avatarHue(acc.username) + ' 62% 46%)');
+      av.textContent = (acc.username.charAt(0) || '?').toUpperCase();
+
+      var body = document.createElement('span');
+      body.className = 'ig-acc-body';
+      var a = document.createElement('a');
+      a.className = 'ig-acc-id';
+      a.href = 'https://www.instagram.com/' + encodeURIComponent(acc.username) + '/';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = '@' + acc.username;
+      var sub = document.createElement('span');
+      sub.className = 'ig-acc-name';
+      var meta = [];
+      if (acc.name) meta.push(acc.name);
+      var ds = dateStr(acc.ts);
+      if (ds) meta.push(ds + ' 기준');
+      sub.textContent = meta.length ? meta.join(' · ') : '이름 정보 없음';
+
+      body.appendChild(a);
+      body.appendChild(sub);
+
+      var go = document.createElement('a');
+      go.className = 'ig-acc-go';
+      go.href = 'https://www.instagram.com/' + encodeURIComponent(acc.username) + '/';
+      go.target = '_blank';
+      go.rel = 'noopener noreferrer';
+      go.setAttribute('aria-label', acc.username + ' 인스타그램 프로필 새 창으로 열기');
+      go.textContent = '프로필 ↗';
+
+      li.appendChild(av);
+      li.appendChild(body);
+      li.appendChild(go);
+      frag.appendChild(li);
+    });
+    accountList.appendChild(frag);
+
+    if (q) {
+      var info = document.createElement('li');
+      info.className = 'ig-empty';
+      info.style.listStyle = 'none';
+      info.textContent = '검색 결과 ' + FWT.fmt(list.length) + '명 / 전체 ' + FWT.fmt(total) + '명';
+      accountList.appendChild(info);
+    }
+  }
+
+  /* ============================== 복사 · CSV ============================== */
+  copyBtn.addEventListener('click', function () {
+    var list = filteredList();
+    if (!list.length) {
+      FWT.toast('복사할 계정이 없어요.');
+      return;
+    }
+    var text = list.map(function (a) { return a.username; }).join('\n');
+    FWT.copy(text, FWT.fmt(list.length) + '개 아이디를 복사했어요!');
+  });
+
+  csvBtn.addEventListener('click', function () {
+    if (resultPanel.hidden) return;
+    var rows = [['분류', '아이디', '이름', '프로필링크']];
+    TAB_ORDER.forEach(function (tab) {
+      (state.current[tab] || []).forEach(function (a) {
+        rows.push([
+          TAB_LABEL[tab],
+          a.username,
+          a.name || '',
+          'https://www.instagram.com/' + a.username + '/'
+        ]);
+      });
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (c) { return FWT.csvCell(c); }).join(',');
+    }).join('\r\n');
+    var ok = FWT.downloadCsv('insta-unfollow-comparison-' + FWT.today() + '.csv', csv);
+    if (ok) FWT.toast('CSV 파일을 내려받았어요. (' + FWT.fmt(rows.length - 1) + '명)');
+    else FWT.toast('CSV를 만들지 못했어요. 브라우저를 확인해 주세요.');
+  });
+
+  /* ============================== 탭 · 검색 ============================== */
+  var resultTabs = Array.prototype.slice.call(document.querySelectorAll('#resultPanel .fp-tab'));
+  resultTabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () {
+      state.tab = t.getAttribute('data-tab');
+      updateTabsUI();
+      renderList();
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = resultTabs[(idx + (e.key === 'ArrowRight' ? 1 : resultTabs.length - 1)) % resultTabs.length];
+      next.focus();
+      state.tab = next.getAttribute('data-tab');
+      updateTabsUI();
+      renderList();
+    });
+  });
+
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value;
+    renderList();
+  });
+
+  /* ============================== 드롭존 이벤트 ============================== */
+  function wireDropzone(dropEl, inputEl, kind) {
+    dropEl.addEventListener('click', function () {
+      inputEl.click();
+    });
+    dropEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        inputEl.click();
+      }
+    });
+    inputEl.addEventListener('change', function () {
+      handleFiles(inputEl.files, kind);
+      inputEl.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      dropEl.addEventListener(ev, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropEl.classList.add('is-drag');
+      });
+    });
+    dropEl.addEventListener('dragleave', function (e) {
+      e.preventDefault();
+      dropEl.classList.remove('is-drag');
+    });
+    dropEl.addEventListener('drop', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropEl.classList.remove('is-drag');
+      var files = e.dataTransfer && e.dataTransfer.files;
+      handleFiles(files, kind);
+    });
+  }
+  wireDropzone(dropFollowers, inputFollowers, 'followers');
+  wireDropzone(dropFollowing, inputFollowing, 'following');
+
+  /* ============================== 샘플 · 비우기 ============================== */
+  function buildSampleFollowers() {
+    var users = ['mina_studio', 'riley.kim', 'seo_ttang', 'juno.brew', 'haneul_99', 'studio_moka', 'daily_yeon', 'coffee_note', '_luna.moon', 'pix_park', 'slow_seoul', 'one_more_cup'];
+    var names = { studio_moka: '모카 공방', daily_yeon: '연이네 일상', pix_park: '픽셀 공원' };
+    var base = 1730000000;
+    return users.map(function (u, i) {
+      return {
+        title: '',
+        media_list_data: [],
+        string_list_data: [{ href: 'https://www.instagram.com/' + u, value: u, timestamp: base + i * 86400 }],
+        name: names[u] || ''
+      };
+    });
+  }
+  function buildSampleFollowing() {
+    var users = ['mina_studio', 'riley.kim', 'seo_ttang', 'juno.brew', 'haneul_99', 'slow_seoul', 'one_more_cup', 'hanul_trip', 'vintage_attic', 'night_bakery', 'the_third_place'];
+    var base = 1725000000;
+    return {
+      relationships_following: users.map(function (u, i) {
+        return {
+          title: u,
+          string_list_data: [{ href: 'https://www.instagram.com/_u/' + u, value: u, timestamp: base + i * 86400 }]
+        };
+      })
+    };
+  }
+
+  document.getElementById('sampleBtn').addEventListener('click', function () {
+    try {
+      var f = parseInstagramFile(JSON.stringify(buildSampleFollowers()), 'sample-followers.json', 'followers');
+      var g = parseInstagramFile(JSON.stringify(buildSampleFollowing()), 'sample-following.json', 'following');
+      state.followers = f.map;
+      state.following = g.map;
+      state.loaded.followers = '샘플 followers_1.json';
+      state.loaded.following = '샘플 following.json';
+      state.sample = true;
+      state.query = '';
+      searchInput.value = '';
+      state.tab = 'unfollow';
+      updateDropzoneUI();
+      refreshResults();
+      setUploadMsg('샘플 데이터(가상 계정)로 비교했어요 — 팔로워 12명 · 팔로잉 11명 · 맞팔 7명 · 언팔 추정 4명 · 상대만 팔로우 5명.', 'ok');
+      try { resultPanel.scrollIntoView({ behavior: FWT.prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+    } catch (e) {
+      setUploadMsg('샘플 데이터를 불러오지 못했어요.', 'err');
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.followers = new Map();
+    state.following = new Map();
+    state.loaded = { followers: '', following: '' };
+    state.sample = false;
+    state.query = '';
+    state.tab = 'unfollow';
+    state.current = { unfollow: [], fanOnly: [], match: [] };
+    searchInput.value = '';
+    resultPanel.hidden = true;
+    accountList.innerHTML = '';
+    updateDropzoneUI();
+    setUploadMsg('불러온 파일을 모두 비웠어요.');
+    FWT.toast('불러온 내용을 메모리에서 지웠어요.');
+  });
+
+  /* 페이지 이탈 시 참조 해제(메모리에서만 사용) */
+  window.addEventListener('pagehide', function () {
+    state.followers.clear();
+    state.following.clear();
+  });
+
+  /* ============================== 초기화 ============================== */
+  updateDropzoneUI();
+  setUploadMsg('');
+})();
+</script>
+</body>
+</html>
