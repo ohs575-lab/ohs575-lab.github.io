@@ -1,9 +1,9 @@
-# Free Web Tools (무료 웹 도구 23종 + 미니게임 7종 + 심리테스트 4종 + 실전 가이드 10편)
+# Free Web Tools (무료 웹 도구 24종 + 미니게임 7종 + 심리테스트 4종 + 실전 가이드 11편)
 
-23 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, an Instagram follower/following comparison tool), plus 7 free Korean mini games, 10 in-depth Korean guides, 4 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
+24 free, browser-based tools for images, PDFs and Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, housing subscription score, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, an Instagram follower/following comparison tool), plus 7 free Korean mini games, 11 in-depth Korean guides, 4 free viral Korean quizzes, 8 dedicated English-only tool pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).
 
-서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 23종, 무료 미니게임 7종(반응속도·1~25 누르기·2048·로또 시뮬레이터·모의투자·룰렛·사다리·제비뽑기·도자기 물레), 2026~2027년 공식 자료로 검증한 실전 가이드 10편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 12종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
+서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 24종, 무료 미니게임 7종(반응속도·1~25 누르기·2048·로또 시뮬레이터·모의투자·룰렛·사다리·제비뽑기·도자기 물레), 2026~2027년 공식 자료로 검증한 실전 가이드 11편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 13종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
 
 **Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Games → <https://ohs575-lab.github.io/tools/games/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
 
@@ -34,6 +34,7 @@
 | 21 | 성과급·상여금 실수령액 계산기 (지급대상기간 원천징수) | Bonus Take-Home Pay Calculator | <https://ohs575-lab.github.io/tools/bonus-calculator.html> |
 | 22 | 프리랜서 3.3% 원천징수·실수령 계산기 (2027년 2.2%) | Freelancer Withholding Calculator | <https://ohs575-lab.github.io/tools/freelancer-tax-calculator.html> |
 | 23 | 인스타 언팔·맞팔 로컬 비교기 (followers_1.json·following.json) | Instagram Follow Checker (local, CSV) | <https://ohs575-lab.github.io/tools/insta-unfollow-checker.html> |
+| 24 | 청약 가점 계산기 (무주택 32·부양가족 35·청약통장 17, 배우자 합산 3) | Housing Subscription Score Calculator (out of 84) | <https://ohs575-lab.github.io/tools/subscription-score-calculator.html> |
 
 ## Guides / 실전 가이드 (한국어)
 
@@ -49,6 +50,7 @@
 | 8 | 개인정보 걱정 없이 서버 업로드 0%로 PDF·이미지 편집하는 법 | <https://ohs575-lab.github.io/tools/guides/local-pdf-image-guide.html> |
 | 9 | 2027년 최저임금 10,700원 — 월급·연봉·실수령 변화 총정리 | <https://ohs575-lab.github.io/tools/guides/2027-minimum-wage-guide.html> |
 | 10 | 2027년 1월 자동차세 연납 신청 방법·할인율 완벽 가이드 | <https://ohs575-lab.github.io/tools/guides/car-tax-prepayment-guide.html> |
+| 11 | 신용카드 vs 체크카드 연말정산 황금비율 — 2026년 귀속 카드 소득공제 | <https://ohs575-lab.github.io/tools/guides/card-deduction-guide.html> |
 
 - Guide hub: <https://ohs575-lab.github.io/tools/guides/>
 
@@ -113,7 +115,7 @@
 - **No upload, no server** — images are handled with the Canvas API and PDFs are handled with pdf-lib inside the browser; nothing leaves your device.
 - **Free, no account** — no signup, no watermark, no daily limits.
 - **Korean + English** — tool pages have Korean (default) and English text (`?lang=ko` / `?lang=en`, or the KO/EN toggle); the 8 image/PDF/QR/ID-photo tools also have dedicated English URLs under `/tools/en/` with reciprocal hreflang. Guides are Korean.
-- **2026–2027 figures verified** — 2026 4 major social insurance rates (National Pension 9.5%, Health 7.19%, Long-term Care 0.9448%, Employment 1.8%) and 2027 changes (National Pension 10%, Health 7.19% frozen, Long-term Care 0.9994%, Employment Insurance 1.8%/proposed 2.0%), minimum wage 10,320 KRW (2026) → 10,700 KRW (2027), 2026 year-end tax limits, interest tax rates 15.4% / 9.5% / 0%, BOK base rate 3.25% (26 Nov 2026), legal jeonse conversion rate 5.25%, ETF tax rules, Dec 2026 marketplace fees, 2027 car-tax prepayment rate 5% (Jan effective ≈4.58%), 2027 freelance withholding 2.2% (from 1 Jan 2027).
+- **2026–2027 figures verified** — 2026 4 major social insurance rates (National Pension 9.5%, Health 7.19%, Long-term Care 0.9448%, Employment 1.8%) and 2027 changes (National Pension 10%, Health 7.19% frozen, Long-term Care 0.9994%, Employment Insurance 1.8%/proposed 2.0%), minimum wage 10,320 KRW (2026) → 10,700 KRW (2027), 2026 year-end tax limits, interest tax rates 15.4% / 9.5% / 0%, BOK base rate 3.25% (26 Nov 2026), legal jeonse conversion rate 5.25%, ETF tax rules, Dec 2026 marketplace fees, 2027 car-tax prepayment rate 5% (Jan effective ≈4.58%), 2027 freelance withholding 2.2% (from 1 Jan 2027), 2026 housing subscription points (Housing Supply Rules Annex 1, revised 24 Nov 2026: 32 + 35 + 17 = 84, spouse account up to 3), 2026 card income deduction (25% threshold, 15%/30%/40%/30%, 2026 child caps 3.5M/4M KRW) and the 2027 card changes (Act No. 22152, promulgated 22 Dec 2026: public transit 40% extra deduction abolished, extra cap 2M/1M, culture & sports limit removed).
 - **Better UX on calculators** — one-click "Copy result" (with URL), input memory in this browser only, and "Reset inputs".
 - **Mobile friendly** — works in desktop and mobile browsers.
 

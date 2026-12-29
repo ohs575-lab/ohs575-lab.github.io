@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image Converter — JPG ↔ PNG ↔ WebP Online (Free, No Upload)</title>
-<meta name="description" content="Convert PNG to JPG, JPG to WebP and more — several images at once, in your browser. Transparent areas get a white background in JPG. No server upload.">
-<meta name="keywords" content="image converter, convert png to jpg, convert jpg to webp, webp to png, image format converter, batch image converter, no upload">
+<title>Image Converter — JPG PNG WebP Convert (Free, No Upload)</title>
+<meta name="description" content="Convert JPG to PNG, PNG to JPG and WebP — lossless PNG, JPG/WebP quality, before/after size, batch ZIP download. Free, in your browser, no upload.">
+<meta name="keywords" content="image converter, convert png to jpg, convert jpg to png, convert jpg to webp, convert webp to png, lossless png converter, jpg png webp converter, batch image converter, reduce image size, no upload">
 <link rel="canonical" href="https://ohs575-lab.github.io/tools/en/image-converter.html"><link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/image-converter.html"><link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-converter.html"><link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/image-converter.html"><meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Web Tools">
-<meta property="og:title" content="Image Converter — JPG ↔ PNG ↔ WebP Online (Free, No Upload)">
-<meta property="og:description" content="Convert PNG to JPG, JPG to WebP and more — several images at once, in your browser. Transparent areas get a white background in JPG. No server upload.">
+<meta property="og:title" content="Image Converter — JPG PNG WebP Convert (Free, No Upload)">
+<meta property="og:description" content="Convert JPG to PNG, PNG to JPG and WebP — lossless PNG, JPG/WebP quality, before/after size, batch ZIP download. Free, in your browser, no upload.">
 <meta property="og:url" content="https://ohs575-lab.github.io/tools/en/image-converter.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Image Converter — Free Web Tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Image Converter — JPG ↔ PNG ↔ WebP Online (Free, No Upload)">
-<meta name="twitter:description" content="Convert PNG to JPG, JPG to WebP and more — several images at once, in your browser. Transparent areas get a white background in JPG. No server upload.">
+<meta name="twitter:title" content="Image Converter — JPG PNG WebP Convert (Free, No Upload)">
+<meta name="twitter:description" content="Convert JPG to PNG, PNG to JPG and WebP — lossless PNG, JPG/WebP quality, before/after size, batch ZIP download. Free, in your browser, no upload.">
 <meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
 <meta name="twitter:image:alt" content="Image Converter — Free Web Tools">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
@@ -33,7 +33,7 @@
       "@id": "https://ohs575-lab.github.io/tools/en/image-converter.html#app",
       "name": "Image Converter",
       "url": "https://ohs575-lab.github.io/tools/en/image-converter.html",
-      "description": "Convert PNG to JPG, JPG to WebP and more — several images at once, right in your browser. Transparent areas get a white background when saved as JPG. No server upload.",
+      "description": "Convert JPG, PNG and WebP to each other right in your browser — lossless PNG, quality control for JPEG and WebP, before/after file size, white background for transparent PNG to JPG, batch ZIP download, no server upload.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
@@ -45,10 +45,12 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Convert JPG, PNG and WebP to each other",
+        "Convert JPG, PNG and WebP to each other (PNG to JPG, JPG to PNG, JPG to WebP, WebP to PNG)",
+        "Lossless PNG output and quality control for JPEG and WebP",
+        "Before/after file size comparison for every image",
         "White background for transparent PNG to JPG",
         "Batch conversion with ZIP download",
-        "No server upload"
+        "No server upload — runs in the browser"
       ],
       "publisher": {
         "@type": "Organization",
@@ -87,7 +89,7 @@
           "name": "What happens to transparency when converting PNG to JPG?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "JPEG does not support transparency, so transparent areas are filled with a white background."
+            "text": "JPEG does not support transparency, so transparent areas are filled with a white background. Keep logos and transparent graphics in PNG or WebP."
           }
         },
         {
@@ -111,7 +113,23 @@
           "name": "Are my files uploaded?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Conversion happens on your device using the browser's Canvas API."
+            "text": "No. Conversion happens on your device using the browser's Canvas API — nothing is uploaded, and there is no sign-up or usage limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does converting JPG to PNG improve quality or reduce size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG is lossless, so re-saving or editing does not degrade the image, but it cannot restore detail already lost in a JPG. PNG files can be larger than JPG. To reduce size, choose WebP or JPG and set quality to 70–85%; the before/after size is shown on each row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which format should I choose — JPG, PNG or WebP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Photos: JPG or WebP. Logos, text and screenshots with transparency: lossless PNG. Websites and blogs: WebP, the smallest at similar quality. Keep the PNG original and convert a copy to JPG only when a form requires it."
           }
         }
       ]
@@ -222,11 +240,21 @@
         </ul>
       </section>
 
+      <section>
+        <h2><span>Popular conversions</span></h2>
+        <ul>
+          <li><strong>PNG to JPG</strong> — for forms and uploads that only accept JPEG; transparent areas become white.</li>
+          <li><strong>JPG to PNG</strong> — lossless archiving so further edits do not degrade quality; the file may be larger.</li>
+          <li><strong>JPG or PNG to WebP</strong> — smallest file at similar quality for websites and blogs.</li>
+          <li><strong>WebP to PNG or JPG</strong> — compatibility with apps and documents that do not accept WebP.</li>
+        </ul>
+      </section>
+
       <section class="faq">
         <h2><span>Frequently asked questions</span></h2>
         <details>
           <summary><span>What happens to transparency when converting PNG to JPG?</span></summary>
-          <p>JPEG does not support transparency, so transparent areas are filled with a white background.</p>
+          <p>JPEG does not support transparency, so transparent areas are filled with a white background. Keep logos and transparent graphics in PNG or WebP.</p>
         </details>
         <details>
           <summary><span>Why convert to WebP?</span></summary>
@@ -238,7 +266,15 @@
         </details>
         <details>
           <summary><span>Are my files uploaded?</span></summary>
-          <p>No. Conversion happens on your device using the browser's Canvas API.</p>
+          <p>No. Conversion happens on your device using the browser's Canvas API — nothing is uploaded, and there is no sign-up or usage limit.</p>
+        </details>
+        <details>
+          <summary><span>Does converting JPG to PNG improve quality or reduce size?</span></summary>
+          <p>PNG is lossless, so re-saving or editing does not degrade the image, but it cannot restore detail already lost in a JPG. PNG files can be larger than JPG. To reduce size, choose WebP or JPG and set quality to 70–85%; the before/after size is shown on each row.</p>
+        </details>
+        <details>
+          <summary><span>Which format should I choose — JPG, PNG or WebP?</span></summary>
+          <p>Photos: JPG or WebP. Logos, text and screenshots with transparency: lossless PNG. Websites and blogs: WebP, the smallest at similar quality. Keep the PNG original and convert a copy to JPG only when a form requires it.</p>
         </details>
       </section>
 
@@ -262,5 +298,5 @@
 </footer>
 <script src="../assets/app.js?v=4" defer></script>
 <script src="../assets/image-converter.js?v=1" defer></script>
-<script src="../assets/hub-ux.js?v=3" defer></script></body>
+<script src="../assets/hub-ux.js?v=4" defer></script></body>
 </html>
