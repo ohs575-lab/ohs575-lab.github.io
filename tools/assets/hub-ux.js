@@ -39,13 +39,15 @@
     'bonus-calculator': ['성과급·상여금 실수령액 계산기', 'Bonus Take-Home Calculator'],
     'freelancer-tax-calculator': ['프리랜서 3.3% 원천징수 계산기', 'Freelancer Withholding Calculator'],
     'subscription-score-calculator': ['청약 가점 계산기', 'Housing Subscription Score Calculator'],
-    'insta-unfollow-checker': ['인스타 언팔·맞팔 로컬 비교기', 'Instagram Follow Checker']
+    'insta-unfollow-checker': ['인스타 언팔·맞팔 로컬 비교기', 'Instagram Follow Checker'],
+    'ai-crawler-rsl-generator': ['AI 크롤러·RSL 1.0 툴킷', 'AI Crawler & RSL 1.0 Toolkit']
   };
 
   /* Tool pages that exist as separate English URLs under /tools/en/ */
   var EN_SLUGS = {
     'image-compressor': 1, 'image-converter': 1, 'images-to-pdf': 1, 'merge-pdf': 1,
-    'split-pdf': 1, 'rotate-pdf': 1, 'qr-generator': 1, 'id-photo-resizer': 1
+    'split-pdf': 1, 'rotate-pdf': 1, 'qr-generator': 1, 'id-photo-resizer': 1,
+    'ai-crawler-rsl-generator': 1
   };
 
   var STORE_KEY = 'tools-recent-v1';

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 크롤러·RSL 1.0 생성기 — robots.txt·license.xml·llms.txt</title>
+<meta name="description" content="AI 크롤러 허용·차단을 고르면 robots.txt, RSL 1.0 license.xml, llms.txt, HTML license 링크를 한 번에 생성하고, 붙여넣은 robots.txt·license.xml의 문법과 충돌을 검사합니다. 브라우저에서만 동작.">
+<meta name="keywords" content="AI 크롤러 차단, robots.txt 생성기, RSL 1.0, license.xml, Really Simple Licensing, llms.txt 생성기, Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider, OAI-SearchBot, PerplexityBot, AI 학습 차단, robots.txt 검사기, robots.txt validator, license.xml validator, AI crawler generator, ai-train, ai-input">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="AI 크롤러·RSL 1.0 생성기 — robots.txt·license.xml·llms.txt">
+<meta property="og:description" content="AI 크롤러 허용·차단을 고르면 robots.txt, RSL 1.0 license.xml, llms.txt, HTML license 링크를 동시에 생성하고, 붙여넣은 robots.txt·license.xml의 문법과 충돌까지 검사합니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 크롤러·RSL 1.0 생성기 — robots.txt·license.xml·llms.txt — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 크롤러·RSL 1.0 생성기 — robots.txt·license.xml·llms.txt">
+<meta name="twitter:description" content="AI 크롤러 허용·차단을 고르면 robots.txt, RSL 1.0 license.xml, llms.txt, HTML license 링크를 동시에 생성하고, 붙여넣은 robots.txt·license.xml의 문법과 충돌까지 검사합니다.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="AI 크롤러·RSL 1.0 생성기 — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/tools.css?v=7">
+<style>
+  .tk-tabs { display: flex; width: 100%; max-width: 520px; }
+  .tk-tabs button { flex: 1 1 0; white-space: normal; line-height: 1.3; }
+  .tk-section-title { font-size: .95rem; font-weight: 800; margin: 18px 0 8px; color: var(--text); }
+  .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .preset-btn { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; min-width: 0; }
+  .preset-btn strong { font-size: .9rem; }
+  .preset-btn small { font-size: .76rem; color: var(--muted); line-height: 1.4; }
+  .preset-btn:hover { border-color: var(--accent); }
+  .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+  .preset-btn[aria-pressed="true"] strong { color: var(--accent-text); }
+  .bot-groups { display: grid; gap: 12px; margin-top: 8px; }
+  .bot-group { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); min-width: 0; }
+  .bot-group h4 { margin: 0 0 2px; font-size: .9rem; }
+  .bot-group .bot-group-desc { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+  .bot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .bot-check { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); cursor: pointer; min-width: 0; }
+  .bot-check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+  .bot-check-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .bot-check-text strong { font-size: .86rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .bot-check-text small { font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .bot-badge { flex: none; font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 2px 7px; margin-top: 1px; white-space: nowrap; }
+  .bot-badge.is-search { color: var(--accent-text); background: var(--accent-soft); }
+  .bot-badge.is-train { color: var(--warn); background: var(--warn-soft); }
+  .usage-row { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .usage-row .check-row { min-height: 34px; }
+  .out-stack { display: grid; gap: 14px; margin-top: 14px; }
+  .out-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 12px 14px; min-width: 0; }
+  .out-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .out-head h4 { margin: 0; font-size: .88rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .out-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+  .out-actions .copy-msg { font-size: .78rem; font-weight: 700; }
+  .out-actions .copy-msg.is-ok { color: var(--ok); }
+  .out-actions .copy-msg.is-err { color: var(--danger); }
+  .code-out { margin: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.55; color: var(--text); overflow-x: auto; max-height: 320px; overflow-y: auto; white-space: pre; tab-size: 2; }
+  .code-out code { font: inherit; }
+  .v-help { margin: 0 0 12px; padding: 11px 13px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
+  .v-textareas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .v-textareas .field textarea { min-height: 190px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.5; }
+  .v-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .v-summary { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-weight: 800; font-size: .95rem; border: 1px solid var(--border); }
+  .v-summary.is-ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 30%, var(--border)); }
+  .v-summary.is-warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); }
+  .v-summary.is-fail { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--border)); }
+  .v-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  .v-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); min-width: 0; }
+  .v-item.is-fail { border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); background: var(--danger-soft); }
+  .v-item.is-warn { border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); background: var(--warn-soft); }
+  .v-chip { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 42px; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .v-chip.is-pass { background: var(--ok-soft); color: var(--ok); }
+  .v-chip.is-warn { background: var(--warn-soft); color: var(--warn); }
+  .v-chip.is-fail { background: var(--danger-soft); color: var(--danger); }
+  .v-chip.is-info { background: var(--surface-2); color: var(--muted); }
+  .v-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .v-title { font-size: .88rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .v-detail { font-size: .8rem; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+  .v-item.is-fail .v-detail { color: var(--danger); }
+  .v-item.is-warn .v-detail { color: var(--warn); }
+  .v-bots-title { font-size: .92rem; margin: 16px 0 6px; }
+  .v-bots-table th, .v-bots-table td { white-space: normal; text-align: left; font-variant-numeric: normal; }
+  .v-bots-table td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; }
+  @media (max-width: 700px) {
+    .preset-grid { grid-template-columns: 1fr; }
+    .bot-grid { grid-template-columns: 1fr; }
+    .v-textareas { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('tools-lang'); } catch (e) {} }
+    if (l !== 'ko' && l !== 'en') { l = String(navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html#app",
+      "name": "AI 크롤러·RSL 1.0 생성기 (AI Crawler & RSL 1.0 Toolkit)",
+      "url": "https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html",
+      "description": "AI 크롤러 허용·차단을 고르면 robots.txt, RSL 1.0 license.xml, llms.txt, HTML license 링크를 동시에 만들고, 붙여넣은 robots.txt와 license.xml의 문법·네임스페이스·어휘와 서로 충돌하는 설정까지 검사하는 무료 브라우저 도구. 모든 생성과 검사는 브라우저 안에서만 실행됩니다.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "3-in-1 generator for robots.txt, RSL 1.0 license.xml and llms.txt plus an HTML <link rel=license> snippet",
+        "Three presets: Balanced (search allowed, AI training blocked), Allow All, Block All AI",
+        "Separate toggles for search & referral crawlers and AI training crawlers (Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider)",
+        "RSL 1.0 usage checkboxes (search, ai-index, ai-input, ai-train) and payment option (attribution, free)",
+        "Paste validator for robots.txt and license.xml with RSL namespace/vocabulary checks and conflict detection",
+        "Download files and copy previews entirely in the browser"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "AI 크롤러·RSL 1.0 생성기", "item": "https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "robots.txt만 있으면 AI 학습을 막을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "robots.txt는 크롤러가 자율적으로 따르는 표준입니다. Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider 같은 학습용 봇·토큰에 Disallow: / 를 지정하면 학습 옵트아웃 신호가 됩니다. 다만 이를 무시하는 수집자까지 기술적으로 막는 것은 아니며, RSL 1.0 license.xml을 함께 공개하면 이용 조건을 기계가 읽을 수 있게 선언할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "Google-Extended와 Googlebot은 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Googlebot은 Google 검색 색인과 검색 결과 스니펫을 만드는 검색 크롤러입니다. Google-Extended는 별도의 크롤러가 아니라 Google의 AI 모델 학습에 콘텐츠를 사용할지 제어하는 신호 토큰입니다. Google-Extended를 차단해도 Google 검색 색인과 순위에는 영향을 주지 않습니다. Applebot과 Applebot-Extended도 같은 관계입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "RSL 1.0 license.xml은 법적 강제력이 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "RSL(Really Simple Licensing) 1.0은 콘텐츠 이용 조건을 기계가 읽을 수 있게 선언하는 공개 표준입니다. AI 사업자가 서버 토큰이나 계약으로 협의하는 기반이 되지만, 라이선스만 올렸다고 자동으로 차단되는 기술적 장치(paywall)는 아니며, 실제 효력은 각국의 저작권법·계약·약관과 상대방의 준수 여부에 따라 달라집니다. 일반적인 정보 제공이며 법률 자문이 아닙니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "llms.txt만 있으면 AI가 내 콘텐츠를 올바르게 인용하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "llms.txt는 llmstxt.org에서 제안한 마크다운 관례로, 사이트 이름·요약·주요 페이지·이용 조건을 AI 도구에 빠르게 알려 주는 역할입니다. 현재 표준이나 강제 수단이 아니고 모든 모델이 이 파일을 읽는다는 보장도 없습니다. robots.txt·license.xml·llms.txt를 함께 두고, 정확한 HTML과 구조화 데이터로 페이지 자체를 읽기 쉽게 만드는 것이 실질적으로 도움이 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 URL을 직접 입력해 검사하지 못하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 사이트는 서버가 없는 정적 사이트이고 모든 처리가 브라우저에서만 이루어집니다. 브라우저의 동일 출처 정책(CORS) 때문에 정적 페이지의 스크립트가 다른 사이트의 robots.txt나 license.xml을 마음대로 읽어올 수 없습니다. 그래서 파일 내용을 붙여넣거나 ‘샘플 불러오기’ 버튼으로 검사합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "생성한 파일은 어디로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "어디로도 전송되지 않습니다. 모든 생성·검사·복사·다운로드는 사용자의 브라우저 메모리 안에서만 실행되며 외부 서버 요청은 0건입니다. 입력값도 저장하지 않으므로 페이지를 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text"><span lang="ko">무료 웹 도구</span><span lang="en">Free Web Tools</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html"><span lang="ko">이미지 압축</span><span lang="en">Compress</span></a>
+      <a href="./merge-pdf.html"><span lang="ko">PDF 합치기</span><span lang="en">Merge PDF</span></a>
+      <a href="./salary-calculator.html"><span lang="ko">실수령액</span><span lang="en">Take-home Pay</span></a>
+      <a href="./yearend-tax-calculator.html"><span lang="ko">연말정산</span><span lang="en">Year-End Tax</span></a>
+      <a href="./guides/ai-crawler-robots-rsl-guide.html"><span lang="ko">AI 크롤러 가이드</span><span lang="en">AI Crawler Guide</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="./" aria-current="page"><span lang="ko">🧰 도구</span><span lang="en">🧰 Tools</span></a>
+    <a href="./games/"><span lang="ko">🎮 게임</span><span lang="en">🎮 Games</span></a>
+    <a href="./tests/"><span lang="ko">🧠 테스트</span><span lang="en">🧠 Quizzes</span></a>
+    <a href="./guides/"><span lang="ko">📖 가이드</span><span lang="en">📖 Guides</span></a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1><span lang="ko">AI 크롤러·RSL 1.0 툴킷 — robots.txt·license.xml·llms.txt 생성 &amp; 충돌 검사</span> <span lang="en">AI Crawler &amp; RSL 1.0 Toolkit — robots.txt, license.xml &amp; llms.txt generator + conflict validator</span></h1>
+      <p class="lede">
+        <span lang="ko">검색 크롤러는 살리고 AI 학습 크롤러만 고르게 막고 싶다면, 크롤러를 몇 번 누르는 것만으로 <strong>robots.txt + RSL 1.0 license.xml + llms.txt + HTML license 링크</strong>를 한 번에 만드세요. 이미 쓰는 파일이 있다면 붙여넣어 문법오류와 서로 충돌하는 설정(예: license.xml은 ai-train 금지인데 robots.txt는 Google-Extended 허용)을 검사할 수 있습니다.</span>
+        <span lang="en">Keep search crawlers welcome while opting out of AI training — pick your crawlers once and get a matching <strong>robots.txt + RSL 1.0 license.xml + llms.txt + HTML license link</strong> together. Already have files? Paste them to check syntax and conflicts (for example, license.xml prohibits ai-train while robots.txt still allows Google-Extended).</span>
+      </p>
+      <ul class="badges">
+        <li><span lang="ko">서버 업로드 0%</span><span lang="en">Zero server uploads</span></li>
+        <li><span lang="ko">RSL 1.0 스펙 반영</span><span lang="en">RSL 1.0 vocabulary</span></li>
+        <li><span lang="ko">무료 · 회원가입 없음</span><span lang="en">Free · no sign-up</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense 슬롯 (상단) =========================================================
+      AdSense 승인 후 아래 주석을 해제하고 data-ad-slot 값을 본인 슬롯 ID로 바꾸세요.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="tabbar tk-tabs" role="tablist" aria-label="도구 기능">
+        <button type="button" id="tabGenerator" role="tab" aria-selected="true" aria-controls="panel-generator" tabindex="0" data-tool-tab="generator"><span lang="ko">① 3-in-1 생성기</span><span lang="en">① 3-in-1 Generator</span></button>
+        <button type="button" id="tabValidator" role="tab" aria-selected="false" aria-controls="panel-validator" tabindex="-1" data-tool-tab="validator"><span lang="ko">② 붙여넣기 검사기</span><span lang="en">② Paste Validator</span></button>
+      </div>
+
+      <!-- ===================== TAB 1: GENERATOR ===================== -->
+      <div class="tab-panel" id="panel-generator" role="tabpanel" aria-labelledby="tabGenerator" style="margin-top:14px">
+        <div class="field">
+          <span class="field-label" id="presetLabel"><span lang="ko">프리셋 선택</span><span lang="en">Choose a preset</span></span>
+          <div class="preset-grid" id="presetGroup" role="group" aria-labelledby="presetLabel">
+            <button type="button" class="preset-btn" data-preset="balanced" aria-pressed="true">
+              <strong><span lang="ko">추천 · 균형</span><span lang="en">Balanced (Recommended)</span></strong>
+              <small><span lang="ko">검색·인용 허용 · AI 학습 차단</span><span lang="en">Search &amp; citations allowed · AI training blocked</span></small>
+            </button>
+            <button type="button" class="preset-btn" data-preset="allowAll" aria-pressed="false">
+              <strong><span lang="ko">모두 허용</span><span lang="en">Allow All</span></strong>
+              <small><span lang="ko">검색과 AI 학습 모두 환영</span><span lang="en">Welcome search and AI training</span></small>
+            </button>
+            <button type="button" class="preset-btn" data-preset="blockAi" aria-pressed="false">
+              <strong><span lang="ko">AI 전면 차단</span><span lang="en">Block All AI</span></strong>
+              <small><span lang="ko">AI 크롤러 차단 + ai-all 금지</span><span lang="en">Block AI crawlers + prohibit ai-all</span></small>
+            </button>
+          </div>
+        </div>
+
+        <div class="options" style="margin-top:16px">
+          <div class="field">
+            <label for="siteUrl"><span lang="ko">사이트 URL</span><span lang="en">Site URL</span></label>
+            <input type="text" id="siteUrl" value="https://example.com" autocomplete="url" spellcheck="false" inputmode="url">
+            <p class="hint"><span lang="ko">끝의 /는 자동으로 맞춰집니다. robots.txt의 License·Sitemap과 license.xml 링크에 사용됩니다.</span><span lang="en">Trailing slashes are trimmed. Used for the License/Sitemap lines and the license.xml URL.</span></p>
+            <p class="hint warn" id="urlHint" hidden><span lang="ko">URL을 해석할 수 없어 https://example.com 으로 생성했습니다.</span><span lang="en">Could not parse the URL — generated with https://example.com.</span></p>
+          </div>
+          <div class="field">
+            <label for="siteName"><span lang="ko">사이트 이름</span><span lang="en">Site name</span></label>
+            <input type="text" id="siteName" value="Example Site" autocomplete="organization" spellcheck="false">
+            <p class="hint"><span lang="ko">llms.txt 제목과 robots.txt 주석에 들어갑니다.</span><span lang="en">Used in the llms.txt heading and robots.txt comment.</span></p>
+          </div>
+          <div class="field span-2">
+            <label for="siteDesc"><span lang="ko">짧은 설명</span><span lang="en">Short description</span></label>
+            <input type="text" id="siteDesc" value="Free web tools and practical guides." autocomplete="off">
+            <p class="hint"><span lang="ko">llms.txt의 인용문(&gt;)으로 들어갑니다. 한두 문장이면 충분합니다.</span><span lang="en">Becomes the blockquote summary in llms.txt — one or two sentences is plenty.</span></p>
+          </div>
+          <div class="field span-2">
+            <label for="disallowPaths"><span lang="ko">차단할 경로 (쉼표로 구분)</span><span lang="en">Disallow paths (comma-separated)</span></label>
+            <input type="text" id="disallowPaths" value="/admin/, /private/" autocomplete="off" spellcheck="false">
+            <p class="hint"><span lang="ko">예: /admin/, /private/, /wp-admin/. 비워 두면 차단 경로 없이 생성합니다.</span><span lang="en">e.g. /admin/, /private/. Leave empty to generate without extra Disallow lines.</span></p>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title"><span lang="ko">크롤러 선택 — 검색용과 AI 학습용을 따로</span><span lang="en">Crawler toggles — search &amp; referral vs AI training</span></h3>
+        <div class="bot-groups">
+          <div class="bot-group">
+            <h4>🔎 <span lang="ko">검색·추천 봇 (Search &amp; Referral Bots)</span><span lang="en">Search &amp; Referral Bots</span></h4>
+            <p class="bot-group-desc"><span lang="ko">검색 색인·요약과 사용자 요청 방문을 담당합니다. 체크 = 허용(Allow), 해제 = 차단(Disallow).</span><span lang="en">These build search indexes, answer citations and fetch pages on user request. Checked = allowed, unchecked = disallowed.</span></p>
+            <div class="bot-grid">
+              <label class="bot-check"><input type="checkbox" id="bot-Googlebot" data-kind="search" checked><span class="bot-check-text"><strong>Googlebot</strong><small><span lang="ko">Google 검색 색인</span><span lang="en">Google Search index</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Bingbot" data-kind="search" checked><span class="bot-check-text"><strong>Bingbot</strong><small><span lang="ko">Bing·Copilot 검색 색인</span><span lang="en">Bing / Copilot search index</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Applebot" data-kind="search" checked><span class="bot-check-text"><strong>Applebot</strong><small><span lang="ko">Apple 검색 (Siri·Spotlight)</span><span lang="en">Apple search (Siri &amp; Spotlight)</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-OAI-SearchBot" data-kind="search" checked><span class="bot-check-text"><strong>OAI-SearchBot</strong><small><span lang="ko">ChatGPT 검색 색인</span><span lang="en">ChatGPT search index</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-ChatGPT-User" data-kind="search" checked><span class="bot-check-text"><strong>ChatGPT-User</strong><small><span lang="ko">ChatGPT 사용자 요청 방문</span><span lang="en">ChatGPT user-initiated visits</span></small></span><span class="bot-badge is-search"><span lang="ko">추천</span><span lang="en">Referral</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Claude-SearchBot" data-kind="search" checked><span class="bot-check-text"><strong>Claude-SearchBot</strong><small><span lang="ko">Claude 검색 색인</span><span lang="en">Claude search index</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-PerplexityBot" data-kind="search" checked><span class="bot-check-text"><strong>PerplexityBot</strong><small><span lang="ko">Perplexity 검색·답변</span><span lang="en">Perplexity search &amp; answers</span></small></span><span class="bot-badge is-search"><span lang="ko">검색</span><span lang="en">Search</span></span></label>
+            </div>
+          </div>
+          <div class="bot-group">
+            <h4>🧠 <span lang="ko">AI 학습 봇 (AI Training Bots)</span><span lang="en">AI Training Bots</span></h4>
+            <p class="bot-group-desc"><span lang="ko">모델 학습·데이터셋 수집을 위한 봇과 제어 토큰입니다. Google-Extended·Applebot-Extended는 실제 크롤러가 아니라 AI 학습 사용 여부를 정하는 신호이며 검색 색인에는 영향을 주지 않습니다.</span><span lang="en">Crawlers and control tokens for model training and datasets. Google-Extended and Applebot-Extended are signals, not crawlers — they do not affect Google Search or Apple search indexing.</span></p>
+            <div class="bot-grid">
+              <label class="bot-check"><input type="checkbox" id="bot-Google-Extended" data-kind="training"><span class="bot-check-text"><strong>Google-Extended</strong><small><span lang="ko">Google AI 학습 제어 토큰 (검색과 무관)</span><span lang="en">Google AI training token (not Search)</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Applebot-Extended" data-kind="training"><span class="bot-check-text"><strong>Applebot-Extended</strong><small><span lang="ko">Apple AI 학습 제어 토큰 (검색과 무관)</span><span lang="en">Apple AI training token (not search)</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-GPTBot" data-kind="training"><span class="bot-check-text"><strong>GPTBot</strong><small><span lang="ko">OpenAI 모델 학습</span><span lang="en">OpenAI model training</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-ClaudeBot" data-kind="training"><span class="bot-check-text"><strong>ClaudeBot</strong><small><span lang="ko">Anthropic 모델 학습</span><span lang="en">Anthropic model training</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-CCBot" data-kind="training"><span class="bot-check-text"><strong>CCBot</strong><small><span lang="ko">Common Crawl 데이터 수집</span><span lang="en">Common Crawl dataset</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Bytespider" data-kind="training"><span class="bot-check-text"><strong>Bytespider</strong><small><span lang="ko">ByteDance(TikTok) 모델 학습</span><span lang="en">ByteDance (TikTok) training</span></small></span><span class="bot-badge is-train"><span lang="ko">AI 학습</span><span lang="en">Training</span></span></label>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title"><span lang="ko">RSL 1.0 이용 조건 (license.xml)</span><span lang="en">RSL 1.0 usage terms (license.xml)</span></h3>
+        <div class="usage-row" role="group" aria-label="RSL usage">
+          <label class="check-row"><input type="checkbox" id="usage-search" checked><span><strong>search</strong> <span lang="ko">— 검색 색인·검색 결과</span><span lang="en">— search index &amp; results</span></span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-index" checked><span><strong>ai-index</strong> <span lang="ko">— AI 내부 색인</span><span lang="en">— AI system index</span></span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-input" checked><span><strong>ai-input</strong> <span lang="ko">— AI 답변 입력(RAG·인용)</span><span lang="en">— AI input (RAG, citations)</span></span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-train"><span><strong>ai-train</strong> <span lang="ko">— 모델 학습·파인튜닝</span><span lang="en">— model training</span></span></label>
+        </div>
+        <div class="options" style="margin-top:10px">
+          <div class="field">
+            <label for="paymentSelect"><span lang="ko">조건 (payment)</span><span lang="en">Payment / condition</span></label>
+            <select id="paymentSelect">
+              <option value="attribution" data-ko="attribution — 출처 표기 + 원문 링크" data-en="attribution — visible credit + link to the source">attribution — 출처 표기 + 원문 링크</option>
+              <option value="none" data-ko="none → free (조건 없음)" data-en="none → free (no condition)">none → free (조건 없음)</option>
+            </select>
+            <p class="hint"><span lang="ko">attribution은 눈에 보이는 출처 표시와 원문으로 가는 링크를 요구합니다. none은 payment type="free"로 기록됩니다.</span><span lang="en">attribution requires visible credit and a working link to the source. none is written as payment type="free".</span></p>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title"><span lang="ko">실시간 출력 — 복사하거나 파일로 내려받으세요</span><span lang="en">Live output — copy or download each file</span></h3>
+        <div class="out-stack">
+          <div class="out-card">
+            <div class="out-head">
+              <h4>robots.txt</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-robots" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="robots"><span lang="ko">복사</span><span lang="en">Copy</span></button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="robots"><span lang="ko">다운로드</span><span lang="en">Download</span></button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outRobots"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>license.xml (RSL 1.0)</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-license" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="license"><span lang="ko">복사</span><span lang="en">Copy</span></button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="license"><span lang="ko">다운로드</span><span lang="en">Download</span></button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLicense"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>llms.txt</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-llms" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="llms"><span lang="ko">복사</span><span lang="en">Copy</span></button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="llms"><span lang="ko">다운로드</span><span lang="en">Download</span></button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLlms"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>&lt;link rel="license"&gt; HTML</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-link" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="link"><span lang="ko">복사</span><span lang="en">Copy</span></button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="link"><span lang="ko">다운로드</span><span lang="en">Download</span></button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLink"></code></pre>
+          </div>
+        </div>
+        <div class="note"><span lang="ko"><strong>배치 방법:</strong> <code>robots.txt</code>·<code>license.xml</code>·<code>llms.txt</code>를 사이트 루트(<code>https://내도메인/</code>)에 그대로 올리세요. <code>&lt;link rel="license"&gt;</code>는 각 페이지 <code>&lt;head&gt;</code>에 넣으면 됩니다. RSL 1.0은 <code>robots.txt</code>의 <code>License:</code> 절대 URL로도 발견됩니다.</span><span lang="en"><strong>How to publish:</strong> upload <code>robots.txt</code>, <code>license.xml</code> and <code>llms.txt</code> to your site root (<code>https://your-domain/</code>) and paste the <code>&lt;link rel="license"&gt;</code> tag into each page's <code>&lt;head&gt;</code>. RSL 1.0 is also discovered through the absolute <code>License:</code> URL in <code>robots.txt</code>.</span></div>
+      </div>
+
+      <!-- ===================== TAB 2: VALIDATOR ===================== -->
+      <div class="tab-panel" id="panel-validator" role="tabpanel" aria-labelledby="tabValidator" style="margin-top:14px" hidden>
+        <p class="v-help"><span lang="ko"><strong>왜 붙여넣기인가요?</strong> 이 사이트는 서버가 없는 정적 사이트라 브라우저의 CORS 정책 때문에 다른 사이트의 <code>robots.txt</code>·<code>license.xml</code>을 자동으로 내려받을 수 없습니다. 파일 내용을 아래에 붙여넣거나 <strong>‘샘플 불러오기 (Free Web Tools)’</strong>로 먼저 동작을 확인해 보세요. 한쪽만 넣어도 검사합니다.</span><span lang="en"><strong>Why paste?</strong> This is a static, serverless site, so browser CORS rules block fetching another site's <code>robots.txt</code> or <code>license.xml</code> directly. Paste the file contents below, or press <strong>“Load sample (Free Web Tools)”</strong> to see it work. Validating only one file is fine too.</span></p>
+        <div class="v-textareas">
+          <div class="field">
+            <label for="robotsInput">robots.txt</label>
+            <textarea id="robotsInput" spellcheck="false" autocomplete="off" placeholder="User-agent: *&#10;Allow: /&#10;License: https://example.com/license.xml&#10;Sitemap: https://example.com/sitemap.xml" data-ph-ko="User-agent: *&#10;Allow: /&#10;License: https://example.com/license.xml&#10;Sitemap: https://example.com/sitemap.xml" data-ph-en="User-agent: *&#10;Allow: /&#10;License: https://example.com/license.xml&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+          </div>
+          <div class="field">
+            <label for="licenseInput">license.xml</label>
+            <textarea id="licenseInput" spellcheck="false" autocomplete="off" placeholder="&lt;rsl xmlns=&quot;https://rslstandard.org/rsl&quot;&gt;&#10;  &lt;content url=&quot;/&quot;&gt;&#10;    &lt;license&gt;&#10;      &lt;permits type=&quot;usage&quot;&gt;search ai-index ai-input&lt;/permits&gt;&#10;      &lt;prohibits type=&quot;usage&quot;&gt;ai-train&lt;/prohibits&gt;&#10;      &lt;payment type=&quot;attribution&quot;/&gt;&#10;    &lt;/license&gt;&#10;  &lt;/content&gt;&#10;&lt;/rsl&gt;" data-ph-ko="&lt;rsl xmlns=&quot;https://rslstandard.org/rsl&quot;&gt;&#10;  &lt;content url=&quot;/&quot;&gt;&#10;    &lt;license&gt;&#10;      &lt;permits type=&quot;usage&quot;&gt;search ai-index ai-input&lt;/permits&gt;&#10;      &lt;prohibits type=&quot;usage&quot;&gt;ai-train&lt;/prohibits&gt;&#10;      &lt;payment type=&quot;attribution&quot;/&gt;&#10;    &lt;/license&gt;&#10;  &lt;/content&gt;&#10;&lt;/rsl&gt;" data-ph-en="&lt;rsl xmlns=&quot;https://rslstandard.org/rsl&quot;&gt;&#10;  &lt;content url=&quot;/&quot;&gt;&#10;    &lt;license&gt;&#10;      &lt;permits type=&quot;usage&quot;&gt;search ai-index ai-input&lt;/permits&gt;&#10;      &lt;prohibits type=&quot;usage&quot;&gt;ai-train&lt;/prohibits&gt;&#10;      &lt;payment type=&quot;attribution&quot;/&gt;&#10;    &lt;/license&gt;&#10;  &lt;/content&gt;&#10;&lt;/rsl&gt;"></textarea>
+          </div>
+        </div>
+        <label class="check-row" style="margin-top:8px"><input type="checkbox" id="wantSearch" checked><span><span lang="ko">검색 유입(Google·Bing)을 유지하고 싶어요 — license.xml에 search 허용이 없으면 경고합니다.</span><span lang="en">I want search traffic (Google/Bing) to stay allowed — warn if license.xml does not permit search.</span></span></label>
+        <div class="v-controls">
+          <button type="button" class="btn btn-primary" id="validateBtn"><span lang="ko">검사하기</span><span lang="en">Validate</span></button>
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn"><span lang="ko">샘플 불러오기 (Free Web Tools)</span><span lang="en">Load sample (Free Web Tools)</span></button>
+          <button type="button" class="btn btn-secondary" id="clearValidatorBtn"><span lang="ko">비우기</span><span lang="en">Clear</span></button>
+        </div>
+        <p class="hint" id="validatorEmpty"><span lang="ko">robots.txt 또는 license.xml을 붙여넣거나 ‘샘플 불러오기’를 눌러 주세요.</span><span lang="en">Paste robots.txt and/or license.xml, or press “Load sample”.</span></p>
+        <div id="validatorResult" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
+        <ol class="steps">
+          <li lang="ko">생성기 탭에서 프리셋(추천·균형 / 모두 허용 / AI 전면 차단)을 고르거나 크롤러를 하나씩 조정합니다. 검색·추천 봇과 AI 학습 봇이 따로 있어 원하는 것만 고르기 쉽습니다.</li>
+          <li lang="ko">사이트 URL·이름·설명과 차단할 경로를 입력하고, RSL 1.0 이용 조건(search·ai-index·ai-input·ai-train)과 payment(attribution 또는 none)를 고릅니다.</li>
+          <li lang="ko">출력되는 robots.txt·license.xml·llms.txt·HTML 링크를 복사하거나 다운로드해 사이트에 올립니다.</li>
+          <li lang="ko">이미 쓰는 파일이 있다면 붙여넣기 검사기 탭에 넣고 ‘검사하기’를 누릅니다. XML 문법·RSL 네임스페이스·어휘를 확인하고, robots.txt의 License/Sitemap 절대 URL과 봇별 허용/차단을 표로 보여 주며, 두 파일이 서로 모순되면 충돌로 표시합니다.</li>
+          <li lang="en">On the generator tab, pick a preset (Balanced, Allow All or Block All AI) or fine-tune each crawler. Search/referral bots and AI training bots are separated so you can see which is which.</li>
+          <li lang="en">Enter your site URL, name, description and private paths, then choose the RSL 1.0 usage terms (search, ai-index, ai-input, ai-train) and payment condition (attribution or none).</li>
+          <li lang="en">Copy or download the generated robots.txt, license.xml, llms.txt and HTML link snippet and publish them on your site.</li>
+          <li lang="en">To audit existing files, paste them into the validator tab and press Validate. It checks XML well-formedness, the RSL namespace and vocabulary, License/Sitemap absolute URLs, a per-bot Allow/Disallow summary, and flags conflicts between the two files.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span lang="ko">세 가지 프리셋</span><span lang="en">The three presets</span></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th><span lang="ko">프리셋</span><span lang="en">Preset</span></th><th><span lang="ko">검색·추천 봇</span><span lang="en">Search &amp; referral bots</span></th><th><span lang="ko">AI 학습 봇</span><span lang="en">AI training bots</span></th><th><span lang="ko">license.xml</span><span lang="en">license.xml</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><span lang="ko">추천 · 균형</span><span lang="en">Balanced (Recommended)</span></strong></td><td><span lang="ko">모두 허용</span><span lang="en">All allowed</span></td><td><span lang="ko">모두 차단</span><span lang="en">All disallowed</span></td><td><code>permits: search ai-index ai-input</code> · <code>prohibits: ai-train</code></td></tr>
+              <tr><td><strong><span lang="ko">모두 허용</span><span lang="en">Allow All</span></strong></td><td><span lang="ko">모두 허용</span><span lang="en">All allowed</span></td><td><span lang="ko">모두 허용</span><span lang="en">All allowed</span></td><td><code>permits: all</code></td></tr>
+              <tr><td><strong><span lang="ko">AI 전면 차단</span><span lang="en">Block All AI</span></strong></td><td><span lang="ko">검색 엔진만 허용 (AI 검색 봇 차단)</span><span lang="en">Search engines only (AI search bots blocked)</span></td><td><span lang="ko">모두 차단</span><span lang="en">All disallowed</span></td><td><code>permits: search</code> · <code>prohibits: ai-all</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption"><span lang="ko">각 프리셋을 고른 뒤 개별 크롤러를 다시 바꾸면 ‘직접 설정’ 상태가 됩니다. 출력은 즉시 갱신됩니다.</span><span lang="en">After choosing a preset you can still flip individual crawlers — the selection becomes custom and the output updates instantly.</span></p>
+      </section>
+
+      <section>
+        <h2><span lang="ko">검사기가 확인하는 것</span><span lang="en">What the validator checks</span></h2>
+        <ul lang="ko">
+          <li><strong>license.xml</strong> — XML 형식(DOMParser), 루트 <code>&lt;rsl&gt;</code>와 필수 네임스페이스 <code>https://rslstandard.org/rsl</code>, <code>&lt;content url="..."&gt;</code>, <code>&lt;license&gt;</code>, usage 어휘(<code>all</code>·<code>ai-all</code>·<code>ai-train</code>·<code>ai-input</code>·<code>ai-index</code>·<code>search</code>), user 어휘, payment type, permits/prohibits 중복.</li>
+          <li><strong>robots.txt</strong> — User-agent 그룹과 규칙, <code>License:</code> 절대 URL, <code>Sitemap:</code> 절대 URL, 봇별 Allow/Disallow 요약(Google-Extended·Applebot-Extended·GPTBot·ClaudeBot·CCBot·Bytespider·OAI-SearchBot·ChatGPT-User·Claude-SearchBot·PerplexityBot·Googlebot·Bingbot·Applebot).</li>
+          <li><strong>충돌 검사</strong> — license.xml이 <code>ai-train</code>(또는 <code>ai-all</code>)을 금지하는데 robots.txt가 <code>Google-Extended</code>·<code>Applebot-Extended</code>를 허용하거나, 반대로 허용하는데 차단하면 충돌로 표시합니다. GPTBot·ClaudeBot·CCBot·Bytespider의 불일치는 경고로 따로 알려 줍니다.</li>
+          <li><strong>검색 유입</strong> — ‘검색 유입 유지’가 켜져 있을 때 license.xml의 permits에 <code>search</code>가 없거나 금지되면 경고하고, Googlebot·Bingbot·Applebot이 차단돼 있으면 경고합니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>license.xml</strong> — XML well-formedness via DOMParser, root <code>&lt;rsl&gt;</code> with required namespace <code>https://rslstandard.org/rsl</code>, <code>&lt;content url="..."&gt;</code>, <code>&lt;license&gt;</code>, usage vocabulary (<code>all</code>, <code>ai-all</code>, <code>ai-train</code>, <code>ai-input</code>, <code>ai-index</code>, <code>search</code>), user vocabulary, payment types and permits/prohibits overlap.</li>
+          <li><strong>robots.txt</strong> — User-agent groups and rules, absolute <code>License:</code> and <code>Sitemap:</code> URLs, and a per-bot Allow/Disallow summary (Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot).</li>
+          <li><strong>Conflict detection</strong> — flags a conflict when license.xml prohibits <code>ai-train</code> (or <code>ai-all</code>) while robots.txt allows <code>Google-Extended</code> or <code>Applebot-Extended</code>, or the reverse. Mismatches for GPTBot, ClaudeBot, CCBot and Bytespider appear as warnings.</li>
+          <li><strong>Search traffic</strong> — when “keep search traffic” is checked, warns if the license permits list omits <code>search</code>, if search is prohibited, or if Googlebot, Bingbot or Applebot is blocked in robots.txt.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span lang="ko">이런 때 유용합니다</span><span lang="en">When it helps</span></h2>
+        <ul lang="ko">
+          <li>검색 유입은 유지하면서 AI 학습에 내 콘텐츠가 쓰이는 것은 막고 싶을 때</li>
+          <li>사이트에 RSL 1.0 <code>license.xml</code>과 <code>License:</code> 지시어를 처음 도입할 때</li>
+          <li>기존 robots.txt가 license.xml의 정책과 반대로 설정돼 있지 않은지 점검할 때</li>
+          <li>AI 검색(ChatGPT·Claude·Perplexity) 인용은 허용할지, 전면 차단할지 비교할 때</li>
+        </ul>
+        <ul lang="en">
+          <li>Keeping search traffic while opting out of AI model training</li>
+          <li>Adding RSL 1.0 <code>license.xml</code> and a <code>License:</code> directive for the first time</li>
+          <li>Auditing an existing robots.txt for conflicts with your license policy</li>
+          <li>Deciding whether AI search citations (ChatGPT, Claude, Perplexity) should stay allowed</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Frequently asked questions</span></h2>
+        <details>
+          <summary><span lang="ko">robots.txt만 있으면 AI 학습을 막을 수 있나요?</span><span lang="en">Is robots.txt enough to stop AI training?</span></summary>
+          <p lang="ko">robots.txt는 크롤러가 자율적으로 따르는 표준입니다. Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider 같은 학습용 봇·토큰에 Disallow: / 를 지정하면 학습 옵트아웃 신호가 됩니다. 다만 이를 무시하는 수집자까지 기술적으로 막는 것은 아니며, RSL 1.0 license.xml을 함께 공개하면 이용 조건을 기계가 읽을 수 있게 선언할 수 있습니다.</p>
+          <p lang="en">robots.txt is a voluntary standard crawlers are expected to follow. Disallow: / for training bots and tokens such as Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot and Bytespider sends an opt-out signal. It is not a technical barrier against collectors that ignore it; publishing an RSL 1.0 license.xml adds a machine-readable declaration of your terms.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">Google-Extended와 Googlebot은 무엇이 다른가요?</span><span lang="en">What is the difference between Google-Extended and Googlebot?</span></summary>
+          <p lang="ko">Googlebot은 Google 검색 색인과 검색 결과 스니펫을 만드는 검색 크롤러입니다. Google-Extended는 별도의 크롤러가 아니라 Google의 AI 모델 학습에 콘텐츠를 사용할지 제어하는 신호 토큰입니다. Google-Extended를 차단해도 Google 검색 색인과 순위에는 영향을 주지 않습니다. Applebot과 Applebot-Extended도 같은 관계입니다.</p>
+          <p lang="en">Googlebot is the search crawler that builds the Google Search index and snippets. Google-Extended is not a separate crawler — it is a control token for whether Google may use content for AI training. Blocking Google-Extended does not affect Google Search indexing or rankings. Applebot and Applebot-Extended work the same way.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">RSL 1.0 license.xml은 법적 강제력이 있나요?</span><span lang="en">Is an RSL 1.0 license.xml legally enforceable?</span></summary>
+          <p lang="ko">RSL(Really Simple Licensing) 1.0은 콘텐츠 이용 조건을 기계가 읽을 수 있게 선언하는 공개 표준입니다. AI 사업자가 서버 토큰이나 계약으로 협의하는 기반이 되지만, 라이선스만 올렸다고 자동으로 차단되는 기술적 장치(paywall)는 아니며, 실제 효력은 각국의 저작권법·계약·약관과 상대방의 준수 여부에 따라 달라집니다. 일반적인 정보 제공이며 법률 자문이 아닙니다.</p>
+          <p lang="en">RSL (Really Simple Licensing) 1.0 is an open standard for declaring content usage terms in a machine-readable form. It gives AI operators a basis for licensing servers, tokens and agreements, but publishing a license is not an automatic technical paywall. Real-world effect depends on copyright law, contracts, terms and whether the other party complies. This is general information, not legal advice.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">llms.txt만 있으면 AI가 내 콘텐츠를 올바르게 인용하나요?</span><span lang="en">Will llms.txt make AI cite my content correctly?</span></summary>
+          <p lang="ko">llms.txt는 llmstxt.org에서 제안한 마크다운 관례로, 사이트 이름·요약·주요 페이지·이용 조건을 AI 도구에 빠르게 알려 주는 역할입니다. 현재 표준이나 강제 수단이 아니고 모든 모델이 이 파일을 읽는다는 보장도 없습니다. robots.txt·license.xml·llms.txt를 함께 두고, 정확한 HTML과 구조화 데이터로 페이지 자체를 읽기 쉽게 만드는 것이 실질적으로 도움이 됩니다.</p>
+          <p lang="en">llms.txt is a Markdown convention proposed at llmstxt.org that quickly tells AI tools the site name, summary, key pages and usage terms. It is not a formal standard or enforcement mechanism, and no model is guaranteed to read it. Pairing it with robots.txt and license.xml — and keeping clear HTML and structured data on the pages themselves — is what makes the biggest practical difference.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">왜 URL을 직접 입력해 검사하지 못하나요?</span><span lang="en">Why can’t I just enter a URL to validate?</span></summary>
+          <p lang="ko">이 사이트는 서버가 없는 정적 사이트이고 모든 처리가 브라우저에서만 이루어집니다. 브라우저의 동일 출처 정책(CORS) 때문에 정적 페이지의 스크립트가 다른 사이트의 robots.txt나 license.xml을 마음대로 읽어올 수 없습니다. 그래서 파일 내용을 붙여넣거나 ‘샘플 불러오기’ 버튼으로 검사합니다.</p>
+          <p lang="en">This site is static and serverless — everything runs in your browser. Because of the browser's same-origin policy (CORS), a static page's script cannot freely read another site's robots.txt or license.xml. That is why you paste the file contents (or press “Load sample”) instead.</p>
+        </details>
+        <details>
+          <summary><span lang="ko">생성한 파일은 어디로 전송되나요?</span><span lang="en">Where are the generated files sent?</span></summary>
+          <p lang="ko">어디로도 전송되지 않습니다. 모든 생성·검사·복사·다운로드는 사용자의 브라우저 메모리 안에서만 실행되며 외부 서버 요청은 0건입니다. 입력값도 저장하지 않으므로 페이지를 닫으면 사라집니다.</p>
+          <p lang="en">Nowhere. Generation, validation, copying and downloading all happen inside your browser's memory with zero external network requests. Inputs are not stored, so they disappear when you close the page.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2><span lang="ko">더 읽어 보기</span><span lang="en">Read more</span></h2>
+        <div class="related">
+          <a href="./guides/ai-crawler-robots-rsl-guide.html"><strong><span lang="ko">AI 크롤러 제어·RSL 1.0 완전 가이드</span><span lang="en">AI crawler control &amp; RSL 1.0 guide (Korean)</span></strong><span><span lang="ko">검색 봇 vs 학습 봇, license.xml·llms.txt의 역할과 한계</span><span lang="en">Search vs training bots, license.xml and llms.txt limits</span></span></a>
+          <a href="./en/ai-crawler-rsl-generator.html" hreflang="en"><strong><span lang="ko">English version</span><span lang="en">English toolkit page</span></strong><span><span lang="ko">AI Crawler &amp; RSL 1.0 Generator (English)</span><span lang="en">Full English UI and guide links</span></span></a>
+          <a href="./en/rsl-robots-guide.html" hreflang="en"><strong><span lang="ko">English guide</span><span lang="en">AI Crawler &amp; RSL 1.0 Guide</span></strong><span><span lang="ko">Robots.txt, license.xml &amp; llms.txt explained</span><span lang="en">Robots.txt, license.xml &amp; llms.txt explained</span></span></a>
+          <a href="./guides/local-pdf-image-guide.html"><strong><span lang="ko">서버 업로드 0% 가이드</span><span lang="en">Zero-upload guide</span></strong><span><span lang="ko">브라우저에서만 처리하는 원리</span><span lang="en">How local-only processing works</span></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span lang="ko">모든 생성과 검사는 브라우저에서만 이루어집니다.</span>
+    <span lang="en">All generation and validation happen in your browser only.</span>
+    <div class="footer-links"><a href="../"><span lang="ko">홈</span><span lang="en">Home</span></a>
+      <a href="./"><span lang="ko">도구 모음</span><span lang="en">All tools</span></a>
+      <a href="./guides/"><span lang="ko">가이드</span><span lang="en">Guides</span></a>
+      <a href="./about.html"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <a href="./privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="./contact.html"><span lang="ko">문의</span><span lang="en">Contact</span></a>
+    </div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=4" defer></script>
+<script src="./assets/ai-crawler-rsl-generator.js?v=1" defer></script>
+<script src="./assets/hub-ux.js?v=5" defer></script>
+</body>
+</html>

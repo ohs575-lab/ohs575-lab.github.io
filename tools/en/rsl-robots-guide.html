@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Crawler &amp; RSL 1.0 Guide — robots.txt, license.xml</title>
+<meta name="description" content="Block AI training while keeping Google search: Google-Extended, Applebot-Extended, GPTBot, RSL 1.0 license.xml, llms.txt and conflict checks.">
+<meta name="keywords" content="block AI crawlers, robots.txt, Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot, RSL 1.0, Really Simple Licensing, license.xml, llms.txt, AI training opt out, search crawlers vs AI crawlers, ai-train, ai-input, ai-index, search, robots.txt License directive">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="AI Crawler &amp; RSL 1.0 Guide — robots.txt, license.xml">
+<meta property="og:description" content="Search crawlers vs AI training bots, opting out with robots.txt, how RSL 1.0 license.xml works and its current limits, the role of llms.txt, and how to catch robots.txt ↔ license.xml conflicts.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Crawler Control &amp; RSL 1.0 Guide — Free Web Tools">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Crawler &amp; RSL 1.0 Guide — robots.txt, license.xml">
+<meta name="twitter:description" content="Search crawlers vs AI training bots, opting out with robots.txt, RSL 1.0 license.xml and its limits, llms.txt, and conflict checking.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="AI Crawler Control &amp; RSL 1.0 Guide — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=7">
+<style>
+  .guide-body .code-out { margin: 14px 0 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.55; overflow-x: auto; white-space: pre; tab-size: 2; word-break: normal; }
+  .guide-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  .guide-body .code-out code { background: none; padding: 0; border-radius: 0; font-size: inherit; overflow-wrap: normal; }
+  .guide-body .data-table th, .guide-body .data-table td { white-space: normal; text-align: left; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html#article",
+      "headline": "AI Crawler Control & RSL 1.0 Guide — robots.txt, license.xml, llms.txt",
+      "description": "Search crawlers vs AI training bots, opting out of AI training with robots.txt, how RSL 1.0 license.xml is structured and what its current limits are, the role of llms.txt, and how to check robots.txt ↔ license.xml conflicts.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": { "@type": "Organization", "name": "Free Web Tools" },
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" },
+      "mainEntityOfPage": "https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html",
+      "image": "https://ohs575-lab.github.io/tools/assets/og-image.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Web Tools", "item": "https://ohs575-lab.github.io/tools/en/" },
+        { "@type": "ListItem", "position": 3, "name": "AI Crawler Control & RSL 1.0 Guide", "item": "https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does blocking Google-Extended hurt my Google rankings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Google-Extended is a control token separate from Googlebot, the crawler that powers Google Search. It signals whether Google may use your content for AI training. Disallow: / for Google-Extended does not affect Google Search indexing, rankings or snippets. To keep search traffic, leave Googlebot allowed and put only Google-Extended in a Disallow: / group." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if robots.txt and license.xml disagree?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For example, license.xml prohibits ai-train while robots.txt leaves Google-Extended or Applebot-Extended in an Allow group. The signals contradict each other, and AI operators may interpret the declaration conservatively or ignore it. Keep both files on the same policy. Paste both into the Free Web Tools validator to find this kind of conflict automatically." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a paid license server to use RSL 1.0?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. You can start with a static license.xml at your site root and a License: absolute URL in robots.txt. The optional server attribute on content (a license server, OLP) automates token issuance and paid or collective licensing. For a small site, payment type attribution or free is enough." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to publish llms.txt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. llms.txt is a convention proposed at llmstxt.org that gives AI tools a site name, summary, key pages and usage terms. It does not control crawlers or enforce a license, and no AI is guaranteed to read it. Set up robots.txt and license.xml first, then add llms.txt when you want to help AI search and citations." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will blocking every AI crawler kill my search traffic?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Separate the two. Allow search crawlers such as Googlebot, Bingbot and Applebot, and block only AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider) and AI search/referral bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot). That keeps Google and Bing traffic while reducing AI training and AI answer citations. If you block AI search bots too, your site is less likely to be cited in ChatGPT, Claude or Perplexity answers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can different pages have different RSL licenses?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put multiple content elements in license.xml with different url attributes, link an external license from a page head with <link rel=\"license\" type=\"application/rsl+xml\" href=\"...\">, or embed one directly with <script type=\"application/rsl+xml\">. In an embedded template, set the content url attribute to an empty string so it applies to the parent page." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">Free Web Tools</span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html">Compress</a>
+      <a href="./merge-pdf.html">Merge PDF</a>
+      <a href="./ai-crawler-rsl-generator.html">AI Crawler</a>
+      <a href="../guides/">Guides</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <span class="lang-current">EN</span>
+      <a href="../guides/ai-crawler-robots-rsl-guide.html" hreflang="ko" title="View this guide in Korean">한국어</a>
+    </div>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="Category shortcuts">
+  <div class="fwt-catnav-inner">
+    <a href="./">🧰 Tools</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="../tests/">🧠 Quizzes</a>
+    <a href="../guides/">📖 Guides</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <article class="guide-article">
+      <header class="hero guide-hero">
+        <ul class="badges"><li>AI crawlers · licensing</li><li>December 2026</li><li>RSL 1.0</li></ul>
+        <h1>AI Crawler &amp; RSL 1.0 Guide — robots.txt, license.xml</h1>
+        <p class="lede">If you want to keep search traffic while opting out of AI training, start with one fact: <strong>search crawlers and AI training bots have different names</strong>. This guide explains Googlebot vs Google-Extended, Applebot vs Applebot-Extended, GPTBot, ClaudeBot, CCBot and Bytespider; how to opt out with robots.txt; how RSL 1.0 (Really Simple Licensing) <code>license.xml</code> is structured and what its current limits are; what <code>llms.txt</code> does; and what happens when robots.txt and license.xml contradict each other.</p>
+        <p class="guide-meta">Updated 30 December 2026 · about 9 min read · Free Web Tools editorial team</p>
+      </header>
+
+      <aside class="summary-box">
+        <h2>At a glance</h2>
+        <ul>
+          <li><strong>Configure search and training crawlers separately.</strong> Googlebot, Bingbot and Applebot are for search; Google-Extended and Applebot-Extended are AI-training control tokens; GPTBot, ClaudeBot, CCBot and Bytespider are training crawlers.</li>
+          <li><strong>Google-Extended and Applebot-Extended are not crawlers.</strong> Blocking these tokens does not affect Google Search or Apple search indexing or rankings.</li>
+          <li><strong>robots.txt</strong> is a voluntary standard crawlers are expected to follow. Put training bots and tokens in their own <code>Disallow: /</code> group.</li>
+          <li><strong>RSL 1.0 license.xml</strong> declares usage terms in a machine-readable form: <code>&lt;rsl xmlns="https://rslstandard.org/rsl"&gt;</code>, <code>&lt;content url="/"&gt;</code>, <code>&lt;license&gt;</code>, <code>&lt;permits&gt;</code>/<code>&lt;prohibits type="usage"&gt;</code> and <code>&lt;payment&gt;</code>.</li>
+          <li><strong>It is a declaration, not a paywall.</strong> Publishing license.xml does not block anyone by itself — robots.txt, license.xml and the operator's compliance all matter.</li>
+          <li><strong>llms.txt</strong> is a convention for summarising a site to AI tools, not a crawler control or an enforceable license.</li>
+          <li><strong>The most common mistake is a contradiction between the two files.</strong> If license.xml prohibits <code>ai-train</code> while robots.txt allows <code>Google-Extended</code> or <code>Applebot-Extended</code>, that is a conflict. Check it with the <a href="./ai-crawler-rsl-generator.html#validator">toolkit validator</a>.</li>
+        </ul>
+      </aside>
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#bots">Search crawlers vs AI training bots — 12 bots explained</a></li>
+          <li><a href="#robots">Controlling AI crawlers with robots.txt</a></li>
+          <li><a href="#rsl">RSL 1.0 license.xml — structure and vocabulary</a></li>
+          <li><a href="#limits">Current limits of RSL 1.0 — declaration vs paywall</a></li>
+          <li><a href="#llms">What llms.txt does (and does not do)</a></li>
+          <li><a href="#presets">Three recommended combinations</a></li>
+          <li><a href="#conflict">robots.txt ↔ license.xml conflict checks</a></li>
+          <li><a href="#steps">Rollout steps and verification</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+        <section id="bots">
+          <h2>Search crawlers vs AI training bots — 12 bots explained</h2>
+          <p>To avoid losing search visibility when blocking AI crawlers, know which bot builds search indexes and which one collects training data. Similar names can mean completely different jobs.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Bot / token</th><th>Operator</th><th>Role</th><th>In robots.txt</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Googlebot</strong></td><td>Google</td><td>Google Search index and results snippets</td><td>Search — drives organic traffic</td></tr>
+                <tr><td><strong>Google-Extended</strong></td><td>Google</td><td><strong>Control token, not a crawler</strong> — whether Google may use content for AI training</td><td><code>Disallow: /</code> = AI-training opt-out, no effect on Search</td></tr>
+                <tr><td><strong>Applebot</strong></td><td>Apple</td><td>Siri, Spotlight and other Apple search indexes</td><td>Search</td></tr>
+                <tr><td><strong>Applebot-Extended</strong></td><td>Apple</td><td><strong>Control token</strong> — whether Apple may use content for AI training</td><td><code>Disallow: /</code> = AI-training opt-out, no effect on Apple search</td></tr>
+                <tr><td><strong>OAI-SearchBot</strong></td><td>OpenAI</td><td>ChatGPT search index and citations</td><td>Search &amp; citations</td></tr>
+                <tr><td><strong>ChatGPT-User</strong></td><td>OpenAI</td><td>Fetches a page when a user asks ChatGPT to visit it</td><td>User-initiated &amp; referral traffic</td></tr>
+                <tr><td><strong>GPTBot</strong></td><td>OpenAI</td><td>Model training data collection</td><td>AI training</td></tr>
+                <tr><td><strong>Claude-SearchBot</strong></td><td>Anthropic</td><td>Claude search index and citations</td><td>Search &amp; citations</td></tr>
+                <tr><td><strong>ClaudeBot</strong></td><td>Anthropic</td><td>Model training</td><td>AI training</td></tr>
+                <tr><td><strong>PerplexityBot</strong></td><td>Perplexity</td><td>Search and answer index</td><td>Search &amp; answer citations</td></tr>
+                <tr><td><strong>CCBot</strong></td><td>Common Crawl</td><td>Public web dataset widely used for model training</td><td>AI training</td></tr>
+                <tr><td><strong>Bytespider</strong></td><td>ByteDance (TikTok)</td><td>Model training</td><td>AI training</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">Compiled on 30 December 2026 from each operator's public documentation (Google Search Central, OpenAI, Anthropic, Apple, Common Crawl, Perplexity, ByteDance) and commonly published bot roles. Names and policies can change — check the official docs before you deploy.</p>
+          <p>The key point is that <strong>Google-Extended and Applebot-Extended are signals, not crawlers</strong>. Even if Googlebot crawls your page, <code>Disallow: /</code> for Google-Extended tells Google not to use that content for AI model training — your Google Search index and rankings stay the same. Blocking Googlebot as well would remove you from Search, so keep the two names apart.</p>
+          <p>AI search and referral bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot) build search indexes and produce citations rather than training new models. Blocking them reduces the chance that ChatGPT, Claude or Perplexity answer using your site or show your link. You can block AI training while keeping AI search citations — pick by your goal.</p>
+        </section>
+
+        <section id="robots">
+          <h2>Controlling AI crawlers with robots.txt</h2>
+          <p>robots.txt is a plain-text file at your site root (<code>https://example.com/robots.txt</code>) that tells crawlers which paths they may visit. It is a <strong>voluntary compliance standard</strong>. The format is simple: <code>User-agent:</code> names the target and <code>Allow:</code>/<code>Disallow:</code> lines below it list paths.</p>
+          <h3>1) The most specific User-agent group wins</h3>
+          <p>If a bot has its own group, the <code>User-agent: *</code> group does not apply to it. So even if <code>*</code> allows everything, a bot with its own <code>Disallow: /</code> group — such as <code>Google-Extended</code> or <code>GPTBot</code> — is blocked. To change a specific bot, look at its dedicated group, not <code>*</code>.</p>
+          <h3>2) Allow search, block training — example</h3>
+          <pre class="code-out" tabindex="0"><code># Search engines — allowed
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+Allow: /
+
+# AI training bots &amp; tokens — disallowed (opt out of AI training)
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
+# RSL 1.0 license
+License: https://example.com/license.xml
+
+Sitemap: https://example.com/sitemap.xml</code></pre>
+          <p>The <code>License:</code> line points to the <strong>absolute URL</strong> of your RSL 1.0 license file. Crawlers read it while fetching robots.txt and follow it to <code>license.xml</code>. <code>Sitemap:</code> is also an absolute URL. If you need an exception such as <code>Allow: /admin/public/</code>, remember that the longest matching rule wins.</p>
+          <div class="note warn"><strong>robots.txt is not enforcement.</strong> It is a convention crawlers agree to follow and offers no technical barrier to collectors that ignore it. Protect sensitive paths with real access controls such as login, authentication, firewalls or a WAF.</div>
+        </section>
+
+        <section id="rsl">
+          <h2>RSL 1.0 license.xml — structure and vocabulary</h2>
+          <p><strong>RSL (Really Simple Licensing)</strong> is an open standard for declaring, in a machine-readable way, how AI systems and automated agents may access, use and license digital content (RSL 1.0, Internet Licensing Collective). The simplest way to adopt it is to publish <code>/license.xml</code> at the site root and link it from the <code>License:</code> line in robots.txt.</p>
+          <h3>Basic structure</h3>
+          <pre class="code-out" tabindex="0"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;rsl xmlns="https://rslstandard.org/rsl"&gt;
+  &lt;content url="/"&gt;
+    &lt;license&gt;
+      &lt;permits type="usage"&gt;search ai-index ai-input&lt;/permits&gt;
+      &lt;prohibits type="usage"&gt;ai-train&lt;/prohibits&gt;
+      &lt;payment type="attribution"/&gt;
+    &lt;/license&gt;
+  &lt;/content&gt;
+&lt;/rsl&gt;</code></pre>
+          <ul>
+            <li><strong>Root</strong> — <code>&lt;rsl xmlns="https://rslstandard.org/rsl"&gt;</code>. This namespace is required in RSL 1.0.</li>
+            <li><strong><code>&lt;content url="/"&gt;</code></strong> — the path the license covers. <code>"/"</code> is the whole site; a folder can be <code>"/images/"</code>. Multiple <code>&lt;content&gt;</code> elements are allowed.</li>
+            <li><strong><code>&lt;license&gt;</code></strong> — holds <code>&lt;permits&gt;</code> (allowed), <code>&lt;prohibits&gt;</code> (forbidden), <code>&lt;payment&gt;</code> (compensation or condition) and others. Multiple <code>&lt;license&gt;</code> elements inside one <code>&lt;content&gt;</code> express alternative licenses.</li>
+            <li><strong>Default position</strong> — in RSL 1.0 a <code>&lt;license&gt;</code> permits all uses by default unless restricted. If you list <code>&lt;permits type="usage"&gt;</code>, <strong>only those values</strong> are allowed; if you write only <code>&lt;prohibits type="usage"&gt;</code>, <strong>only those values</strong> are prohibited. If both cover the same value, <strong>the prohibition wins</strong>.</li>
+          </ul>
+          <h3>The usage vocabulary</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Token</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>all</code></td><td>Any automated processing, including AI training and search</td></tr>
+                <tr><td><code>ai-all</code></td><td>Any AI use — training, inference, indexing, retrieval, generation, grounding, evaluation — including <code>ai-train</code>, <code>ai-input</code> and <code>ai-index</code></td></tr>
+                <tr><td><code>ai-train</code></td><td>Training or fine-tuning AI models</td></tr>
+                <tr><td><code>ai-input</code></td><td>Input into AI models: RAG, grounding, generative answers or search summaries</td></tr>
+                <tr><td><code>ai-index</code></td><td>Inclusion in an AI system's internal index or retrieval database</td></tr>
+                <tr><td><code>search</code></td><td>Building a search index and returning search results (links and short excerpts); excludes AI-generated summaries</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">Source: RSL 1.0 specification (rslstandard.org/rsl), section 3.4.1.1 Usage Vocabulary. Checked 30 December 2026.</p>
+          <p>RSL also defines <code>type="user"</code> for user classes (<code>commercial</code>, <code>non-commercial</code>, <code>education</code>, <code>government</code>, <code>personal</code>) and <code>type="geo"</code> for ISO country codes (e.g. <code>KR</code>, <code>US</code>). The <code>&lt;payment&gt;</code> type can be <code>purchase</code>, <code>subscription</code>, <code>training</code>, <code>crawl</code>, <code>use</code>, <code>contribution</code>, <code>attribution</code> (visible credit and a working link to the source) or <code>free</code>. If <code>&lt;payment&gt;</code> is omitted, the license is interpreted as <code>free</code>.</p>
+          <h3>Linking license.xml from robots.txt and HTML</h3>
+          <ul>
+            <li>Add an <strong>absolute URL</strong> at the top of robots.txt: <code>License: https://example.com/license.xml</code>.</li>
+            <li>In a page's <code>&lt;head&gt;</code>: <code>&lt;link rel="license" type="application/rsl+xml" href="https://example.com/license.xml"&gt;</code>.</li>
+            <li>Or embed a license with <code>&lt;script type="application/rsl+xml"&gt;</code>. For an embedded template, set <code>&lt;content url=""&gt;</code> so it applies to the parent page.</li>
+          </ul>
+          <p>Our <a href="./ai-crawler-rsl-generator.html">AI Crawler &amp; RSL 1.0 Toolkit</a> builds matching <code>robots.txt</code>, <code>license.xml</code>, <code>llms.txt</code> and the HTML link snippet from a preset. This site's own <code>/robots.txt</code> and <code>/license.xml</code> follow the same policy (search, AI indexing and AI input allowed; ai-train prohibited; attribution) — press <strong>“Load sample (Free Web Tools)”</strong> in the toolkit's validator to check them.</p>
+        </section>
+
+        <section id="limits">
+          <h2>Current limits of RSL 1.0 — declaration vs paywall</h2>
+          <p>RSL 1.0 is a relatively new standard published in late 2025, and the usual question is: “If I publish it, can AI really not use my content?” In short: <strong>it is a declaration, not a technical paywall</strong>.</p>
+          <ul>
+            <li><strong>It does not block by itself.</strong> license.xml states your terms; it cannot stop a crawler that reads the file and ignores it. Actual blocking relies on robots.txt compliance, login/WAF or encryption (RSL EMS) and other separate measures.</li>
+            <li><strong>Adoption is still early.</strong> Several major companies support the standard, but not every AI company reads or follows license.xml. Real-world effect depends on whether the other party interprets and complies with it.</li>
+            <li><strong>A license server (OLP) is optional.</strong> Setting <code>&lt;content server="https://.../olp"&gt;</code> enables tokens and automated paid or collective licensing. A small site is fine with a static license.xml and <code>payment type="attribution"</code> or <code>free</code>.</li>
+            <li><strong>Legal effect is separate.</strong> A license has to be read together with contract, copyright law and terms, and results vary by jurisdiction and facts. This article is general information, not legal advice.</li>
+            <li><strong>robots.txt and operator settings remain the practical controls.</strong> Google-Extended and Applebot-Extended govern Google/Apple AI training; GPTBot, ClaudeBot, CCBot, Bytespider and others are the training crawlers. Pair RSL with them so your terms are machine-readable and your crawler preferences are explicit.</li>
+          </ul>
+        </section>
+
+        <section id="llms">
+          <h2>What llms.txt does (and does not do)</h2>
+          <p><code>/llms.txt</code> is a Markdown convention proposed at <strong>llmstxt.org</strong>. It gives AI tools a short summary of the site: name, one-line description, key page links and usage terms. A typical file looks like this.</p>
+          <pre class="code-out" tabindex="0"><code># Example Site
+
+&gt; Free web tools and practical guides.
+
+## Usage terms
+- RSL 1.0 license: https://example.com/license.xml
+- Permitted: search, ai-index, ai-input
+- Prohibited: ai-train
+
+## Pages
+- [Example Site](https://example.com/): Free web tools and practical guides.</code></pre>
+          <ul>
+            <li><strong>It is not crawler control.</strong> Writing “allowed” in llms.txt does not allow or block crawling — that is robots.txt's job.</li>
+            <li><strong>It is not a license.</strong> Put terms in license.xml and reference its path from llms.txt.</li>
+            <li><strong>It has no enforcement.</strong> It is not a formal standard, and no model is guaranteed to read it. Treat it as a helper for AI search and citations.</li>
+            <li><strong>The page itself matters most.</strong> Clean HTML, titles, descriptions, structured data (JSON-LD) and crawlable links affect both search and AI far more.</li>
+          </ul>
+        </section>
+
+        <section id="presets">
+          <h2>Three recommended combinations</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Goal</th><th>robots.txt</th><th>license.xml</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Balanced (Recommended)</strong><br>Search and AI citations allowed; AI training blocked</td><td>Allow search/referral bots; disallow AI training bots and tokens</td><td><code>permits: search ai-index ai-input</code><br><code>prohibits: ai-train</code><br><code>payment type="attribution"</code></td></tr>
+                <tr><td><strong>Allow All</strong><br>Welcome search and AI training</td><td>Allow every bot</td><td><code>permits: all</code> (<code>payment type="free"</code> if no condition)</td></tr>
+                <tr><td><strong>Block All AI</strong><br>Reject AI answers and training</td><td>Allow search engines only; disallow all AI search and training bots</td><td><code>permits: search</code><br><code>prohibits: ai-all</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">All three presets are one click in the <a href="./ai-crawler-rsl-generator.html">toolkit's 3-in-1 generator</a>; you can still fine-tune individual crawlers afterwards for a custom selection.</p>
+          <p>If you are new to this, <strong>Balanced</strong> is a safe start: keep organic search (Googlebot, Bingbot, Applebot) and AI search citations (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot) open, and block only model-training bots and the Google-Extended / Applebot-Extended tokens. It fits “don't train on my content, but citing it with credit is fine”.</p>
+        </section>
+
+        <section id="conflict">
+          <h2>robots.txt ↔ license.xml conflict checks</h2>
+          <p>The most common mistake is two files saying different things. A classic case: <strong>license.xml prohibits <code>ai-train</code>, while robots.txt leaves <code>Google-Extended</code> and <code>Applebot-Extended</code> in an <code>Allow: /</code> group</strong>. AI operators may interpret an inconsistent declaration conservatively or stop trusting it, so both files should express the same policy.</p>
+          <ul>
+            <li><strong>Conflict 1</strong> — license.xml: <code>&lt;prohibits type="usage"&gt;ai-train&lt;/prohibits&gt;</code> + robots.txt: <code>User-agent: Google-Extended</code> with <code>Allow: /</code> → contradicts the training opt-out. Move the token to a <code>Disallow: /</code> group.</li>
+            <li><strong>Conflict 2</strong> — license.xml allows <code>ai-train</code> (or <code>permits: all</code>) + robots.txt has <code>Disallow: /</code> for <code>Google-Extended</code> / <code>Applebot-Extended</code> → contradicts the permission. Remove the block or change the license to prohibit training.</li>
+            <li><strong>Mismatch warnings</strong> — the same relationship applies to <code>GPTBot</code>, <code>ClaudeBot</code>, <code>CCBot</code> and <code>Bytespider</code>. If robots.txt only has <code>User-agent: * Allow: /</code> and no dedicated training-bot groups, those bots are treated as allowed by default.</li>
+            <li><strong>Search traffic warning</strong> — if the license <code>&lt;permits type="usage"&gt;</code> list omits <code>search</code>, or search is prohibited, search indexing and snippets may fall outside the license. Include <code>search</code> if you want organic traffic.</li>
+          </ul>
+          <p>The toolkit's <strong>Paste Validator</strong> shows in one pass: (1) license.xml XML well-formedness, the RSL namespace (<code>https://rslstandard.org/rsl</code>), <code>&lt;content url&gt;</code> and usage/user/payment vocabulary; (2) robots.txt <code>License:</code>/<code>Sitemap:</code> absolute URLs and a per-bot Allow/Disallow table; (3) conflicts and warnings between the two files; (4) whether search crawlers are blocked. Because this is a static site and browser CORS blocks fetching other sites' files, you paste the contents or press “Load sample”.</p>
+          <div class="note">Try it — <a href="./ai-crawler-rsl-generator.html#validator">Open the AI Crawler &amp; RSL 1.0 validator →</a> (English) · <a href="../ai-crawler-rsl-generator.html#validator" hreflang="ko">한국어 검사기 →</a></div>
+        </section>
+
+        <section id="steps">
+          <h2>Rollout steps and verification</h2>
+          <ol>
+            <li><strong>Decide your goal.</strong> Keep search and block AI training (Balanced), allow everything, or block all AI.</li>
+            <li><strong>Generate the files.</strong> In the <a href="./ai-crawler-rsl-generator.html">toolkit generator</a>, pick a preset, enter your site URL, name, description and private paths, then copy or download <code>robots.txt</code>, <code>license.xml</code>, <code>llms.txt</code> and the <code>&lt;link rel="license"&gt;</code> snippet.</li>
+            <li><strong>Upload to your site root.</strong> Confirm <code>https://your-domain/robots.txt</code>, <code>/license.xml</code> and <code>/llms.txt</code> return HTTP 200. Use full URLs for <code>License:</code> and <code>Sitemap:</code>.</li>
+            <li><strong>Check with the validator.</strong> Paste both files into the validator and confirm “0 conflicts · 0 errors · 0 warnings — PASS”.</li>
+            <li><strong>Watch real crawling.</strong> Use Google Search Console's robots.txt report and page indexing report to confirm search crawling is fine, and check server logs or search consoles for unexpectedly blocked paths. AI training opt-outs take time to reflect, and collectors that ignore signals need separate access controls.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Frequently asked questions</h2>
+          <h3>Does blocking Google-Extended hurt my Google rankings?</h3>
+          <p>No. Google-Extended is a control token separate from Googlebot, the crawler that powers Google Search. It signals whether Google may use your content for AI training. Disallow: / for Google-Extended does not affect Google Search indexing, rankings or snippets. To keep search traffic, leave Googlebot allowed and put only Google-Extended in a Disallow: / group.</p>
+          <h3>What happens if robots.txt and license.xml disagree?</h3>
+          <p>For example, license.xml prohibits ai-train while robots.txt leaves Google-Extended or Applebot-Extended in an Allow group. The signals contradict each other, and AI operators may interpret the declaration conservatively or ignore it. Keep both files on the same policy. Paste both into the Free Web Tools validator to find this kind of conflict automatically.</p>
+          <h3>Do I need a paid license server to use RSL 1.0?</h3>
+          <p>No. You can start with a static license.xml at your site root and a License: absolute URL in robots.txt. The optional server attribute on content (a license server, OLP) automates token issuance and paid or collective licensing. For a small site, payment type attribution or free is enough.</p>
+          <h3>Do I have to publish llms.txt?</h3>
+          <p>No. llms.txt is a convention proposed at llmstxt.org that gives AI tools a site name, summary, key pages and usage terms. It does not control crawlers or enforce a license, and no AI is guaranteed to read it. Set up robots.txt and license.xml first, then add llms.txt when you want to help AI search and citations.</p>
+          <h3>Will blocking every AI crawler kill my search traffic?</h3>
+          <p>Separate the two. Allow search crawlers such as Googlebot, Bingbot and Applebot, and block only AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider) and AI search/referral bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot). That keeps Google and Bing traffic while reducing AI training and AI answer citations. If you block AI search bots too, your site is less likely to be cited in ChatGPT, Claude or Perplexity answers.</p>
+          <h3>Can different pages have different RSL licenses?</h3>
+          <p>Yes. Put multiple content elements in license.xml with different url attributes, link an external license from a page head with &lt;link rel="license" type="application/rsl+xml" href=&quot;…&quot;&gt;, or embed one directly with &lt;script type="application/rsl+xml"&gt;. In an embedded template, set the content url attribute to an empty string so it applies to the parent page.</p>
+        </section>
+
+        <div class="guide-cta">
+          <h3>Try the toolkit</h3>
+          <p>Generate robots.txt, license.xml and llms.txt together and validate conflicts — all in your browser with no server uploads.</p>
+          <div class="guide-cta-row">
+            <a class="btn btn-primary" href="./ai-crawler-rsl-generator.html">AI Crawler &amp; RSL 1.0 Generator →</a>
+            <a class="btn btn-secondary" href="./ai-crawler-rsl-generator.html#validator">Paste Validator →</a>
+            <a class="btn btn-secondary" href="./">All English tools →</a>
+            <a class="btn btn-secondary" href="../guides/ai-crawler-robots-rsl-guide.html" hreflang="ko">한국어 가이드 →</a>
+          </div>
+        </div>
+
+        <div class="guide-other">
+          <h2>More tools</h2>
+          <div class="guide-grid">
+            <a class="guide-card" href="./image-compressor.html"><span class="guide-tag">Image</span><h3>Image Compressor</h3><p>Reduce JPG, PNG and WebP size locally.</p><span class="guide-go">Open tool →</span></a>
+            <a class="guide-card" href="./merge-pdf.html"><span class="guide-tag">PDF</span><h3>Merge PDF</h3><p>Combine PDF files in your browser.</p><span class="guide-go">Open tool →</span></a>
+            <a class="guide-card" href="./qr-generator.html"><span class="guide-tag">Utility</span><h3>QR Code Generator</h3><p>URL, Wi-Fi and email QR codes.</p><span class="guide-go">Open tool →</span></a>
+            <a class="guide-card" href="./id-photo-resizer.html"><span class="guide-tag">Photo</span><h3>ID &amp; Passport Photo Resizer</h3><p>3.5×4.5 cm, 2×2 in, 300 DPI.</p><span class="guide-go">Open tool →</span></a>
+          </div>
+        </div>
+
+        <div class="guide-sources">
+          <h3>Sources and date</h3>
+          <p>This guide was compiled on 30 December 2026 from public documentation. Standards and bot policies can change, so check the official docs before deploying.</p>
+          <ol>
+            <li>RSL: Really Simple Licensing — 1.0 Specification (rslstandard.org/rsl), Getting Started (rslstandard.org/guide/getting-started), Adding RSL to Web Pages (rslstandard.org/guide/web-pages).</li>
+            <li>Google Search Central — Google crawlers / Google-Extended documentation (Googlebot vs AI-training token).</li>
+            <li>OpenAI — GPTBot, OAI-SearchBot and ChatGPT-User bot documentation.</li>
+            <li>Anthropic — ClaudeBot and Claude-SearchBot bot documentation.</li>
+            <li>Apple — Applebot and Applebot-Extended documentation.</li>
+            <li>Common Crawl — CCBot; Perplexity and ByteDance public bot documentation.</li>
+            <li>llmstxt.org — the llms.txt proposal.</li>
+          </ol>
+          <p>This article is general information, not legal advice. Check the official specification or a professional for how a license applies to your situation.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>All generation and file processing happen in your browser only.</span>
+    <div class="footer-links"><a href="./">All tools</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a><a href="../guides/ai-crawler-robots-rsl-guide.html" hreflang="ko">한국어</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,13 +3,13 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
     <loc>https://ohs575-lab.github.io/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ohs575-lab.github.io/tools/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/"/>
@@ -180,7 +180,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/guides/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -276,7 +276,7 @@
   </url>
   <url>
     <loc>https://ohs575-lab.github.io/tools/en/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/"/>
@@ -432,5 +432,41 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
+  </url>
+  <url>
+    <loc>https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
+  </url>
+  <url>
+    <loc>https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
+  </url>
+  <url>
+    <loc>https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
   </url>
 </urlset>

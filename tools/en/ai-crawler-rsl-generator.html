@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Crawler &amp; RSL 1.0 Generator — robots.txt, license.xml</title>
+<meta name="description" content="Generate robots.txt, RSL 1.0 license.xml, llms.txt and a license link, or paste robots.txt / license.xml to check syntax, vocabulary and conflicts. Local.">
+<meta name="keywords" content="AI crawler blocker, robots.txt generator, RSL 1.0, license.xml, Really Simple Licensing, llms.txt generator, Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider, OAI-SearchBot, PerplexityBot, block AI training, robots.txt validator, license.xml validator, ai-train, ai-input, ai-index, ai crawler generator">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="AI Crawler &amp; RSL 1.0 Generator — robots.txt, license.xml">
+<meta property="og:description" content="Generate robots.txt, an RSL 1.0 license.xml, llms.txt and an HTML license link in one step, or paste existing robots.txt / license.xml to validate syntax, vocabulary and conflicts.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Crawler &amp; RSL 1.0 Generator — robots.txt, license.xml — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Crawler &amp; RSL 1.0 Generator — robots.txt, license.xml">
+<meta name="twitter:description" content="Generate robots.txt, an RSL 1.0 license.xml, llms.txt and an HTML license link in one step, or paste existing robots.txt / license.xml to validate syntax, vocabulary and conflicts.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="AI Crawler &amp; RSL 1.0 Generator — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css?v=7">
+<style>
+  .tk-tabs { display: flex; width: 100%; max-width: 520px; }
+  .tk-tabs button { flex: 1 1 0; white-space: normal; line-height: 1.3; }
+  .tk-section-title { font-size: .95rem; font-weight: 800; margin: 18px 0 8px; color: var(--text); }
+  .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .preset-btn { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; min-width: 0; }
+  .preset-btn strong { font-size: .9rem; }
+  .preset-btn small { font-size: .76rem; color: var(--muted); line-height: 1.4; }
+  .preset-btn:hover { border-color: var(--accent); }
+  .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+  .preset-btn[aria-pressed="true"] strong { color: var(--accent-text); }
+  .bot-groups { display: grid; gap: 12px; margin-top: 8px; }
+  .bot-group { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); min-width: 0; }
+  .bot-group h4 { margin: 0 0 2px; font-size: .9rem; }
+  .bot-group .bot-group-desc { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+  .bot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .bot-check { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); cursor: pointer; min-width: 0; }
+  .bot-check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+  .bot-check-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .bot-check-text strong { font-size: .86rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .bot-check-text small { font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .bot-badge { flex: none; font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 2px 7px; margin-top: 1px; white-space: nowrap; }
+  .bot-badge.is-search { color: var(--accent-text); background: var(--accent-soft); }
+  .bot-badge.is-train { color: var(--warn); background: var(--warn-soft); }
+  .usage-row { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .usage-row .check-row { min-height: 34px; }
+  .out-stack { display: grid; gap: 14px; margin-top: 14px; }
+  .out-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 12px 14px; min-width: 0; }
+  .out-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .out-head h4 { margin: 0; font-size: .88rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .out-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+  .out-actions .copy-msg { font-size: .78rem; font-weight: 700; }
+  .out-actions .copy-msg.is-ok { color: var(--ok); }
+  .out-actions .copy-msg.is-err { color: var(--danger); }
+  .code-out { margin: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.55; color: var(--text); overflow-x: auto; max-height: 320px; overflow-y: auto; white-space: pre; tab-size: 2; }
+  .code-out code { font: inherit; }
+  .v-help { margin: 0 0 12px; padding: 11px 13px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
+  .v-textareas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .v-textareas .field textarea { min-height: 190px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.5; }
+  .v-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .v-summary { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-weight: 800; font-size: .95rem; border: 1px solid var(--border); }
+  .v-summary.is-ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 30%, var(--border)); }
+  .v-summary.is-warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); }
+  .v-summary.is-fail { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--border)); }
+  .v-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  .v-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); min-width: 0; }
+  .v-item.is-fail { border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); background: var(--danger-soft); }
+  .v-item.is-warn { border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); background: var(--warn-soft); }
+  .v-chip { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 42px; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .v-chip.is-pass { background: var(--ok-soft); color: var(--ok); }
+  .v-chip.is-warn { background: var(--warn-soft); color: var(--warn); }
+  .v-chip.is-fail { background: var(--danger-soft); color: var(--danger); }
+  .v-chip.is-info { background: var(--surface-2); color: var(--muted); }
+  .v-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .v-title { font-size: .88rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .v-detail { font-size: .8rem; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+  .v-item.is-fail .v-detail { color: var(--danger); }
+  .v-item.is-warn .v-detail { color: var(--warn); }
+  .v-bots-title { font-size: .92rem; margin: 16px 0 6px; }
+  .v-bots-table th, .v-bots-table td { white-space: normal; text-align: left; font-variant-numeric: normal; }
+  .v-bots-table td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; }
+  @media (max-width: 700px) {
+    .preset-grid { grid-template-columns: 1fr; }
+    .bot-grid { grid-template-columns: 1fr; }
+    .v-textareas { grid-template-columns: 1fr; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html#app",
+      "name": "AI Crawler & RSL 1.0 Toolkit",
+      "url": "https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html",
+      "description": "Pick which AI crawlers may visit your site and get a matching robots.txt, RSL 1.0 license.xml, llms.txt and HTML license link at once — or paste existing robots.txt and license.xml files to validate their syntax, RSL vocabulary and conflicts. Free, runs entirely in your browser.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "3-in-1 generator for robots.txt, RSL 1.0 license.xml and llms.txt plus an HTML <link rel=license> snippet",
+        "Three presets: Balanced (search allowed, AI training blocked), Allow All, Block All AI",
+        "Separate toggles for search & referral crawlers and AI training crawlers (Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider)",
+        "RSL 1.0 usage checkboxes (search, ai-index, ai-input, ai-train) and payment option (attribution, free)",
+        "Paste validator for robots.txt and license.xml with RSL namespace/vocabulary checks and conflict detection",
+        "Copy and download outputs entirely in the browser with zero network requests"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Web Tools", "item": "https://ohs575-lab.github.io/tools/en/" },
+        { "@type": "ListItem", "position": 3, "name": "AI Crawler & RSL 1.0 Toolkit", "item": "https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is robots.txt enough to stop AI training?",
+          "acceptedAnswer": { "@type": "Answer", "text": "robots.txt is a voluntary standard crawlers are expected to follow. Disallow: / for training bots and tokens such as Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot and Bytespider sends an opt-out signal. It is not a technical barrier against collectors that ignore it; publishing an RSL 1.0 license.xml adds a machine-readable declaration of your terms." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Google-Extended and Googlebot?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Googlebot is the search crawler that builds the Google Search index and snippets. Google-Extended is not a separate crawler — it is a control token for whether Google may use content for AI training. Blocking Google-Extended does not affect Google Search indexing or rankings. Applebot and Applebot-Extended work the same way." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an RSL 1.0 license.xml legally enforceable?",
+          "acceptedAnswer": { "@type": "Answer", "text": "RSL (Really Simple Licensing) 1.0 is an open standard for declaring content usage terms in a machine-readable form. It gives AI operators a basis for licensing servers, tokens and agreements, but publishing a license is not an automatic technical paywall. Real-world effect depends on copyright law, contracts, terms and whether the other party complies. This is general information, not legal advice." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will llms.txt make AI cite my content correctly?",
+          "acceptedAnswer": { "@type": "Answer", "text": "llms.txt is a Markdown convention proposed at llmstxt.org that quickly tells AI tools the site name, summary, key pages and usage terms. It is not a formal standard or enforcement mechanism, and no model is guaranteed to read it. Pairing it with robots.txt and license.xml — and keeping clear HTML and structured data on the pages themselves — is what makes the biggest practical difference." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can’t I just enter a URL to validate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This site is static and serverless — everything runs in your browser. Because of the browser's same-origin policy (CORS), a static page's script cannot freely read another site's robots.txt or license.xml. That is why you paste the file contents (or press Load sample) instead." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the generated files sent?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. Generation, validation, copying and downloading all happen inside your browser's memory with zero external network requests. Inputs are not stored, so they disappear when you close the page." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">Free Web Tools</span>
+    </a>
+    <nav class="header-nav" aria-label="Tools">
+      <a href="./image-compressor.html">Compress</a>
+      <a href="./merge-pdf.html">Merge PDF</a>
+      <a href="./qr-generator.html">QR Code</a>
+      <a href="./id-photo-resizer.html">ID Photo</a>
+      <a href="./ai-crawler-rsl-generator.html" aria-current="page">AI Crawler</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <span class="lang-current">EN</span>
+      <a href="../ai-crawler-rsl-generator.html" hreflang="ko" title="View this page in Korean">한국어</a>
+    </div>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="Category shortcuts">
+  <div class="fwt-catnav-inner">
+    <a href="./" aria-current="page">🧰 Tools</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="../tests/">🧠 Quizzes</a>
+    <a href="../guides/">📖 Guides</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1>AI Crawler &amp; RSL 1.0 Toolkit — robots.txt, license.xml &amp; llms.txt generator + conflict validator</h1>
+      <p class="lede">Keep search crawlers welcome while opting out of AI training. Pick which crawlers may visit your site and get a matching <strong>robots.txt + RSL 1.0 license.xml + llms.txt + HTML license link</strong> at once. Already have files? Paste them in the validator to check syntax and catch conflicts — such as license.xml prohibiting ai-train while robots.txt still allows Google-Extended.</p>
+      <ul class="badges">
+        <li>Zero server uploads</li>
+        <li>RSL 1.0 vocabulary</li>
+        <li>Free · no sign-up</li>
+      </ul>
+    </section>
+
+    <!-- ===== AdSense slot (top) ============================================================
+      Uncomment after AdSense approval and replace data-ad-slot with your own slot ID.
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7354734812300473" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7354734812300473"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ==================================================================================== -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="card tool-card">
+      <div class="tabbar tk-tabs" role="tablist" aria-label="Tool features">
+        <button type="button" id="tabGenerator" role="tab" aria-selected="true" aria-controls="panel-generator" tabindex="0" data-tool-tab="generator">① 3-in-1 Generator</button>
+        <button type="button" id="tabValidator" role="tab" aria-selected="false" aria-controls="panel-validator" tabindex="-1" data-tool-tab="validator">② Paste Validator</button>
+      </div>
+
+      <!-- ===================== TAB 1: GENERATOR ===================== -->
+      <div class="tab-panel" id="panel-generator" role="tabpanel" aria-labelledby="tabGenerator" style="margin-top:14px">
+        <div class="field">
+          <span class="field-label" id="presetLabel">Choose a preset</span>
+          <div class="preset-grid" id="presetGroup" role="group" aria-labelledby="presetLabel">
+            <button type="button" class="preset-btn" data-preset="balanced" aria-pressed="true">
+              <strong>Balanced (Recommended)</strong>
+              <small>Search &amp; citations allowed · AI training blocked</small>
+            </button>
+            <button type="button" class="preset-btn" data-preset="allowAll" aria-pressed="false">
+              <strong>Allow All</strong>
+              <small>Welcome search and AI training</small>
+            </button>
+            <button type="button" class="preset-btn" data-preset="blockAi" aria-pressed="false">
+              <strong>Block All AI</strong>
+              <small>Block AI crawlers + prohibit ai-all</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="options" style="margin-top:16px">
+          <div class="field">
+            <label for="siteUrl">Site URL</label>
+            <input type="text" id="siteUrl" value="https://example.com" autocomplete="url" spellcheck="false" inputmode="url">
+            <p class="hint">Trailing slashes are trimmed. Used for the License/Sitemap lines and the license.xml URL.</p>
+            <p class="hint warn" id="urlHint" hidden>Could not parse the URL — generated with https://example.com.</p>
+          </div>
+          <div class="field">
+            <label for="siteName">Site name</label>
+            <input type="text" id="siteName" value="Example Site" autocomplete="organization" spellcheck="false">
+            <p class="hint">Used in the llms.txt heading and robots.txt comment.</p>
+          </div>
+          <div class="field span-2">
+            <label for="siteDesc">Short description</label>
+            <input type="text" id="siteDesc" value="Free web tools and practical guides." autocomplete="off">
+            <p class="hint">Becomes the blockquote summary in llms.txt — one or two sentences is plenty.</p>
+          </div>
+          <div class="field span-2">
+            <label for="disallowPaths">Disallow paths (comma-separated)</label>
+            <input type="text" id="disallowPaths" value="/admin/, /private/" autocomplete="off" spellcheck="false">
+            <p class="hint">e.g. /admin/, /private/. Leave empty to generate without extra Disallow lines.</p>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title">Crawler toggles — search &amp; referral vs AI training</h3>
+        <div class="bot-groups">
+          <div class="bot-group">
+            <h4>🔎 Search &amp; Referral Bots</h4>
+            <p class="bot-group-desc">These build search indexes, answer citations and fetch pages on user request. Checked = allowed (Allow), unchecked = disallowed (Disallow).</p>
+            <div class="bot-grid">
+              <label class="bot-check"><input type="checkbox" id="bot-Googlebot" data-kind="search" checked><span class="bot-check-text"><strong>Googlebot</strong><small>Google Search index</small></span><span class="bot-badge is-search">Search</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Bingbot" data-kind="search" checked><span class="bot-check-text"><strong>Bingbot</strong><small>Bing / Copilot search index</small></span><span class="bot-badge is-search">Search</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Applebot" data-kind="search" checked><span class="bot-check-text"><strong>Applebot</strong><small>Apple search (Siri &amp; Spotlight)</small></span><span class="bot-badge is-search">Search</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-OAI-SearchBot" data-kind="search" checked><span class="bot-check-text"><strong>OAI-SearchBot</strong><small>ChatGPT search index</small></span><span class="bot-badge is-search">Search</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-ChatGPT-User" data-kind="search" checked><span class="bot-check-text"><strong>ChatGPT-User</strong><small>ChatGPT user-initiated visits</small></span><span class="bot-badge is-search">Referral</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Claude-SearchBot" data-kind="search" checked><span class="bot-check-text"><strong>Claude-SearchBot</strong><small>Claude search index</small></span><span class="bot-badge is-search">Search</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-PerplexityBot" data-kind="search" checked><span class="bot-check-text"><strong>PerplexityBot</strong><small>Perplexity search &amp; answers</small></span><span class="bot-badge is-search">Search</span></label>
+            </div>
+          </div>
+          <div class="bot-group">
+            <h4>🧠 AI Training Bots</h4>
+            <p class="bot-group-desc">Crawlers and control tokens for model training and datasets. Google-Extended and Applebot-Extended are signals, not crawlers — they do not affect Google Search or Apple search indexing.</p>
+            <div class="bot-grid">
+              <label class="bot-check"><input type="checkbox" id="bot-Google-Extended" data-kind="training"><span class="bot-check-text"><strong>Google-Extended</strong><small>Google AI training token (not Search)</small></span><span class="bot-badge is-train">Training</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Applebot-Extended" data-kind="training"><span class="bot-check-text"><strong>Applebot-Extended</strong><small>Apple AI training token (not search)</small></span><span class="bot-badge is-train">Training</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-GPTBot" data-kind="training"><span class="bot-check-text"><strong>GPTBot</strong><small>OpenAI model training</small></span><span class="bot-badge is-train">Training</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-ClaudeBot" data-kind="training"><span class="bot-check-text"><strong>ClaudeBot</strong><small>Anthropic model training</small></span><span class="bot-badge is-train">Training</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-CCBot" data-kind="training"><span class="bot-check-text"><strong>CCBot</strong><small>Common Crawl dataset</small></span><span class="bot-badge is-train">Training</span></label>
+              <label class="bot-check"><input type="checkbox" id="bot-Bytespider" data-kind="training"><span class="bot-check-text"><strong>Bytespider</strong><small>ByteDance (TikTok) training</small></span><span class="bot-badge is-train">Training</span></label>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title">RSL 1.0 usage terms (license.xml)</h3>
+        <div class="usage-row" role="group" aria-label="RSL usage">
+          <label class="check-row"><input type="checkbox" id="usage-search" checked><span><strong>search</strong> — search index &amp; results</span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-index" checked><span><strong>ai-index</strong> — AI system index</span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-input" checked><span><strong>ai-input</strong> — AI input (RAG, citations)</span></label>
+          <label class="check-row"><input type="checkbox" id="usage-ai-train"><span><strong>ai-train</strong> — model training</span></label>
+        </div>
+        <div class="options" style="margin-top:10px">
+          <div class="field">
+            <label for="paymentSelect">Payment / condition</label>
+            <select id="paymentSelect">
+              <option value="attribution">attribution — visible credit + link to the source</option>
+              <option value="none">none → free (no condition)</option>
+            </select>
+            <p class="hint">attribution requires visible credit and a working link to the source. none is written as payment type="free".</p>
+          </div>
+        </div>
+
+        <h3 class="tk-section-title">Live output — copy or download each file</h3>
+        <div class="out-stack">
+          <div class="out-card">
+            <div class="out-head">
+              <h4>robots.txt</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-robots" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="robots">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="robots">Download</button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outRobots"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>license.xml (RSL 1.0)</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-license" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="license">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="license">Download</button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLicense"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>llms.txt</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-llms" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="llms">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="llms">Download</button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLlms"></code></pre>
+          </div>
+          <div class="out-card">
+            <div class="out-head">
+              <h4>&lt;link rel="license"&gt; HTML</h4>
+              <div class="out-actions">
+                <span class="copy-msg" id="msg-link" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="link">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" data-download="link">Download</button>
+              </div>
+            </div>
+            <pre class="code-out" tabindex="0"><code id="outLink"></code></pre>
+          </div>
+        </div>
+        <div class="note"><strong>How to publish:</strong> upload <code>robots.txt</code>, <code>license.xml</code> and <code>llms.txt</code> to your site root (<code>https://your-domain/</code>) and paste the <code>&lt;link rel="license"&gt;</code> tag into each page's <code>&lt;head&gt;</code>. RSL 1.0 is also discovered through the absolute <code>License:</code> URL in <code>robots.txt</code>.</div>
+      </div>
+
+      <!-- ===================== TAB 2: VALIDATOR ===================== -->
+      <div class="tab-panel" id="panel-validator" role="tabpanel" aria-labelledby="tabValidator" style="margin-top:14px" hidden>
+        <p class="v-help"><strong>Why paste?</strong> This is a static, serverless site, so browser CORS rules block fetching another site's <code>robots.txt</code> or <code>license.xml</code> directly. Paste the file contents below, or press <strong>“Load sample (Free Web Tools)”</strong> to see it work. Validating only one file is fine too.</p>
+        <div class="v-textareas">
+          <div class="field">
+            <label for="robotsInput">robots.txt</label>
+            <textarea id="robotsInput" spellcheck="false" autocomplete="off" placeholder="User-agent: *&#10;Allow: /&#10;License: https://example.com/license.xml&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+          </div>
+          <div class="field">
+            <label for="licenseInput">license.xml</label>
+            <textarea id="licenseInput" spellcheck="false" autocomplete="off" placeholder="&lt;rsl xmlns=&quot;https://rslstandard.org/rsl&quot;&gt;&#10;  &lt;content url=&quot;/&quot;&gt;&#10;    &lt;license&gt;&#10;      &lt;permits type=&quot;usage&quot;&gt;search ai-index ai-input&lt;/permits&gt;&#10;      &lt;prohibits type=&quot;usage&quot;&gt;ai-train&lt;/prohibits&gt;&#10;      &lt;payment type=&quot;attribution&quot;/&gt;&#10;    &lt;/license&gt;&#10;  &lt;/content&gt;&#10;&lt;/rsl&gt;"></textarea>
+          </div>
+        </div>
+        <label class="check-row" style="margin-top:8px"><input type="checkbox" id="wantSearch" checked><span>I want search traffic (Google/Bing) to stay allowed — warn if license.xml does not permit search.</span></label>
+        <div class="v-controls">
+          <button type="button" class="btn btn-primary" id="validateBtn">Validate</button>
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load sample (Free Web Tools)</button>
+          <button type="button" class="btn btn-secondary" id="clearValidatorBtn">Clear</button>
+        </div>
+        <p class="hint" id="validatorEmpty">Paste robots.txt and/or license.xml, or press “Load sample”.</p>
+        <div id="validatorResult" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2>How to use</h2>
+        <ol class="steps">
+          <li>On the generator tab, pick a preset (Balanced, Allow All or Block All AI) or fine-tune each crawler. Search/referral bots and AI training bots are separated so you can see which is which.</li>
+          <li>Enter your site URL, name, description and private paths, then choose the RSL 1.0 usage terms (search, ai-index, ai-input, ai-train) and payment condition (attribution or none).</li>
+          <li>Copy or download the generated robots.txt, license.xml, llms.txt and HTML link snippet and publish them on your site.</li>
+          <li>To audit existing files, paste them into the validator tab and press Validate. It checks XML well-formedness, the RSL namespace and vocabulary, License/Sitemap absolute URLs, a per-bot Allow/Disallow summary, and flags conflicts between the two files.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>The three presets</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Preset</th><th>Search &amp; referral bots</th><th>AI training bots</th><th>license.xml</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Balanced (Recommended)</strong></td><td>All allowed</td><td>All disallowed</td><td><code>permits: search ai-index ai-input</code> · <code>prohibits: ai-train</code></td></tr>
+              <tr><td><strong>Allow All</strong></td><td>All allowed</td><td>All allowed</td><td><code>permits: all</code></td></tr>
+              <tr><td><strong>Block All AI</strong></td><td>Search engines only (AI search bots blocked)</td><td>All disallowed</td><td><code>permits: search</code> · <code>prohibits: ai-all</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">After choosing a preset you can still flip individual crawlers — the selection becomes custom and the output updates instantly.</p>
+      </section>
+
+      <section>
+        <h2>What the validator checks</h2>
+        <ul>
+          <li><strong>license.xml</strong> — XML well-formedness via DOMParser, root <code>&lt;rsl&gt;</code> with required namespace <code>https://rslstandard.org/rsl</code>, <code>&lt;content url="..."&gt;</code>, <code>&lt;license&gt;</code>, usage vocabulary (<code>all</code>, <code>ai-all</code>, <code>ai-train</code>, <code>ai-input</code>, <code>ai-index</code>, <code>search</code>), user vocabulary, payment types and permits/prohibits overlap.</li>
+          <li><strong>robots.txt</strong> — User-agent groups and rules, absolute <code>License:</code> and <code>Sitemap:</code> URLs, and a per-bot Allow/Disallow summary (Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot, Bytespider, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot).</li>
+          <li><strong>Conflict detection</strong> — flags a conflict when license.xml prohibits <code>ai-train</code> (or <code>ai-all</code>) while robots.txt allows <code>Google-Extended</code> or <code>Applebot-Extended</code>, or the reverse. Mismatches for GPTBot, ClaudeBot, CCBot and Bytespider appear as warnings.</li>
+          <li><strong>Search traffic</strong> — when “keep search traffic” is checked, warns if the license permits list omits <code>search</code>, if search is prohibited, or if Googlebot, Bingbot or Applebot is blocked in robots.txt.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>When it helps</h2>
+        <ul>
+          <li>Keeping search traffic while opting out of AI model training</li>
+          <li>Adding RSL 1.0 <code>license.xml</code> and a <code>License:</code> directive for the first time</li>
+          <li>Auditing an existing robots.txt for conflicts with your license policy</li>
+          <li>Deciding whether AI search citations (ChatGPT, Claude, Perplexity) should stay allowed</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently asked questions</h2>
+        <details>
+          <summary>Is robots.txt enough to stop AI training?</summary>
+          <p>robots.txt is a voluntary standard crawlers are expected to follow. Disallow: / for training bots and tokens such as Google-Extended, Applebot-Extended, GPTBot, ClaudeBot, CCBot and Bytespider sends an opt-out signal. It is not a technical barrier against collectors that ignore it; publishing an RSL 1.0 license.xml adds a machine-readable declaration of your terms.</p>
+        </details>
+        <details>
+          <summary>What is the difference between Google-Extended and Googlebot?</summary>
+          <p>Googlebot is the search crawler that builds the Google Search index and snippets. Google-Extended is not a separate crawler — it is a control token for whether Google may use content for AI training. Blocking Google-Extended does not affect Google Search indexing or rankings. Applebot and Applebot-Extended work the same way.</p>
+        </details>
+        <details>
+          <summary>Is an RSL 1.0 license.xml legally enforceable?</summary>
+          <p>RSL (Really Simple Licensing) 1.0 is an open standard for declaring content usage terms in a machine-readable form. It gives AI operators a basis for licensing servers, tokens and agreements, but publishing a license is not an automatic technical paywall. Real-world effect depends on copyright law, contracts, terms and whether the other party complies. This is general information, not legal advice.</p>
+        </details>
+        <details>
+          <summary>Will llms.txt make AI cite my content correctly?</summary>
+          <p>llms.txt is a Markdown convention proposed at llmstxt.org that quickly tells AI tools the site name, summary, key pages and usage terms. It is not a formal standard or enforcement mechanism, and no model is guaranteed to read it. Pairing it with robots.txt and license.xml — and keeping clear HTML and structured data on the pages themselves — is what makes the biggest practical difference.</p>
+        </details>
+        <details>
+          <summary>Why can’t I just enter a URL to validate?</summary>
+          <p>This site is static and serverless — everything runs in your browser. Because of the browser's same-origin policy (CORS), a static page's script cannot freely read another site's robots.txt or license.xml. That is why you paste the file contents (or press “Load sample”) instead.</p>
+        </details>
+        <details>
+          <summary>Where are the generated files sent?</summary>
+          <p>Nowhere. Generation, validation, copying and downloading all happen inside your browser's memory with zero external network requests. Inputs are not stored, so they disappear when you close the page.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Read more</h2>
+        <div class="related">
+          <a href="./rsl-robots-guide.html"><strong>AI Crawler &amp; RSL 1.0 Guide</strong><span>Search vs training bots, license.xml &amp; llms.txt limits</span></a>
+          <a href="../ai-crawler-rsl-generator.html" hreflang="ko"><strong>한국어 도구 페이지</strong><span>Korean version of this toolkit</span></a>
+          <a href="./"><strong>All English tools</strong><span>Image, PDF, QR &amp; ID photo tools</span></a>
+          <a href="../guides/ai-crawler-robots-rsl-guide.html" hreflang="ko"><strong>한국어 가이드</strong><span>AI crawler control guide (Korean)</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>All generation and validation happen in your browser only.</span>
+    <div class="footer-links"><a href="./">All tools</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a><a href="../ai-crawler-rsl-generator.html" hreflang="ko">한국어</a></div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=4" defer></script>
+<script src="../assets/ai-crawler-rsl-generator.js?v=1" defer></script>
+<script src="../assets/hub-ux.js?v=5" defer></script>
+</body>
+</html>
