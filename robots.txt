@@ -1,3 +1,6 @@
+# RSL 1.0 license: search, AI indexing and AI input allowed with attribution; AI training prohibited.
+License: https://ohs575-lab.github.io/license.xml
+
 # Free Web Tools — all pages are public. Search engines and AI search crawlers are welcome.
 User-agent: *
 Allow: /
