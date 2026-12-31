@@ -32,7 +32,17 @@
       reset: '말랑이를 처음 모양으로 되돌렸어요',
       faceOff: '얼굴을 숨겼어요',
       faceOn: '얼굴을 보여줘요',
-      photoModeNote: '사진 모드에서는 얼굴이 자동으로 숨겨져요'
+      photoModeNote: '사진 모드에서는 얼굴이 자동으로 숨겨져요',
+      uploadFirst: '사진을 먼저 올려 주세요',
+      fullPhotoOn: '원본 비율 그대로 전체 모드로 열었어요',
+      hintArea: '사진 위를 드래그해서 말랑하게 만들 부분을 그려 보세요',
+      areaOn: '영역 잡기 — 사진 위를 드래그해 보세요',
+      areaOff: '영역 잡기를 끝냈어요',
+      areaSaved: '영역을 지정했어요 — 이 안에서만 말랑하게 움직여요',
+      areaTooSmall: '조금 더 크게 드래그해서 영역을 그려 주세요',
+      areaCleared: '영역을 지웠어요',
+      areaWhole: '사진 전체가 말랑해졌어요',
+      sensSet: '감도를 '
     },
     en: {
       soundOn: '🔊 Sound on',
@@ -55,7 +65,17 @@
       reset: 'Squishy reset to its rest shape',
       faceOff: 'Face hidden',
       faceOn: 'Face shown',
-      photoModeNote: 'The face hides automatically in photo mode'
+      photoModeNote: 'The face hides automatically in photo mode',
+      uploadFirst: 'Upload a photo first',
+      fullPhotoOn: 'Opened in Full Photo mode — original aspect ratio',
+      hintArea: 'Drag on the photo to draw the area you want to squish',
+      areaOn: 'Select Area — drag on the photo',
+      areaOff: 'Area selection finished',
+      areaSaved: 'Area set — only this part squishes now',
+      areaTooSmall: 'Drag a little wider to draw an area',
+      areaCleared: 'Area cleared',
+      areaWhole: 'The whole photo is squishy again',
+      sensSet: 'Sensitivity '
     }
   };
   var T = STR[LANG];
@@ -86,6 +106,14 @@
   var stickerClear = $('stickerClear');
   var resetBtn = $('resetBtn');
   var saveBtn = $('saveBtn');
+  var areaSelectBtn = $('areaSelectBtn');
+  var areaWholeBtn = $('areaWholeBtn');
+  var areaClearBtn = $('areaClearBtn');
+  var featherRange = $('featherRange');
+  var featherOut = $('featherOut');
+  var guideToggle = $('guideToggle');
+  var sensRange = $('sensRange');
+  var sensOut = $('sensOut');
 
   var toastTimer = null;
   function toast(msg) {
@@ -98,7 +126,11 @@
 
   function vibrate(pattern) {
     try {
-      if (navigator.vibrate) navigator.vibrate(pattern);
+      if (!navigator.vibrate) return;
+      var k = clamp(0.55 + 0.45 * state.sensitivity, 0.5, 1.7);
+      if (typeof pattern === 'number') pattern = Math.max(1, Math.round(pattern * k));
+      else if (pattern && pattern.length) pattern = pattern.map(function (p) { return Math.max(1, Math.round(p * k)); });
+      navigator.vibrate(pattern);
     } catch (e) { /* ignore */ }
   }
 
@@ -116,8 +148,16 @@
     mode: 'press',          // press | rub | stretch
     material: 'jelly',      // foam | jelly | mochi | crunch
     preset: 'mochi',        // mochi | jelly | cloud | crunch
-    shape: 'mochi',         // mochi | jelly | cushion | heart
+    shape: 'mochi',         // full (원본 전체) | mochi | jelly | cushion | heart
+    lastShape: 'mochi',     // last non-full shape, restored when leaving photo
     faceOn: true,
+    sensitivity: 1.0,       // 0.4 ~ 2.2
+    region: null,           // { shape:'ellipse'|'rect', rcx, rcy, rrx, rry } normalized to mesh half extents
+    regionShape: 'ellipse', // ellipse | rect
+    feather: 0.35,          // 0 ~ 1 (edge softness)
+    areaMode: false,        // drawing a region
+    showGuide: true,        // draw dashed region outline at rest
+    draftRegion: null,      // region being dragged
     soundOn: true,
     sticker: '',
     hasPhoto: false,
@@ -137,37 +177,110 @@
 
   /* ---------------- 캔버스 · 메시 ---------------- */
   var N = 20, VN = (N + 1) * (N + 1);
-  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, half = 0, cell = 0;
-  var rx, ry, px, py, vx, vy, accX, accY;
+  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0;
+  var halfW = 0, halfH = 0, cellX = 0, cellY = 0;   // mesh rest rectangle (keeps photo aspect in Full Photo mode)
+  var rx = new Float32Array(VN), ry = new Float32Array(VN);
+  var px = new Float32Array(VN), py = new Float32Array(VN);
+  var vx = new Float32Array(VN), vy = new Float32Array(VN);
+  var accX = new Float32Array(VN), accY = new Float32Array(VN);
+  var prevPx = new Float32Array(VN), prevPy = new Float32Array(VN);
+  var vmask = new Float32Array(VN);                // region mask weight per vertex (1 inside → 0 outside)
   var edgeA, edgeB, edgeL, edgeK;
   var bgCanvas = document.createElement('canvas');
 
+  // 메시가 놓일 직사각형: 원본 전체 모드에서는 사진 비율 그대로, 프리셋은 정사각형
+  function computeLayout() {
+    var isFull = state.shape === 'full' && state.hasPhoto && state.photoCanvas;
+    if (isFull) {
+      var iw = state.photoCanvas.width || 1, ih = state.photoCanvas.height || 1;
+      var availW = W * 0.90, availH = H * 0.72;
+      var sc = Math.min(availW / iw, availH / ih);
+      halfW = Math.max(24, iw * sc / 2);
+      halfH = Math.max(24, ih * sc / 2);
+    } else {
+      var r0 = Math.min(W, H) * 0.325;
+      halfW = halfH = r0 / 0.72;
+    }
+    R = Math.min(halfW, halfH) * 0.72;
+    cellX = (2 * halfW) / N;
+    cellY = (2 * halfH) / N;
+  }
+
+  /* ---------------- 영역(마스크) 계산 ---------------- */
+  function regionBand(reg) {
+    return Math.max(0.006, state.feather * Math.min(reg.rrx, reg.rry));
+  }
+  // 정규화 좌표(-1..1)에서 영역 경계까지의 안쪽 거리 (경계에서 0, 안쪽일수록 큼)
+  function regionEdgeDistNorm(nx, ny, reg) {
+    var ax = Math.abs(nx - reg.rcx), ay = Math.abs(ny - reg.rcy);
+    if (reg.shape === 'rect') {
+      var cr = Math.min(reg.rrx, reg.rry) * 0.42;
+      var qx = ax - (reg.rrx - cr), qy = ay - (reg.rry - cr);
+      var ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+      var sd = Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0) - cr;
+      return -sd;
+    }
+    var ex = (nx - reg.rcx) / Math.max(0.0001, reg.rrx);
+    var ey = (ny - reg.rcy) / Math.max(0.0001, reg.rry);
+    var d = Math.sqrt(ex * ex + ey * ey);
+    return (1 - d) * Math.min(reg.rrx, reg.rry);
+  }
+  function regionWeightNorm(nx, ny) {
+    var reg = state.region;
+    if (!reg) return 1;
+    var e = regionEdgeDistNorm(nx, ny, reg);
+    if (e <= 0) return 0;
+    var b = regionBand(reg);
+    if (e >= b) return 1;
+    var t = e / b;
+    return t * t * (3 - 2 * t);
+  }
+  function regionWeightAtCanvas(x, y) {
+    if (!state.region || !halfW || !halfH) return 1;
+    return regionWeightNorm((x - cx) / halfW, (y - cy) / halfH);
+  }
+  function computeRegionMask() {
+    if (!state.region) { for (var m = 0; m < VN; m++) vmask[m] = 1; return; }
+    for (var i = 0; i < VN; i++) {
+      vmask[i] = regionWeightNorm((rx[i] - cx) / halfW, (ry[i] - cy) / halfH);
+    }
+  }
+  function regionCanvasPath(g, reg) {
+    var x = cx + reg.rcx * halfW, y = cy + reg.rcy * halfH;
+    var w = reg.rrx * halfW * 2, h = reg.rry * halfH * 2;
+    if (reg.shape === 'rect') {
+      roundRectPath(g, x - w / 2, y - h / 2, w, h, Math.min(w, h) * 0.28);
+    } else {
+      g.beginPath();
+      g.ellipse(x, y, Math.max(1, w / 2), Math.max(1, h / 2), 0, 0, 6.2832);
+    }
+  }
+
   function buildMesh() {
-    rx = new Float32Array(VN); ry = new Float32Array(VN);
-    px = new Float32Array(VN); py = new Float32Array(VN);
-    vx = new Float32Array(VN); vy = new Float32Array(VN);
-    accX = new Float32Array(VN); accY = new Float32Array(VN);
     for (var j = 0; j <= N; j++) {
       for (var i = 0; i <= N; i++) {
         var k = j * (N + 1) + i;
-        rx[k] = cx + (-half + i * cell);
-        ry[k] = cy + (-half + j * cell);
+        rx[k] = cx + (-halfW + i * cellX);
+        ry[k] = cy + (-halfH + j * cellY);
         px[k] = rx[k]; py[k] = ry[k];
+        vx[k] = 0; vy[k] = 0;
       }
     }
     var a = [], b = [], l = [], kd = [];
     function add(a1, b1, len, kind) { a.push(a1); b.push(b1); l.push(len); kd.push(kind); }
+    var diagL = Math.sqrt(cellX * cellX + cellY * cellY);
     for (var jj = 0; jj < N; jj++) {
       for (var ii = 0; ii < N; ii++) {
         var k0 = jj * (N + 1) + ii;
-        if (ii < N) add(k0, k0 + 1, cell, 0);
-        if (jj < N) add(k0, k0 + N + 1, cell, 0);
-        if (ii < N && jj < N) add(k0, k0 + N + 2, cell * Math.SQRT2, 1);
-        if (ii > 0 && jj < N) add(k0, k0 + N, cell * Math.SQRT2, 1);
+        if (ii < N) add(k0, k0 + 1, cellX, 0);
+        if (jj < N) add(k0, k0 + N + 1, cellY, 0);
+        if (ii < N && jj < N) add(k0, k0 + N + 2, diagL, 1);
+        if (ii > 0 && jj < N) add(k0, k0 + N, diagL, 1);
       }
     }
     edgeA = new Int32Array(a); edgeB = new Int32Array(b);
     edgeL = new Float32Array(l); edgeK = new Uint8Array(kd);
+    computeRegionMask();
   }
 
   function resizeCanvas() {
@@ -181,12 +294,20 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W / 2; cy = H / 2;
-    R = Math.min(W, H) * 0.325;      // visual shape radius (px)
-    half = R / 0.72;                 // mesh half-size (px)
-    cell = (2 * half) / N;
+    computeLayout();
     buildMesh();
     buildBackground();
     state.ready = true;
+    rebuildTexture();
+    dirty = true;
+  }
+
+  // 같은 캔버스 크기에서 모양/사진이 바뀌어 메시 배치만 다시 잡을 때
+  function relayout() {
+    if (!state.ready || !W || !H) return;
+    computeLayout();
+    buildMesh();
+    resetMeshState();
     rebuildTexture();
     dirty = true;
   }
@@ -260,7 +381,11 @@
   function shapePath(g, shape) {
     var c = 256;
     g.beginPath();
-    if (shape === 'jelly') {
+    if (shape === 'full') {
+      // 원본 전체 — 512×512 텍스처 꽉 채움 (메시 직사각형이 사진 비율을 담당)
+      g.rect(0, 0, 512, 512);
+      g.closePath();
+    } else if (shape === 'jelly') {
       // 둥근 사각형 (스퀴시 젤리 큐브)
       var x = c - 178, y = c - 170, w = 356, h = 340, r = 96;
       g.moveTo(x + r, y);
@@ -502,6 +627,10 @@
   function photoFit() {
     var pc = state.photoCanvas;
     var iw = pc.width, ih = pc.height;
+    if (state.shape === 'full') {
+      // 텍스처(정사각) → 메시 직사각형이 사진 비율이므로, 텍스처에는 정사각으로 꽉 채워 그려 비율이 보존됨
+      return { dw: 512 * state.zoom, dh: 512 * state.zoom, iw: iw, ih: ih };
+    }
     var base = Math.max(512 / iw, 512 / ih) * state.zoom;
     return { dw: iw * base, dh: ih * base, iw: iw, ih: ih };
   }
@@ -524,22 +653,26 @@
     var dx = (512 - f.dw) / 2 + state.panX;
     var dy = (512 - f.dh) / 2 + state.panY;
     g.save();
-    shapePath(g, state.shape);
-    g.clip();
+    if (state.shape !== 'full') {
+      shapePath(g, state.shape);
+      g.clip();
+    }
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
     g.drawImage(pc, dx, dy, f.dw, f.dh);
-    // 은은한 광택 + 가장자리 음영으로 입체감
-    var rg = g.createRadialGradient(198, 176, 20, 256, 256, 252);
-    rg.addColorStop(0, 'rgba(255,255,255,0.26)');
-    rg.addColorStop(0.42, 'rgba(255,255,255,0)');
-    rg.addColorStop(0.8, 'rgba(20,10,40,0.04)');
-    rg.addColorStop(1, 'rgba(20,10,40,0.34)');
-    g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
-    g.save();
-    g.translate(196, 168); g.rotate(-0.5);
-    andGloss(g);
-    g.restore();
+    if (state.shape !== 'full') {
+      // 은은한 광택 + 가장자리 음영으로 입체감
+      var rg = g.createRadialGradient(198, 176, 20, 256, 256, 252);
+      rg.addColorStop(0, 'rgba(255,255,255,0.26)');
+      rg.addColorStop(0.42, 'rgba(255,255,255,0)');
+      rg.addColorStop(0.8, 'rgba(20,10,40,0.04)');
+      rg.addColorStop(1, 'rgba(20,10,40,0.34)');
+      g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
+      g.save();
+      g.translate(196, 168); g.rotate(-0.5);
+      andGloss(g);
+      g.restore();
+    }
     g.restore();
   }
 
@@ -569,6 +702,13 @@
     state.hasPhoto = false;
     state.zoom = 1; state.panX = 0; state.panY = 0;
     state.panMode = false;
+    state.areaMode = false;
+    state.region = null;
+    state.draftRegion = null;
+    var wasFull = state.shape === 'full';
+    state.shape = state.lastShape || 'mochi';
+    syncShapeUI();
+    syncAreaUI();
     if (zoomRange) zoomRange.value = '100';
     if (zoomOut) zoomOut.textContent = '100%';
     if (panToggle) { panToggle.classList.remove('is-on'); panToggle.setAttribute('aria-pressed', 'false'); }
@@ -577,7 +717,8 @@
     if (faceToggle) faceToggle.disabled = false;
     if (photoInput) photoInput.value = '';
     canvas.classList.remove('is-rub');
-    rebuildTexture();
+    if (wasFull && state.ready) relayout();
+    else { computeRegionMask(); rebuildTexture(); }
     if (!silent) toast(T.photoCleared);
   }
 
@@ -613,9 +754,17 @@
         state.hasPhoto = true;
         state.zoom = 1; state.panX = 0; state.panY = 0;
         state.panMode = false;
+        state.areaMode = false;
+        state.region = null;
+        state.draftRegion = null;
         state.photoLoads++;
         state.sticker = state.sticker || '';
         resetMeshState();
+        // 사진을 올리면 자동으로 '원본 전체' 모드 (원본 비율 그대로 꽉 채움)
+        state.shape = 'full';
+        syncShapeUI();
+        syncAreaUI();
+        if (state.ready) relayout();
 
         if (photoOpts) photoOpts.hidden = false;
         if (clearPhotoBtn) clearPhotoBtn.hidden = false;
@@ -624,8 +773,9 @@
         if (panToggle) { panToggle.classList.remove('is-on'); panToggle.setAttribute('aria-pressed', 'false'); }
         if (faceToggle) faceToggle.disabled = false;
         canvas.classList.remove('is-rub');
+        if (modeHint) modeHint.textContent = T.hintPress;
         rebuildTexture();
-        toast(T.photoLoaded);
+        toast(T.fullPhotoOn);
       } catch (err) {
         revokePhotoURL();
         toast(T.errDecode);
@@ -647,6 +797,7 @@
     active: false, id: null, x: 0, y: 0, prevX: 0, prevY: 0,
     downX: 0, downY: 0, downT: 0, moved: 0, kind: 'press'
   };
+  var areaDrag = { active: false, nx0: 0, ny0: 0, nx1: 0, ny1: 0 };
   var hover = { active: false, x: 0, y: 0 };
   var press = { active: false, x: 0, y: 0, depth: 0, hold: 0, crackleT: 0, sparkleT: 0, cap: 1 };
   var grab = { active: false, Gx: 0, Gy: 0, dx: 0, dy: 0, tension: 0, ux: 0, uy: 0 };
@@ -673,14 +824,35 @@
     canvas.classList.toggle('is-pressing', pointer.active && pointer.kind === 'press');
     canvas.classList.toggle('is-stretch', pointer.active && pointer.kind === 'stretch');
     canvas.classList.toggle('is-rub', !pointer.active && (state.mode === 'rub' || state.panMode));
+    canvas.classList.toggle('is-area', !!state.areaMode);
+  }
+
+  // 누른 자리가 영역 밖이면 아무 일도 일어나지 않도록
+  function pointerWeight(x, y) {
+    if (!state.region) return 1;
+    return regionWeightAtCanvas(x, y);
+  }
+
+  // 가장자리 잡기 판정 — 원본 전체 모드에서는 직사각형 가장자리, 프리셋은 원형
+  function isEdgePoint(x, y) {
+    if (state.shape === 'full') {
+      return Math.abs(x - cx) > halfW * 0.90 || Math.abs(y - cy) > halfH * 0.90;
+    }
+    var dx = x - cx, dy = y - cy;
+    return Math.sqrt(dx * dx + dy * dy) > R * 0.80;
   }
 
   /* ---------------- 잡기(스트레치) 시작/업데이트 ---------------- */
   function startStretch(x, y) {
-    var vx0 = x - cx, vy0 = y - cy;
-    var d = Math.sqrt(vx0 * vx0 + vy0 * vy0);
-    var maxG = R * 0.9;
-    if (d > maxG) { x = cx + (vx0 / d) * maxG; y = cy + (vy0 / d) * maxG; }
+    if (state.shape === 'full') {
+      x = clamp(x, cx - halfW * 0.97, cx + halfW * 0.97);
+      y = clamp(y, cy - halfH * 0.97, cy + halfH * 0.97);
+    } else {
+      var vx0 = x - cx, vy0 = y - cy;
+      var d = Math.sqrt(vx0 * vx0 + vy0 * vy0);
+      var maxG = R * 0.9;
+      if (d > maxG) { x = cx + (vx0 / d) * maxG; y = cy + (vy0 / d) * maxG; }
+    }
     grab.active = true;
     grab.Gx = x; grab.Gy = y;
     grab.dx = 0; grab.dy = 0; grab.tension = 0;
@@ -694,8 +866,12 @@
     var dx = x - grab.Gx, dy = y - grab.Gy;
     var m = Math.sqrt(dx * dx + dy * dy);
     var mat = MAT[state.material];
-    var maxS = R * mat.maxStretch;
+    var minHalf = Math.min(halfW, halfH);
+    // 감도(感度)가 클수록 더 멀리, 더 힘있게 늘어남 — 메시가 찢어지지 않게 상한 유지
+    var maxS = Math.min(R * mat.maxStretch * state.sensitivity, minHalf * 1.45);
+    maxS = Math.max(maxS, R * 0.2);
     var eff = maxS * (1 - Math.exp(-m / maxS));
+    eff = Math.min(eff, minHalf * 1.55);
     if (m > 0.001) {
       grab.ux = dx / m; grab.uy = dy / m;
       grab.dx = grab.ux * eff; grab.dy = grab.uy * eff;
@@ -749,8 +925,10 @@
     if (dist < 0.4) return;
     var ux = dx / dist, uy = dy / dist;
     var mx = (ax0 + ax1) / 2, my = (ay0 + ay1) / 2;
+    var pw = pointerWeight(mx, my);
+    if (pw <= 0.02) return;
     var mat = MAT[state.material];
-    var J = Math.min(140, dist * 12) * mat.rub;   // velocity impulse (px/s)
+    var J = Math.min(140, dist * 12) * mat.rub * state.sensitivity * pw;   // velocity impulse (px/s)
     var Rt = R * 0.36;
     var invR = 1 / (Rt * Rt);
     var i, ddx, ddy, d2, f, d;
@@ -758,12 +936,13 @@
       ddx = rx[i] - mx; ddy = ry[i] - my;
       d2 = ddx * ddx + ddy * ddy;
       if (d2 > Rt * Rt * 4.2) continue;
-      f = Math.exp(-d2 * invR * 1.35);
+      f = Math.exp(-d2 * invR * 1.35) * vmask[i];
+      if (f <= 0.0005) continue;
       d = Math.sqrt(d2) || 1;
       vx[i] += ux * J * f + (ddx / d) * J * 0.28 * f;
       vy[i] += uy * J * f + (ddy / d) * J * 0.28 * f;
     }
-    var str = Math.min(1, J / 150 + 0.2);
+    var str = Math.min(1, (J / 150 + 0.2) * Math.min(1.3, 0.6 + 0.4 * state.sensitivity));
     trails.push({ x: mx, y: my, age: 0, str: str });
     if (trails.length > 18) trails.shift();
     ripples.push({ x: mx, y: my, age: 0, str: str, ux: ux, uy: uy });
@@ -798,19 +977,22 @@
 
   /* ---------------- 물리 스텝 ---------------- */
   function applyInteractionForces() {
-    var i, dx, dy, d2, d, f;
+    var i, dx, dy, d2, d, f, mw;
     if (press.active) {
       var m = MAT[state.material];
       var w2 = m.omega * m.omega;
-      var A = R * m.pressDepth * press.depth;
+      var pwt = pointerWeight(press.x, press.y);
+      var A = R * m.pressDepth * press.depth * state.sensitivity * pwt;
       var Rp = R * 0.58;
       var Rp2 = Rp * Rp;
-      if (press.depth > 0.004) {
+      if (press.depth > 0.004 && A > 0.01) {
         for (i = 0; i < VN; i++) {
+          mw = vmask[i];
+          if (mw <= 0.0005) continue;
           dx = rx[i] - press.x; dy = ry[i] - press.y;
           d2 = dx * dx + dy * dy;
           if (d2 > Rp2 * 4.6 || d2 < 0.0001) continue;
-          f = Math.exp(-d2 / Rp2);
+          f = Math.exp(-d2 / Rp2) * mw;
           d = Math.sqrt(d2);
           accX[i] += (dx / d) * A * w2 * f;
           accY[i] += (dy / d) * A * w2 * f;
@@ -826,10 +1008,12 @@
       var mm = MAT[state.material];
       var k = Rt * 0.04 * s * mm.omega * mm.omega;
       for (i = 0; i < VN; i++) {
+        mw = vmask[i];
+        if (mw <= 0.0005) continue;
         dx = rx[i] - tr.x; dy = ry[i] - tr.y;
         d2 = dx * dx + dy * dy;
         if (d2 > Rt2 * 4.5 || d2 < 0.0001) continue;
-        f = Math.exp(-d2 / Rt2);
+        f = Math.exp(-d2 / Rt2) * mw;
         d = Math.sqrt(d2);
         accX[i] += (dx / d) * k * f;
         accY[i] += (dy / d) * k * f;
@@ -839,13 +1023,15 @@
     if (grab.active) {
       var gx = grab.Gx, gy = grab.Gy;
       var Rg = R * 0.74, invRg2 = 1 / (Rg * Rg);
-      var kg = 484; // 22 rad/s
+      var kg = 484 * (0.55 + 0.45 * state.sensitivity);
       var mat = MAT[state.material];
       var sg = mat.stretch;
       for (i = 0; i < VN; i++) {
+        mw = vmask[i];
+        if (mw <= 0.0005) continue;
         dx = rx[i] - gx; dy = ry[i] - gy;
         d2 = dx * dx + dy * dy;
-        f = Math.exp(-d2 * invRg2);
+        f = Math.exp(-d2 * invRg2) * mw;
         if (f < 0.004) continue;
         var tx = rx[i] + grab.dx * f * sg;
         var ty = ry[i] + grab.dy * f * sg;
@@ -855,10 +1041,26 @@
     }
   }
 
+  // 어떤 삼각형이든 뒤집히면(찢어짐·메시 폭주) 감지
+  function meshInverted() {
+    for (var j = 0; j < N; j++) {
+      var row = j * (N + 1), row2 = row + (N + 1);
+      for (var i = 0; i < N; i++) {
+        var k00 = row + i, k10 = k00 + 1, k01 = row2 + i, k11 = k01 + 1;
+        var c1 = (px[k10] - px[k00]) * (py[k01] - py[k00]) - (py[k10] - py[k00]) * (px[k01] - px[k00]);
+        if (c1 <= 0.0001) return true;
+        var c2 = (px[k11] - px[k10]) * (py[k01] - py[k10]) - (py[k11] - py[k10]) * (px[k01] - px[k10]);
+        if (c2 <= 0.0001) return true;
+      }
+    }
+    return false;
+  }
+
   function stepPhysics(dt) {
     var m = MAT[state.material];
     var w2 = m.omega * m.omega;
     var i, e, a, b, dx, dy, d, k, diff, fx, fy;
+    prevPx.set(px); prevPy.set(py);
     accX.fill(0); accY.fill(0);
 
     // 이웃 스프링
@@ -874,10 +1076,11 @@
       accX[b] -= fx; accY[b] -= fy;
     }
 
-    // 기준 자리(rest) 앵커 — 당기는 중엔 반대편을 더 단단히
+    // 기준 자리(rest) 앵커 — 당기는 중엔 반대편을 더 단단히, 영역 밖은 더욱 단단히
     var grabbing = grab.active && grab.tension > 0.005;
     for (i = 0; i < VN; i++) {
-      var mul = 1;
+      var w = vmask[i];
+      var mul = 1 + (1 - w) * 48;
       if (grabbing) {
         var along = (rx[i] - grab.Gx) * grab.ux + (ry[i] - grab.Gy) * grab.uy;
         if (along < 0) mul += Math.min(1.2, -along / (R * 1.35)) * 1.75 * Math.min(1, grab.tension * 1.6);
@@ -895,6 +1098,29 @@
       vy[i] = (vy[i] + accY[i] * dt) * df;
       px[i] += vx[i] * dt;
       py[i] += vy[i] * dt;
+    }
+
+    // 영역 밖 꼭 고정 + 변위·속도 안전 상한 (감도 2.2×에서도 메시가 폭주하지 않도록)
+    var maxDisp = Math.min(halfW, halfH) * 0.62;
+    var maxDisp2 = maxDisp * maxDisp;
+    for (i = 0; i < VN; i++) {
+      if (!(vmask[i] > 0.0005)) { px[i] = rx[i]; py[i] = ry[i]; vx[i] = 0; vy[i] = 0; continue; }
+      var ddx = px[i] - rx[i], ddy = py[i] - ry[i];
+      var dd2 = ddx * ddx + ddy * ddy;
+      if (dd2 > maxDisp2) {
+        var kk = maxDisp / Math.sqrt(dd2);
+        px[i] = rx[i] + ddx * kk; py[i] = ry[i] + ddy * kk;
+        vx[i] *= 0.4; vy[i] *= 0.4;
+      }
+      var vv2 = vx[i] * vx[i] + vy[i] * vy[i];
+      if (vv2 > 1000000) { var kv = 1000 / Math.sqrt(vv2); vx[i] *= kv; vy[i] *= kv; }
+      if (!isFinite(px[i]) || !isFinite(py[i])) { px[i] = rx[i]; py[i] = ry[i]; vx[i] = 0; vy[i] = 0; }
+    }
+
+    // 메시가 뒤집히면(찢어짐) 직전 단계로 되돌림
+    if (meshInverted()) {
+      px.set(prevPx); py.set(prevPy);
+      for (i = 0; i < VN; i++) { vx[i] *= 0.15; vy[i] *= 0.15; }
     }
   }
 
@@ -921,8 +1147,8 @@
 
   /* ---------------- 메시 좌표 매핑 ---------------- */
   function mapRest(ox, oy) {
-    var fx = clamp((ox + half) / cell, 0, N - 0.0001);
-    var fy = clamp((oy + half) / cell, 0, N - 0.0001);
+    var fx = clamp((ox + halfW) / cellX, 0, N - 0.0001);
+    var fy = clamp((oy + halfH) / cellY, 0, N - 0.0001);
     var i0 = Math.floor(fx), j0 = Math.floor(fy);
     var tx = fx - i0, ty = fy - j0;
     var k00 = j0 * (N + 1) + i0;
@@ -981,18 +1207,20 @@
   }
 
   function drawShadow() {
-    var c = mapRest(0, 0);
+    var isFull = state.shape === 'full';
+    var c = state.region ? { x: cx, y: cy } : mapRest(0, 0);
     var offX = (c.x - cx) * 0.55;
-    var sx = cx + offX, sy = cy + R * 1.06;
+    var sx = cx + offX, sy = cy + (isFull ? halfH * 1.07 : R * 1.06);
+    var rad = isFull ? halfW * 1.05 : R * 1.22;
     ctx.save();
     ctx.translate(sx, sy);
-    ctx.scale(1, 0.30);
-    var g = ctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 1.22);
+    ctx.scale(1, isFull ? Math.max(0.08, (halfH * 0.44) / rad) : 0.30);
+    var g = ctx.createRadialGradient(0, 0, rad * 0.2, 0, 0, rad);
     g.addColorStop(0, 'rgba(60,40,90,0.30)');
     g.addColorStop(0.55, 'rgba(60,40,90,0.14)');
     g.addColorStop(1, 'rgba(60,40,90,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, R * 1.22, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, 6.2832); ctx.fill();
     ctx.restore();
   }
 
@@ -1194,8 +1422,11 @@
   }
 
   function drawHalo() {
-    if (pointer.active && pointer.kind !== 'pan') {
+    var pw = pointer.active ? pointerWeight(pointer.x, pointer.y) : 0;
+    if (pointer.active && pointer.kind !== 'pan' && pointer.kind !== 'area' && pointer.kind !== 'none' && pw > 0.02) {
       var x = pointer.x, y = pointer.y;
+      ctx.save();
+      if (state.region) { regionCanvasPath(ctx, state.region); ctx.clip(); }
       if (pointer.kind === 'press' && press.active) {
         var d = press.depth;
         var rr = R * 0.26 * (1 - 0.16 * d);
@@ -1261,8 +1492,9 @@
           ctx.restore();
         }
       }
+      ctx.restore();
     }
-    if (!pointer.active && hover.active) {
+    if (!pointer.active && hover.active && pointerWeight(hover.x, hover.y) > 0.02) {
       ctx.beginPath(); ctx.arc(hover.x, hover.y, R * 0.19, 0, 6.2832);
       ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1279,19 +1511,69 @@
     ctx.restore();
   }
 
-  function render() {
+  function guideVisible() {
+    if (state.draftRegion) return true;
+    if (!state.region) return false;
+    if (state.areaMode) return true;
+    return state.showGuide && !pointer.active && !press.active && !grab.active;
+  }
+
+  function drawRegionGuide(withFill) {
+    var reg = state.draftRegion || state.region;
+    if (!reg) return;
+    var minR = Math.min(reg.rrx, reg.rry);
+    var band = regionBand(reg);
+    ctx.save();
+    regionCanvasPath(ctx, reg);
+    if (withFill) { ctx.fillStyle = 'rgba(139,92,246,0.10)'; ctx.fill(); }
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(139,92,246,0.9)';
+    ctx.shadowBlur = 14;
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+    ctx.lineWidth = 3.6;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.setLineDash([9, 6]);
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#7c3aed';
+    ctx.stroke();
+    // 안쪽 부드러운 경계선
+    if (state.feather > 0.04 && minR > band * 1.15) {
+      var inner = { shape: reg.shape, rcx: reg.rcx, rcy: reg.rcy, rrx: reg.rrx - band, rry: reg.rry - band };
+      ctx.setLineDash([4, 6]);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = 'rgba(124,58,237,0.55)';
+      regionCanvasPath(ctx, inner);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function render(opts) {
+    opts = opts || {};
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(bgCanvas, 0, 0, W, H);
     drawShadow();
     drawMeshTexture();
-    drawDeformations();
-    drawRipples();
+    if (state.region) {
+      ctx.save();
+      regionCanvasPath(ctx, state.region);
+      ctx.clip();
+      drawDeformations();
+      drawRipples();
+      drawParticles();
+      ctx.restore();
+    } else {
+      drawDeformations();
+      drawRipples();
+      drawParticles();
+    }
     var faceVisible = !state.hasPhoto && state.faceOn;
     if (faceVisible) drawFace();
     if (state.sticker) drawSticker();
-    drawParticles();
     drawHalo();
+    if (!opts.snapshot && guideVisible()) drawRegionGuide(state.areaMode || !!state.draftRegion);
     drawWatermark();
   }
 
@@ -1313,13 +1595,14 @@
           if (!AC) return null;
           ac = new AC();
           master = ac.createGain();
-          master.gain.value = 0.5;
+          master.gain.value = Math.min(0.85, 0.5 * clamp(0.55 + 0.45 * state.sensitivity, 0.5, 1.7));
           master.connect(ac.destination);
           noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 1.2), ac.sampleRate);
           var data = noiseBuf.getChannelData(0);
           for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
         }
         if (ac.state === 'suspended') { try { ac.resume(); } catch (e) { /* ignore */ } }
+        try { master.gain.value = Math.min(0.85, 0.5 * clamp(0.55 + 0.45 * state.sensitivity, 0.5, 1.7)); } catch (e2) { /* ignore */ }
         return ac;
       } catch (e) { return null; }
     }
@@ -1618,6 +1901,17 @@
     if (dirty) { render(); dirty = false; }
   }
 
+  /* ---------------- 영역 드래그(영역 잡기) ---------------- */
+  function makeRegionFromDrag(d) {
+    var x0 = Math.min(d.nx0, d.nx1), x1 = Math.max(d.nx0, d.nx1);
+    var y0 = Math.min(d.ny0, d.ny1), y1 = Math.max(d.ny0, d.ny1);
+    return {
+      shape: state.regionShape,
+      rcx: (x0 + x1) / 2, rcy: (y0 + y1) / 2,
+      rrx: Math.max(0.01, (x1 - x0) / 2), rry: Math.max(0.01, (y1 - y0) / 2)
+    };
+  }
+
   /* ---------------- 포인터 이벤트 ---------------- */
   function onPointerDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1634,10 +1928,29 @@
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     Sfx.kick();
 
+    if (state.areaMode && state.hasPhoto) {
+      pointer.kind = 'area';
+      areaDrag.active = true;
+      areaDrag.nx0 = clamp((pos.x - cx) / halfW, -1, 1);
+      areaDrag.ny0 = clamp((pos.y - cy) / halfH, -1, 1);
+      areaDrag.nx1 = areaDrag.nx0; areaDrag.ny1 = areaDrag.ny0;
+      state.draftRegion = makeRegionFromDrag(areaDrag);
+      setCursor();
+      dirty = true;
+      return;
+    }
+
     if (state.panMode && state.hasPhoto) {
       pointer.kind = 'pan';
       panStart.panX = state.panX; panStart.panY = state.panY;
       panStart.x = pos.x; panStart.y = pos.y;
+      setCursor();
+      return;
+    }
+
+    // 선택한 영역 밖을 누르면 아무 반응 없음 (사진이 단단하게 고정)
+    if (state.region && pointerWeight(pos.x, pos.y) <= 0.02) {
+      pointer.kind = 'none';
       setCursor();
       return;
     }
@@ -1652,9 +1965,7 @@
       press.depth = 0.05;
       setTimeout(function () { if (pointer.active && pointer.kind === 'rub' && pointer.moved < 4) press.active = true; }, 0);
     } else {
-      var dx = pos.x - cx, dy = pos.y - cy;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist > R * 0.80) {
+      if (isEdgePoint(pos.x, pos.y)) {
         // 가장자리를 잡으면 바로 당기기
         pointer.kind = 'stretch';
         startStretch(pos.x, pos.y);
@@ -1680,10 +1991,20 @@
     pointer.x = pos.x; pointer.y = pos.y;
     pointer.moved += dist;
 
+    if (pointer.kind === 'area') {
+      areaDrag.nx1 = clamp((pos.x - cx) / halfW, -1, 1);
+      areaDrag.ny1 = clamp((pos.y - cy) / halfH, -1, 1);
+      state.draftRegion = makeRegionFromDrag(areaDrag);
+      dirty = true;
+      return;
+    }
+
+    if (pointer.kind === 'none') return;
+
     if (pointer.kind === 'pan') {
-      var scale = 512 / (2 * half);
-      state.panX = panStart.panX + (pos.x - panStart.x) * scale;
-      state.panY = panStart.panY + (pos.y - panStart.y) * scale;
+      var sx = 512 / (2 * halfW), sy = 512 / (2 * halfH);
+      state.panX = panStart.panX + (pos.x - panStart.x) * sx;
+      state.panY = panStart.panY + (pos.y - panStart.y) * sy;
       clampPan();
       buildPhotoTexture();
       dirty = true;
@@ -1722,6 +2043,24 @@
   function onPointerUp(e) {
     if (!pointer.active || (e && e.pointerId !== pointer.id)) return;
     var kind = pointer.kind;
+    if (kind === 'area') {
+      areaDrag.active = false;
+      var reg = state.draftRegion;
+      state.draftRegion = null;
+      if (reg && reg.rrx >= 0.08 && reg.rry >= 0.08) {
+        state.region = reg;
+        computeRegionMask();
+        toast(T.areaSaved);
+      } else {
+        toast(T.areaTooSmall);
+      }
+      pointer.active = false;
+      pointer.id = null;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      setCursor();
+      dirty = true;
+      return;
+    }
     if (kind === 'press') endPress();
     else if (kind === 'stretch') endStretch();
     else if (kind === 'rub') {
@@ -1737,6 +2076,7 @@
 
   function onPointerCancel(e) {
     if (pointer.active && e && e.pointerId !== pointer.id) return;
+    if (pointer.active && pointer.kind === 'area') { state.draftRegion = null; areaDrag.active = false; }
     if (pointer.active) onPointerUp(e);
   }
 
@@ -1775,15 +2115,22 @@
   });
 
   /* ---------------- UI 연결 ---------------- */
+  function applyModeHint() {
+    if (!modeHint) return;
+    if (state.areaMode) { modeHint.textContent = T.hintArea; return; }
+    modeHint.textContent = state.mode === 'rub' ? T.hintRub : (state.mode === 'stretch' ? T.hintStretch : T.hintPress);
+  }
+
   function setMode(mode) {
     if (mode !== 'press' && mode !== 'rub' && mode !== 'stretch') return;
     state.mode = mode;
+    if (state.areaMode) setAreaMode(false, true);
     $all('.sq-mode').forEach(function (b) {
       var on = b.getAttribute('data-mode') === mode;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (modeHint) modeHint.textContent = mode === 'rub' ? T.hintRub : (mode === 'stretch' ? T.hintStretch : T.hintPress);
+    applyModeHint();
     setCursor();
     dirty = true;
   }
@@ -1811,16 +2158,139 @@
     dirty = true;
   }
 
-  function setShape(shape) {
-    if (!shape) return;
-    state.shape = shape;
+  function syncShapeUI() {
     $all('.sq-shape').forEach(function (b) {
-      var on = b.getAttribute('data-shape') === shape;
+      var on = b.getAttribute('data-shape') === state.shape;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    rebuildTexture();
+    var fullBtn = document.querySelector('.sq-shape[data-shape="full"]');
+    if (fullBtn) {
+      var canFull = !!(state.hasPhoto && state.photoCanvas);
+      fullBtn.classList.toggle('is-disabled', !canFull);
+      fullBtn.setAttribute('aria-disabled', canFull ? 'false' : 'true');
+    }
+  }
+
+  function applyShape(shape) {
+    if (!shape) return false;
+    if (shape === 'full' && !(state.hasPhoto && state.photoCanvas)) return false;
+    var wasFull = state.shape === 'full';
+    state.shape = shape;
+    if (shape !== 'full') state.lastShape = shape;
+    syncShapeUI();
+    if (state.ready) {
+      if (wasFull !== (shape === 'full')) relayout();
+      else rebuildTexture();
+    }
     dirty = true;
+    return true;
+  }
+
+  function setShape(shape) {
+    if (!shape) return;
+    if (shape === 'full' && !(state.hasPhoto && state.photoCanvas)) { toast(T.uploadFirst); return; }
+    applyShape(shape);
+  }
+
+  function setSensitivity(v) {
+    var s = parseFloat(v);
+    if (!isFinite(s)) s = 1;
+    s = clamp(Math.round(s * 10) / 10, 0.4, 2.2);
+    state.sensitivity = s;
+    if (sensRange) sensRange.value = String(s);
+    if (sensOut) sensOut.textContent = s.toFixed(1) + '×';
+    $all('.sq-sens').forEach(function (b) {
+      var on = Math.abs(parseFloat(b.getAttribute('data-sens')) - s) < 0.051;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    dirty = true;
+    return s;
+  }
+
+  function setFeather(pct) {
+    var p = clamp(Math.round(parseFloat(pct) || 0), 0, 100);
+    state.feather = p / 100;
+    if (featherRange) featherRange.value = String(p);
+    if (featherOut) featherOut.textContent = p + '%';
+    computeRegionMask();
+    dirty = true;
+    return p;
+  }
+
+  function setRegionShape(s) {
+    state.regionShape = s === 'rect' ? 'rect' : 'ellipse';
+    $all('.sq-area-shape').forEach(function (b) {
+      var on = b.getAttribute('data-areashape') === state.regionShape;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (state.region) { state.region.shape = state.regionShape; computeRegionMask(); }
+    if (state.draftRegion) state.draftRegion.shape = state.regionShape;
+    dirty = true;
+  }
+
+  function setAreaMode(on, silent) {
+    if (on && !(state.hasPhoto && state.photoCanvas)) { toast(T.uploadFirst); return; }
+    state.areaMode = !!on;
+    if (state.areaMode) {
+      state.draftRegion = null;
+      if (state.panMode) {
+        state.panMode = false;
+        if (panToggle) { panToggle.classList.remove('is-on'); panToggle.setAttribute('aria-pressed', 'false'); }
+      }
+    }
+    if (areaSelectBtn) {
+      areaSelectBtn.classList.toggle('is-on', state.areaMode);
+      areaSelectBtn.setAttribute('aria-pressed', state.areaMode ? 'true' : 'false');
+    }
+    applyModeHint();
+    setCursor();
+    dirty = true;
+    if (!silent) toast(state.areaMode ? T.areaOn : T.areaOff);
+  }
+
+  function clearRegion(silent) {
+    var had = !!(state.region || state.draftRegion);
+    state.region = null;
+    state.draftRegion = null;
+    computeRegionMask();
+    dirty = true;
+    if (!silent && had) toast(T.areaCleared);
+    return had;
+  }
+
+  function applyWholePhoto() {
+    state.region = null;
+    state.draftRegion = null;
+    computeRegionMask();
+    if (state.areaMode) setAreaMode(false, true);
+    dirty = true;
+    toast(T.areaWhole);
+  }
+
+  function setShowGuide(on) {
+    state.showGuide = !!on;
+    if (guideToggle) guideToggle.setAttribute('aria-checked', state.showGuide ? 'true' : 'false');
+    dirty = true;
+    return state.showGuide;
+  }
+
+  function syncAreaUI() {
+    if (areaSelectBtn) {
+      areaSelectBtn.classList.toggle('is-on', state.areaMode);
+      areaSelectBtn.setAttribute('aria-pressed', state.areaMode ? 'true' : 'false');
+    }
+    $all('.sq-area-shape').forEach(function (b) {
+      var on = b.getAttribute('data-areashape') === state.regionShape;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (featherRange) featherRange.value = String(Math.round(state.feather * 100));
+    if (featherOut) featherOut.textContent = Math.round(state.feather * 100) + '%';
+    if (guideToggle) guideToggle.setAttribute('aria-checked', state.showGuide ? 'true' : 'false');
+    applyModeHint();
   }
 
   function setSticker(text, silent) {
@@ -1873,6 +2343,18 @@
   $all('.sq-shape').forEach(function (b) {
     b.addEventListener('click', function () { setShape(b.getAttribute('data-shape')); });
   });
+  $all('.sq-area-shape').forEach(function (b) {
+    b.addEventListener('click', function () { setRegionShape(b.getAttribute('data-areashape')); });
+  });
+  $all('.sq-sens').forEach(function (b) {
+    b.addEventListener('click', function () { setSensitivity(b.getAttribute('data-sens')); });
+  });
+  if (areaSelectBtn) areaSelectBtn.addEventListener('click', function () { setAreaMode(!state.areaMode); });
+  if (areaWholeBtn) areaWholeBtn.addEventListener('click', function () { applyWholePhoto(); });
+  if (areaClearBtn) areaClearBtn.addEventListener('click', function () { clearRegion(false); });
+  if (featherRange) featherRange.addEventListener('input', function () { setFeather(featherRange.value); });
+  if (guideToggle) guideToggle.addEventListener('click', function () { setShowGuide(!state.showGuide); });
+  if (sensRange) sensRange.addEventListener('input', function () { setSensitivity(sensRange.value); });
   $all('.sq-sticker[data-tag]').forEach(function (b) {
     b.addEventListener('click', function () {
       var tag = b.getAttribute('data-tag');
@@ -1919,6 +2401,7 @@
     panToggle.addEventListener('click', function () {
       if (!state.hasPhoto) return;
       state.panMode = !state.panMode;
+      if (state.panMode && state.areaMode) setAreaMode(false, true);
       panToggle.classList.toggle('is-on', state.panMode);
       panToggle.setAttribute('aria-pressed', state.panMode ? 'true' : 'false');
       setCursor();
@@ -1956,7 +2439,7 @@
   /* ---------------- 스냅샷 PNG ---------------- */
   function saveSnapshot() {
     try {
-      render();
+      render({ snapshot: true });
       var scale = Math.max(2, 1080 / W);
       var out = document.createElement('canvas');
       out.width = Math.round(W * scale);
@@ -1991,6 +2474,7 @@
       setTimeout(function () { a.remove(); }, 200);
       state.lastSnapshotAt = Date.now();
       toast(T.saved);
+      dirty = true;
       return true;
     } catch (err) {
       toast(T.saveFail);
@@ -2023,8 +2507,18 @@
     return { max: +(max.toFixed(2)), avg: +(sum / VN).toFixed(3) };
   }
 
+  function maskStats() {
+    var inside = 0, partial = 0, outside = 0;
+    for (var i = 0; i < VN; i++) {
+      if (vmask[i] >= 0.999) inside++;
+      else if (vmask[i] <= 0.001) outside++;
+      else partial++;
+    }
+    return { inside: inside, partial: partial, outside: outside };
+  }
+
   window.SquishySim = {
-    version: 1,
+    version: 2,
     lang: LANG,
     stats: function () {
       return {
@@ -2055,6 +2549,28 @@
         photoURLActive: !!state.photoURL,
         lastSnapshotAt: state.lastSnapshotAt,
         canvas: { w: W, h: H, dpr: dpr, R: +R.toFixed(1) },
+        sensitivity: state.sensitivity,
+        feather: state.feather,
+        areaMode: state.areaMode,
+        regionShape: state.regionShape,
+        showGuide: state.showGuide,
+        guideVisible: guideVisible(),
+        region: state.region ? {
+          shape: state.region.shape,
+          rcx: +state.region.rcx.toFixed(4), rcy: +state.region.rcy.toFixed(4),
+          rrx: +state.region.rrx.toFixed(4), rry: +state.region.rry.toFixed(4)
+        } : null,
+        geom: {
+          W: W, H: H,
+          cx: +cx.toFixed(2), cy: +cy.toFixed(2),
+          halfW: +halfW.toFixed(2), halfH: +halfH.toFixed(2),
+          aspect: +((halfW * 2) / (halfH * 2)).toFixed(4),
+          R: +R.toFixed(2), cellX: +cellX.toFixed(2), cellY: +cellY.toFixed(2)
+        },
+        photoDims: state.photoCanvas ? { w: state.photoCanvas.width, h: state.photoCanvas.height } : null,
+        mask: maskStats(),
+        pointerKind: pointer.active ? pointer.kind : null,
+        pointerWeight: pointer.active ? +pointerWeight(pointer.x, pointer.y).toFixed(3) : null,
         localStorageKeys: (function () {
           try { var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); return ks; } catch (e) { return []; }
         })(),
@@ -2075,7 +2591,27 @@
     reset: resetAll,
     saveSnapshot: saveSnapshot,
     clearPhoto: clearPhoto,
-    snapshotDataURL: function () { render(); return canvas.toDataURL('image/png'); }
+    setSensitivity: setSensitivity,
+    setFeather: setFeather,
+    setRegionShape: setRegionShape,
+    setAreaMode: setAreaMode,
+    setShowGuide: setShowGuide,
+    clearRegion: clearRegion,
+    applyWholePhoto: applyWholePhoto,
+    setRegionNorm: function (reg) {
+      if (!reg) { state.region = null; }
+      else {
+        state.region = {
+          shape: reg.shape || state.regionShape,
+          rcx: +reg.rcx, rcy: +reg.rcy, rrx: +reg.rrx, rry: +reg.rry
+        };
+      }
+      computeRegionMask();
+      dirty = true;
+    },
+    regionWeightAt: function (x, y) { return pointerWeight(x, y); },
+    geom: function () { return { cx: cx, cy: cy, halfW: halfW, halfH: halfH, R: R, cellX: cellX, cellY: cellY, W: W, H: H }; },
+    snapshotDataURL: function () { render({ snapshot: true }); var u = canvas.toDataURL('image/png'); dirty = true; return u; }
   };
 
   /* ---------------- 초기화 ---------------- */
@@ -2089,8 +2625,19 @@
     if (onPreset) state.preset = onPreset.getAttribute('data-preset') || state.preset;
     var onShape = document.querySelector('.sq-shape.is-on');
     if (onShape) state.shape = onShape.getAttribute('data-shape') || state.shape;
+    if (state.shape === 'full') state.shape = 'mochi';
+
+    if (sensRange) state.sensitivity = clamp(parseFloat(sensRange.value) || 1, 0.4, 2.2);
+    if (featherRange) state.feather = clamp(parseFloat(featherRange.value) || 0, 0, 100) / 100;
+    if (guideToggle) state.showGuide = guideToggle.getAttribute('aria-checked') !== 'false';
 
     resizeCanvas();
+    setSensitivity(state.sensitivity);
+    setFeather(Math.round(state.feather * 100));
+    setRegionShape(state.regionShape);
+    setShowGuide(state.showGuide);
+    syncShapeUI();
+    syncAreaUI();
     setMode(state.mode);
     setSound(state.soundOn);
     setFace(state.faceOn);

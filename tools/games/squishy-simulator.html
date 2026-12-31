@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Free Web Tools — 무료 스퀴시 시뮬레이터">
 <meta name="theme-color" content="#f5f7fb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/squishy.css?v=1">
+<link rel="stylesheet" href="assets/squishy.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,9 +49,12 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "사진 로컬 업로드 → 소프트바디 메시 실시간 변형 (서버 전송 0)",
+        "사진을 올리면 원본 비율 그대로 꽉 채우는 원본 전체 모드로 자동 전환",
         "누르기 · 만지기 · 당기기 3가지 상호작용",
         "폼 · 젤리 · 모찌 · 크런치 4가지 재질 촉감",
         "모찌 원형 · 젤리 사각 · 쿠션 · 하트 4가지 모양 마스크",
+        "영역 지정 — 드래그한 부분만 말랑하게 (타원 · 둥근 사각 · 경계 부드러움 · 선 숨김)",
+        "터치 감도 조절 0.4×~2.2× (약함 · 보통 · 강함)",
         "클래식 모찌 · 젤리 큐브 · 구름 폼 · 슈가 크런치 프리셋 4종",
         "Web Audio API 실시간 ASMR 합성음 · 안드로이드 진동 피드백",
         "스트레스 스티커 태그 (월요일 · 야근 · KPI · 텅장 + 직접 입력)",
@@ -95,6 +98,11 @@
           "@type": "Question",
           "name": "소리가 안 나요. 어떻게 켜나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "브라우저 정책상 첫 터치나 클릭 이후에 소리가 시작됩니다. 화면 오른쪽 위 소리 버튼이 '소리 켜짐'인지 확인하고 한 번 누르거나 드래그해 보세요. 소리는 외부 오디오 파일 없이 Web Audio API로 실시간 합성됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사진 일부만 말랑하게 만들거나 강도를 조절할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 사진을 올린 뒤 영역 지정에서 '영역 잡기'를 누르고 사진 위를 드래그해 타원이나 둥근 사각 영역을 그리면, 그 영역 안에서만 누르기·만지기·당기기가 적용되고 바깥은 단단하게 고정됩니다. 경계 부드러움으로 경계를 부드럽게 이어 주고, '전체 적용'이나 '영역 지우기'로 언제든 사진 전체를 말랑하게 되돌릴 수 있습니다. 터치 감도는 0.4×에서 2.2×까지 조절할 수 있습니다." }
         },
         {
           "@type": "Question",
@@ -174,6 +182,22 @@
         <button type="button" id="resetBtn" class="btn btn-secondary btn-sm">↺ 처음 모양으로</button>
         <button type="button" id="saveBtn" class="btn btn-primary btn-sm">📷 스냅샷 PNG 저장</button>
       </div>
+
+      <div class="sq-sens-block" id="sensBlock">
+        <div class="sq-sens-top">
+          <span class="sq-sens-title">🎚️ 터치 감도</span>
+          <div class="sq-sens-chips" role="group" aria-label="터치 감도 빠른 선택">
+            <button type="button" class="sq-chip sq-sens" data-sens="0.6" aria-pressed="false">약함<small>0.6×</small></button>
+            <button type="button" class="sq-chip sq-sens is-on" data-sens="1" aria-pressed="true">보통<small>1.0×</small></button>
+            <button type="button" class="sq-chip sq-sens" data-sens="1.6" aria-pressed="false">강함<small>1.6×</small></button>
+          </div>
+        </div>
+        <div class="sq-range-row">
+          <label for="sensRange">감도</label>
+          <input type="range" id="sensRange" min="0.4" max="2.2" step="0.1" value="1">
+          <output id="sensOut" for="sensRange">1.0×</output>
+        </div>
+      </div>
     </section>
 
     <aside class="sq-side">
@@ -184,11 +208,12 @@
           <input type="file" id="photoInput" accept="image/*" hidden>
           <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm" hidden>프리셋으로</button>
         </div>
-        <p class="sq-note">PNG · JPG · WebP · GIF를 지원해요. 이미지를 화면 위로 끌어다 놓아도 돼요.</p>
+        <p class="sq-note">PNG · JPG · WebP · GIF를 지원해요. 사진을 올리면 원본 비율 그대로 꽉 찬 <strong>원본 전체</strong> 모드로 열리고, 이미지를 화면 위로 끌어다 놓아도 돼요.</p>
         <p class="sq-privacy-note">🔒 사진은 브라우저 메모리(RAM)에서만 처리됩니다. 서버 전송·localStorage·IndexedDB 저장 없이, 새로고침하거나 페이지를 나가면 즉시 삭제돼요.</p>
 
         <p class="sq-subhead">말랑이 모양</p>
-        <div class="sq-grid sq-grid-4" role="group" aria-label="모양 마스크">
+        <div class="sq-grid sq-grid-5" role="group" aria-label="모양 마스크">
+          <button type="button" class="sq-chip sq-shape" data-shape="full" aria-pressed="false" aria-disabled="true"><span class="sq-mask sq-mask--full" aria-hidden="true"></span>원본 전체</button>
           <button type="button" class="sq-chip sq-shape is-on" data-shape="mochi" aria-pressed="true"><span class="sq-mask sq-mask--mochi" aria-hidden="true"></span>모찌 원형</button>
           <button type="button" class="sq-chip sq-shape" data-shape="jelly" aria-pressed="false"><span class="sq-mask sq-mask--jelly" aria-hidden="true"></span>젤리 사각</button>
           <button type="button" class="sq-chip sq-shape" data-shape="cushion" aria-pressed="false"><span class="sq-mask sq-mask--cushion" aria-hidden="true"></span>쿠션</button>
@@ -205,6 +230,28 @@
           <div class="sq-btn-row">
             <button type="button" id="panToggle" class="btn btn-secondary btn-sm" aria-pressed="false">✥ 사진 위치 옮기기</button>
             <button type="button" id="frameResetBtn" class="btn btn-ghost btn-sm">⌖ 위치 초기화</button>
+          </div>
+
+          <div class="sq-area-block" id="areaBlock">
+            <p class="sq-subhead">영역 지정 <small>일정 부분만 말랑하게</small></p>
+            <div class="sq-btn-row sq-area-actions" role="group" aria-label="영역 지정">
+              <button type="button" id="areaSelectBtn" class="btn btn-secondary btn-sm" aria-pressed="false">✏️ 영역 잡기</button>
+              <button type="button" id="areaWholeBtn" class="btn btn-ghost btn-sm">🖼 전체 적용</button>
+              <button type="button" id="areaClearBtn" class="btn btn-ghost btn-sm">🗑️ 영역 지우기</button>
+            </div>
+            <div class="sq-btn-row sq-area-shapes" role="group" aria-label="영역 모양">
+              <button type="button" class="sq-chip sq-area-shape is-on" data-areashape="ellipse" aria-pressed="true">◯ 타원</button>
+              <button type="button" class="sq-chip sq-area-shape" data-areashape="rect" aria-pressed="false">▢ 둥근 사각</button>
+            </div>
+            <div class="sq-range-row">
+              <label for="featherRange">경계 부드러움</label>
+              <input type="range" id="featherRange" min="0" max="100" step="5" value="35">
+              <output id="featherOut" for="featherRange">35%</output>
+            </div>
+            <div class="sq-toggle sq-toggle-slim">
+              <span>영역 선 보기<small>누르는 동안에는 자동으로 숨겨요</small></span>
+              <button type="button" class="sq-switch" id="guideToggle" role="switch" aria-checked="true" aria-label="영역 선 보기"></button>
+            </div>
           </div>
         </div>
       </section>
@@ -226,6 +273,7 @@
           <button type="button" class="sq-chip sq-mat" data-mat="mochi" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🍡</span><span class="sq-mat-body">모찌<small>쭉쭉 늘어나요</small></span></button>
           <button type="button" class="sq-chip sq-mat" data-mat="crunch" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🧁</span><span class="sq-mat-body">크런치<small>단단 + 사탕 반짝</small></span></button>
         </div>
+
       </section>
 
       <section class="panel sq-panel" aria-labelledby="decoTitle">
@@ -263,13 +311,14 @@
     </article>
     <article class="info-card">
       <h2>🔒 내 사진이 말랑이가 되는 방법 — 서버 전송 0%</h2>
-      <p>사진을 고르면 브라우저가 <strong>메모리에서만</strong> 읽어 512×512 텍스처로 줄인 뒤, 21×21 격자 소프트바디 스프링 메시의 삼각형 타일 800개에 실시간으로 입혀 변형합니다. CSS 확대·축소가 아니라 사진 자체가 손끝 모양대로 휘고 늘어납니다.</p>
+      <p>사진을 고르면 브라우저가 <strong>메모리에서만</strong> 읽어 자동으로 <strong>원본 전체</strong> 모드로 열립니다. 동그랗게 잘라 내지 않고 사진 원본 비율 그대로 꽉 찬 직사각형 모양의 21×21 격자 소프트바디 스프링 메시(삼각형 타일 800개)가 사진 전체를 덮어, 사진의 한 귀퉁이까지 전부 누르고 문지르고 늘릴 수 있어요. CSS 확대·축소가 아니라 사진 자체가 손끝 모양대로 휘고 늘어납니다. 원한다면 모찌 원형 · 젤리 사각 · 쿠션 · 하트 마스크로 바꿀 수도 있어요.</p>
+      <p><strong>영역 지정</strong>에서 사진 위를 드래그해 타원이나 둥근 사각 영역을 그리면 그 부분만 말랑하게 움직이고 바깥은 단단하게 고정됩니다. <strong>터치 감도</strong>는 0.4×~2.2×로 조절하고, 감도를 올려도 메시가 찢어지지 않도록 변위 상한과 뒤집힘 방지 장치가 함께 동작합니다.</p>
       <p>사진은 <strong>서버 전송 · localStorage · sessionStorage · IndexedDB 어디에도 저장되지 않습니다.</strong> 페이지를 새로고침하거나 나가면 사진 데이터는 즉시 사라지고, 다른 사진으로 바꾸면 이전 사진의 메모리 참조도 바로 해제됩니다.</p>
     </article>
     <article class="info-card">
       <h2>🍡 재질 4종 &amp; 프리셋 4종</h2>
       <p><strong>폼</strong>은 깊게 들어가고 2.5~3.5초에 걸쳐 천천히 복원되고, <strong>젤리</strong>는 옆으로 부풀며 여러 번 출렁입니다. <strong>모찌</strong>는 늘어남이 크고 부드럽게 탄성 복원되며, <strong>크런치</strong>는 단단해서 빨리 돌아오고 누를 때 사탕 가루 같은 입자가 반짝 터집니다.</p>
-      <p>사진 없이도 클래식 모찌 · 젤리 큐브 · 구름 폼 · 슈가 크런치 프리셋으로 바로 놀 수 있고, 모양도 모찌 원형 · 젤리 사각 · 쿠션 · 하트 중에서 고를 수 있어요. 소리는 외부 오디오 파일 없이 Web Audio API로 그 자리에서 합성하고, 안드로이드에서는 진동으로도 촉감을 전해 줍니다.</p>
+      <p>사진 없이도 클래식 모찌 · 젤리 큐브 · 구름 폼 · 슈가 크런치 프리셋으로 바로 놀 수 있고, 모양도 원본 전체 · 모찌 원형 · 젤리 사각 · 쿠션 · 하트 중에서 고를 수 있어요. 소리는 외부 오디오 파일 없이 Web Audio API로 그 자리에서 합성하고, 안드로이드에서는 진동으로도 촉감을 전해 줍니다.</p>
     </article>
     <article class="info-card">
       <h2>🎮 이럴 때 써 보세요</h2>
@@ -302,6 +351,10 @@
     <details>
       <summary>소리가 안 나요. 어떻게 켜나요?</summary>
       <p>브라우저 정책상 첫 터치나 클릭 이후에 소리가 시작됩니다. 화면 오른쪽 위 소리 버튼이 '소리 켜짐'인지 확인하고 한 번 누르거나 드래그해 보세요. 소리는 외부 오디오 파일 없이 Web Audio API로 실시간 합성됩니다.</p>
+    </details>
+    <details>
+      <summary>사진 일부만 말랑하게 만들거나 강도를 조절할 수 있나요?</summary>
+      <p>네. 사진을 올린 뒤 영역 지정에서 <strong>영역 잡기</strong>를 누르고 사진 위를 드래그해 타원이나 둥근 사각 영역을 그리면, 그 영역 안에서만 누르기·만지기·당기기가 적용되고 바깥은 단단하게 고정됩니다. <strong>경계 부드러움</strong>으로 경계를 부드럽게 이어 주고, <strong>전체 적용</strong>이나 <strong>영역 지우기</strong>로 언제든 사진 전체를 말랑하게 되돌릴 수 있습니다. <strong>터치 감도</strong>는 0.4×에서 2.2×까지 조절할 수 있습니다.</p>
     </details>
     <details>
       <summary>스냅샷 PNG와 스티커는 어떻게 쓰나요?</summary>
@@ -351,6 +404,6 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/squishy.js?v=1"></script>
+<script src="assets/squishy.js?v=2"></script>
 </body>
 </html>

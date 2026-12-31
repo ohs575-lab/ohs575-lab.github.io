@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Free Web Tools — Squishy Simulator">
 <meta name="theme-color" content="#f5f7fb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../games/assets/squishy.css?v=1">
+<link rel="stylesheet" href="../games/assets/squishy.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,9 +49,12 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
         "Local photo upload with real-time soft-body mesh deformation (zero uploads)",
+        "Uploads open automatically in Full Photo mode — the whole photo at its original aspect ratio, no circle crop",
         "Three interactions: press, rub/pet and stretch/pull",
         "Four material physics: foam, jelly, mochi, crunch",
-        "Four shape masks: mochi circle, jelly square, cushion, heart",
+        "Shape masks: Full Photo, mochi circle, jelly square, cushion, heart",
+        "Select Area — drag to make only part of the photo squishy (ellipse or rounded box, soft edge, auto-hidden outline)",
+        "Touch sensitivity control from 0.4× to 2.2× (Soft · Normal · Strong)",
         "Four original presets: Classic Mochi, Jelly Cube, Cloud Foam, Sugar Crunch",
         "Live Web Audio API ASMR sound and Android haptic feedback",
         "Stress sticker tags (MONDAY, OVERTIME, BUGS, DEADLINE or custom text)",
@@ -95,6 +98,11 @@
           "@type": "Question",
           "name": "I can't hear any sound. How do I turn it on?",
           "acceptedAnswer": { "@type": "Answer", "text": "Browsers only allow audio after the first tap or click. Check the sound button at the top right says 'Sound on', then tap or drag the squishy once. All sound is synthesized live with the Web Audio API — no audio files are downloaded." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make only part of the photo squishy or change the strength?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After uploading a photo, press Select Area and drag on the photo to draw an ellipse or rounded box — only that area squishes, while everything outside stays firmly locked. Edge softness blends the boundary smoothly, and Whole Photo or Clear Area returns to a fully squishy photo at any time. Touch sensitivity can be set from 0.4× to 2.2×." }
         },
         {
           "@type": "Question",
@@ -174,6 +182,22 @@
         <button type="button" id="resetBtn" class="btn btn-secondary btn-sm">↺ Reset shape</button>
         <button type="button" id="saveBtn" class="btn btn-primary btn-sm">📷 Save snapshot PNG</button>
       </div>
+
+      <div class="sq-sens-block" id="sensBlock">
+        <div class="sq-sens-top">
+          <span class="sq-sens-title">🎚️ Touch sensitivity</span>
+          <div class="sq-sens-chips" role="group" aria-label="Touch sensitivity presets">
+            <button type="button" class="sq-chip sq-sens" data-sens="0.6" aria-pressed="false">Soft<small>0.6×</small></button>
+            <button type="button" class="sq-chip sq-sens is-on" data-sens="1" aria-pressed="true">Normal<small>1.0×</small></button>
+            <button type="button" class="sq-chip sq-sens" data-sens="1.6" aria-pressed="false">Strong<small>1.6×</small></button>
+          </div>
+        </div>
+        <div class="sq-range-row">
+          <label for="sensRange">Sensitivity</label>
+          <input type="range" id="sensRange" min="0.4" max="2.2" step="0.1" value="1">
+          <output id="sensOut" for="sensRange">1.0×</output>
+        </div>
+      </div>
     </section>
 
     <aside class="sq-side">
@@ -184,11 +208,12 @@
           <input type="file" id="photoInput" accept="image/*" hidden>
           <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm" hidden>Back to preset</button>
         </div>
-        <p class="sq-note">PNG · JPG · WebP · GIF are supported. You can also drag and drop an image onto the stage.</p>
+        <p class="sq-note">PNG · JPG · WebP · GIF are supported. A photo opens automatically in <strong>Full Photo</strong> mode — the whole photo at its original aspect ratio. You can also drag and drop an image onto the stage.</p>
         <p class="sq-privacy-note">🔒 Your photo is processed in browser memory (RAM) only. Nothing is uploaded, and nothing is written to localStorage or IndexedDB — refreshing or leaving the page deletes it instantly.</p>
 
         <p class="sq-subhead">Shape mask</p>
-        <div class="sq-grid sq-grid-4" role="group" aria-label="Shape mask">
+        <div class="sq-grid sq-grid-5" role="group" aria-label="Shape mask">
+          <button type="button" class="sq-chip sq-shape" data-shape="full" aria-pressed="false" aria-disabled="true"><span class="sq-mask sq-mask--full" aria-hidden="true"></span>Full Photo</button>
           <button type="button" class="sq-chip sq-shape is-on" data-shape="mochi" aria-pressed="true"><span class="sq-mask sq-mask--mochi" aria-hidden="true"></span>Mochi</button>
           <button type="button" class="sq-chip sq-shape" data-shape="jelly" aria-pressed="false"><span class="sq-mask sq-mask--jelly" aria-hidden="true"></span>Jelly</button>
           <button type="button" class="sq-chip sq-shape" data-shape="cushion" aria-pressed="false"><span class="sq-mask sq-mask--cushion" aria-hidden="true"></span>Cushion</button>
@@ -205,6 +230,28 @@
           <div class="sq-btn-row">
             <button type="button" id="panToggle" class="btn btn-secondary btn-sm" aria-pressed="false">✥ Move photo</button>
             <button type="button" id="frameResetBtn" class="btn btn-ghost btn-sm">⌖ Reset framing</button>
+          </div>
+
+          <div class="sq-area-block" id="areaBlock">
+            <p class="sq-subhead">Select Area <small>Squish only part of the photo</small></p>
+            <div class="sq-btn-row sq-area-actions" role="group" aria-label="Select area">
+              <button type="button" id="areaSelectBtn" class="btn btn-secondary btn-sm" aria-pressed="false">✏️ Select Area</button>
+              <button type="button" id="areaWholeBtn" class="btn btn-ghost btn-sm">🖼 Whole Photo</button>
+              <button type="button" id="areaClearBtn" class="btn btn-ghost btn-sm">🗑️ Clear Area</button>
+            </div>
+            <div class="sq-btn-row sq-area-shapes" role="group" aria-label="Area shape">
+              <button type="button" class="sq-chip sq-area-shape is-on" data-areashape="ellipse" aria-pressed="true">◯ Ellipse</button>
+              <button type="button" class="sq-chip sq-area-shape" data-areashape="rect" aria-pressed="false">▢ Rounded box</button>
+            </div>
+            <div class="sq-range-row">
+              <label for="featherRange">Edge softness</label>
+              <input type="range" id="featherRange" min="0" max="100" step="5" value="35">
+              <output id="featherOut" for="featherRange">35%</output>
+            </div>
+            <div class="sq-toggle sq-toggle-slim">
+              <span>Show outline<small>Hidden automatically while pressing</small></span>
+              <button type="button" class="sq-switch" id="guideToggle" role="switch" aria-checked="true" aria-label="Show area outline"></button>
+            </div>
           </div>
         </div>
       </section>
@@ -226,6 +273,7 @@
           <button type="button" class="sq-chip sq-mat" data-mat="mochi" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🍡</span><span class="sq-mat-body">Mochi<small>stretchy elastic snap-back</small></span></button>
           <button type="button" class="sq-chip sq-mat" data-mat="crunch" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🧁</span><span class="sq-mat-body">Crunch<small>firm + sparkle burst</small></span></button>
         </div>
+
       </section>
 
       <section class="panel sq-panel" aria-labelledby="decoTitle">
@@ -263,13 +311,14 @@
     </article>
     <article class="info-card">
       <h2>🔒 How your photo becomes a squishy — zero uploads</h2>
-      <p>When you pick a photo, the browser reads it <strong>in memory only</strong>, downscales it to a 512×512 texture and maps it onto 800 triangles of a 21×21 spring-mesh soft body. It is not a CSS scale trick: the photo itself bends and stretches with your fingertip.</p>
+      <p>When you pick a photo, the browser reads it <strong>in memory only</strong> and opens it automatically in <strong>Full Photo</strong> mode: no circle crop — the photo keeps its original aspect ratio and a 21×21 spring-mesh soft body (800 triangles) is fitted to the whole rectangle, so every corner of the photo can be pressed, rubbed and stretched. You can still switch to the Mochi, Jelly, Cushion or Heart masks if you prefer. It is not a CSS scale trick: the photo itself bends with your fingertip.</p>
+      <p><strong>Select Area</strong> lets you drag an ellipse or rounded box on the photo — only that area squishes while everything outside stays firmly locked. <strong>Touch sensitivity</strong> runs from 0.4× to 2.2×, with displacement limits and an inversion guard so the mesh never explodes or tears.</p>
       <p>Your photo is <strong>never uploaded and never written to localStorage, sessionStorage or IndexedDB.</strong> Refresh or leave the page and the photo data is gone; replacing the photo releases the previous object URL immediately.</p>
     </article>
     <article class="info-card">
       <h2>🍡 4 materials &amp; 4 presets</h2>
       <p><strong>Foam</strong> takes a deep dent and rises slowly over 2.5–3.5 seconds. <strong>Jelly</strong> bulges sideways with a bouncy multi-wobble. <strong>Mochi</strong> stretches the most and snaps back smoothly. <strong>Crunch</strong> feels firm, recovers fast and bursts sparkling sugar particles on press.</p>
-      <p>No photo handy? Play with the original presets — Classic Mochi, Jelly Cube, Cloud Foam and Sugar Crunch — and pick a Mochi, Jelly, Cushion or Heart mask. All ASMR sound is synthesized live with the Web Audio API (no audio files), and Android devices get gentle haptic feedback.</p>
+      <p>No photo handy? Play with the original presets — Classic Mochi, Jelly Cube, Cloud Foam and Sugar Crunch — and pick a Full Photo, Mochi, Jelly, Cushion or Heart mask. All ASMR sound is synthesized live with the Web Audio API (no audio files), and Android devices get gentle haptic feedback.</p>
     </article>
     <article class="info-card">
       <h2>🎮 When to use it</h2>
@@ -302,6 +351,10 @@
     <details>
       <summary>I can't hear any sound. How do I turn it on?</summary>
       <p>Browsers only allow audio after the first tap or click. Check the sound button at the top right says 'Sound on', then tap or drag the squishy once. All sound is synthesized live with the Web Audio API — no audio files are downloaded.</p>
+    </details>
+    <details>
+      <summary>Can I make only part of the photo squishy or change the strength?</summary>
+      <p>Yes. After uploading a photo, press <strong>Select Area</strong> and drag on the photo to draw an ellipse or rounded box — only that area squishes, while everything outside stays firmly locked. <strong>Edge softness</strong> blends the boundary smoothly, and <strong>Whole Photo</strong> or <strong>Clear Area</strong> returns to a fully squishy photo at any time. <strong>Touch sensitivity</strong> can be set from 0.4× to 2.2×.</p>
     </details>
     <details>
       <summary>How do the stress stickers and PNG snapshot work?</summary>
@@ -351,6 +404,6 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../games/assets/squishy.js?v=1"></script>
+<script src="../games/assets/squishy.js?v=2"></script>
 </body>
 </html>
