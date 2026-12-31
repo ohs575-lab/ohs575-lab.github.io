@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스퀴시 시뮬레이터 — 사진 업로드로 누르고 만지고 늘리는 무료 힐링 게임</title>
+<meta name="description" content="내 사진을 불러와 말랑이처럼 누르고 만지고 쭉 늘려보세요. 폼·젤리·모찌·크런치 4가지 재질 촉감과 실시간 ASMR 소리, 스트레스 스티커, 스냅샷 PNG까지. 사진은 서버·저장소로 전송되지 않고 기기 메모리에서만 처리됩니다.">
+<meta name="keywords" content="스퀴시 시뮬레이터, 스퀴시, 사진 스퀴시, 말랑이 시뮬레이터, 스트레스 해소 게임, 사진 누르기, 만지기, 당기기, 늘리기, ASMR 게임, 힐링 게임, 무료 미니게임, 브라우저 게임, 로컬 업로드, 서버 전송 없음, 웹 게임">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/squishy-simulator.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="스퀴시 시뮬레이터 — 사진 업로드로 누르고 만지고 늘리는 무료 힐링 게임">
+<meta property="og:description" content="내 사진을 말랑이처럼 누르고, 문지르고, 쭉 늘려보세요. 폼·젤리·모찌·크런치 4가지 재질과 ASMR 소리, 스냅샷 PNG 저장. 사진은 기기 메모리에서만 처리되고 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Web Tools — 무료 스퀴시 시뮬레이터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스퀴시 시뮬레이터 — 사진 업로드로 누르고 만지고 늘리는 무료 힐링 게임">
+<meta name="twitter:description" content="내 사진을 말랑이처럼 누르고, 문지르고, 쭉 늘려보세요. 폼·젤리·모찌·크런치 4가지 재질과 ASMR 소리, 스냅샷 PNG 저장.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="Free Web Tools — 무료 스퀴시 시뮬레이터">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/squishy.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "스퀴시 시뮬레이터 — 사진 업로드 말랑이",
+      "url": "https://ohs575-lab.github.io/tools/games/squishy-simulator.html",
+      "description": "내 사진을 불러와 말랑이처럼 누르기 · 만지기 · 당기기 할 수 있는 100% 브라우저 실행 스퀴시 시뮬레이터. Canvas 2D 소프트바디 메시가 사진을 실시간으로 변형하고, 폼·젤리·모찌·크런치 4가지 재질 물리, Web Audio ASMR 합성음, 스트레스 스티커, 스냅샷 PNG 저장을 지원합니다. 사진은 서버나 저장소로 전송되지 않고 기기 메모리에서만 처리됩니다.",
+      "genre": "힐링 촉감 시뮬레이터",
+      "gamePlatform": "웹 브라우저 (PC·모바일)",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "사진 로컬 업로드 → 소프트바디 메시 실시간 변형 (서버 전송 0)",
+        "누르기 · 만지기 · 당기기 3가지 상호작용",
+        "폼 · 젤리 · 모찌 · 크런치 4가지 재질 촉감",
+        "모찌 원형 · 젤리 사각 · 쿠션 · 하트 4가지 모양 마스크",
+        "클래식 모찌 · 젤리 큐브 · 구름 폼 · 슈가 크런치 프리셋 4종",
+        "Web Audio API 실시간 ASMR 합성음 · 안드로이드 진동 피드백",
+        "스트레스 스티커 태그 (월요일 · 야근 · KPI · 텅장 + 직접 입력)",
+        "스냅샷 PNG 저장"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "도구 허브", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "미니게임", "item": "https://ohs575-lab.github.io/tools/games/" },
+        { "@type": "ListItem", "position": 4, "name": "스퀴시 시뮬레이터", "item": "https://ohs575-lab.github.io/tools/games/squishy-simulator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "업로드한 사진은 어디로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "어디에도 전송되지 않습니다. 사진은 브라우저 메모리(RAM)에서만 읽혀 Canvas 2D 소프트바디 메시의 텍스처로 쓰이고, 서버 전송·localStorage·sessionStorage·IndexedDB 저장을 전혀 하지 않습니다. 페이지를 새로고침하거나 나가면 즉시 사라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사진을 어떻게 누르고 늘리나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "화면 아래 누르기 · 만지기 · 당기기 버튼으로 모드를 고르거나, 누르기 모드에서 바로 꾹 누르면 움푹 들어가고 가로로 쓱 문지르면 만지기가 되며 가장자리를 잡아 끌면 당기기가 됩니다. 마우스와 손가락 터치를 모두 지원합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사진은 어떤 형식까지 불러올 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PNG · JPG · WebP · GIF · BMP · AVIF를 지원합니다. 브라우저가 열 수 없는 HEIC·HEIF 사진은 오류 안내가 뜨며, JPG나 PNG로 변환한 뒤 올리면 됩니다. 40MB 이하 파일을 권장합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "재질(폼·젤리·모찌·크런치)은 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "폼은 깊게 들어가고 2.5~3.5초에 걸쳐 천천히 복원되며, 젤리는 옆으로 부풀며 여러 번 출렁거립니다. 모찌는 늘어남이 크고 부드럽게 탄성 복원되며, 크런치는 단단해 빨리 돌아오고 누를 때 사탕 가루 같은 반짝 입자가 터집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "소리가 안 나요. 어떻게 켜나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "브라우저 정책상 첫 터치나 클릭 이후에 소리가 시작됩니다. 화면 오른쪽 위 소리 버튼이 '소리 켜짐'인지 확인하고 한 번 누르거나 드래그해 보세요. 소리는 외부 오디오 파일 없이 Web Audio API로 실시간 합성됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "스냅샷 PNG와 스티커는 어떻게 쓰나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "스트레스 스티커에서 월요일·야근·KPI·텅장 같은 문구를 고르거나 10자 이내로 직접 입력하면 말랑이 표면에 붙어 함께 변형됩니다. 스냅샷 PNG 버튼을 누르면 지금 모습이 Free Web Tools 워터마크와 함께 이미지로 저장됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Free Web Tools 미니게임 홈">
+      <span class="brand-logo" aria-hidden="true">🫧</span>
+      <span class="brand-text">Free Web Tools <small>미니게임</small></span>
+    </a>
+    <nav class="header-nav" aria-label="게임">
+      <a href="index.html">미니게임 허브</a>
+      <a href="squishy-simulator.html" aria-current="page">스퀴시</a>
+      <a href="pottery-wheel-game.html">도자기 물레</a>
+      <a href="reaction-test.html">반응속도</a>
+      <a href="game-2048.html">2048</a>
+      <a href="../en/squishy-simulator.html" hreflang="en" lang="en">English</a>
+      <a href="../">도구 허브</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="../">🧰 도구</a>
+    <a href="../games/" aria-current="page">🎮 게임</a>
+    <a href="../tests/">🧠 테스트</a>
+    <a href="../guides/">📖 가이드</a>
+  </div>
+</nav>
+
+<main class="wrap game-main">
+  <section class="page-head">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>미니게임 08 · 스퀴시 시뮬레이터</p>
+    <h1>스퀴시 시뮬레이터<br><em>누르고, 문지르고, 쭉 늘려보세요</em></h1>
+    <p class="lede">내 사진을 불러와 말랑이처럼 누르고 만지고 늘릴 수 있어요. 사진은 서버로 전송되지 않고 이 기기의 메모리에서만 처리되며, 페이지를 나가면 바로 사라집니다.</p>
+    <ul class="badges">
+      <li>사진 로컬 업로드</li>
+      <li>누르기 · 만지기 · 당기기</li>
+      <li>실시간 ASMR 소리</li>
+      <li>스냅샷 PNG 저장</li>
+    </ul>
+  </section>
+
+  <div class="sq-layout">
+    <section class="sq-stage-card" aria-label="스퀴시 놀이 영역">
+      <div class="sq-stage" id="squishyStage">
+        <div class="sq-canvas-wrap" id="canvasWrap">
+          <canvas id="squishyCanvas" role="img" aria-label="말랑이 스퀴시 — 누르고 문지르고 늘려 보세요. 사진을 여기로 끌어다 놓아도 됩니다."></canvas>
+          <div class="sq-drop" id="dropHint" aria-hidden="true">🖼 여기에 사진을 놓으면 말랑이가 돼요</div>
+        </div>
+        <div class="sq-stage-top">
+          <span class="sq-privacy" id="privacyBadge">🔒 사진은 서버로 전송되지 않아요 · 100% 기기 메모리 처리 · 나가면 즉시 삭제</span>
+          <button type="button" id="soundToggle" class="sq-sound" aria-pressed="true">🔊 소리 켜짐</button>
+        </div>
+        <div class="sq-stage-bottom">
+          <div class="sq-mode-hint" id="modeHint" aria-live="polite">꾹 누르면 말랑하게 들어가요 · 가로로 쓱 문지르면 만지기 · 가장자리를 잡아 끌면 당기기</div>
+        </div>
+      </div>
+
+      <div class="sq-modebar" role="group" aria-label="상호작용 방식 선택">
+        <button type="button" class="sq-mode is-on" data-mode="press" aria-pressed="true"><b>👆 누르기</b><small>꾹 눌러 움푹</small></button>
+        <button type="button" class="sq-mode" data-mode="rub" aria-pressed="false"><b>✋ 만지기</b><small>쓱쓱 문지르기</small></button>
+        <button type="button" class="sq-mode" data-mode="stretch" aria-pressed="false"><b>🤏 당기기</b><small>쭉 늘리기</small></button>
+      </div>
+
+      <div class="sq-actions">
+        <button type="button" id="resetBtn" class="btn btn-secondary btn-sm">↺ 처음 모양으로</button>
+        <button type="button" id="saveBtn" class="btn btn-primary btn-sm">📷 스냅샷 PNG 저장</button>
+      </div>
+    </section>
+
+    <aside class="sq-side">
+      <section class="panel sq-panel" aria-labelledby="photoTitle">
+        <h2 id="photoTitle"><span class="sq-step" aria-hidden="true">1</span>내 사진 넣기</h2>
+        <div class="sq-upload-row">
+          <button type="button" id="uploadBtn" class="btn btn-primary">🖼 사진 업로드</button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm" hidden>프리셋으로</button>
+        </div>
+        <p class="sq-note">PNG · JPG · WebP · GIF를 지원해요. 이미지를 화면 위로 끌어다 놓아도 돼요.</p>
+        <p class="sq-privacy-note">🔒 사진은 브라우저 메모리(RAM)에서만 처리됩니다. 서버 전송·localStorage·IndexedDB 저장 없이, 새로고침하거나 페이지를 나가면 즉시 삭제돼요.</p>
+
+        <p class="sq-subhead">말랑이 모양</p>
+        <div class="sq-grid sq-grid-4" role="group" aria-label="모양 마스크">
+          <button type="button" class="sq-chip sq-shape is-on" data-shape="mochi" aria-pressed="true"><span class="sq-mask sq-mask--mochi" aria-hidden="true"></span>모찌 원형</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="jelly" aria-pressed="false"><span class="sq-mask sq-mask--jelly" aria-hidden="true"></span>젤리 사각</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="cushion" aria-pressed="false"><span class="sq-mask sq-mask--cushion" aria-hidden="true"></span>쿠션</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="heart" aria-pressed="false"><span class="sq-mask sq-mask--heart" aria-hidden="true"></span>하트</button>
+        </div>
+
+        <div class="sq-photo-opts" id="photoOpts" hidden>
+          <p class="sq-subhead">사진 위치 · 확대</p>
+          <div class="sq-range-row">
+            <label for="zoomRange">확대</label>
+            <input type="range" id="zoomRange" min="100" max="300" step="5" value="100">
+            <output id="zoomOut" for="zoomRange">100%</output>
+          </div>
+          <div class="sq-btn-row">
+            <button type="button" id="panToggle" class="btn btn-secondary btn-sm" aria-pressed="false">✥ 사진 위치 옮기기</button>
+            <button type="button" id="frameResetBtn" class="btn btn-ghost btn-sm">⌖ 위치 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sq-panel" aria-labelledby="feelTitle">
+        <h2 id="feelTitle"><span class="sq-step" aria-hidden="true">2</span>프리셋 · 재질</h2>
+        <p class="sq-subhead">말랑이 프리셋</p>
+        <div class="sq-grid sq-grid-4" role="group" aria-label="말랑이 프리셋">
+          <button type="button" class="sq-chip sq-preset is-on" data-preset="mochi" aria-pressed="true"><span class="sq-swatch sq-swatch--mochi" aria-hidden="true"></span>클래식 모찌</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="jelly" aria-pressed="false"><span class="sq-swatch sq-swatch--jelly" aria-hidden="true"></span>젤리 큐브</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="cloud" aria-pressed="false"><span class="sq-swatch sq-swatch--cloud" aria-hidden="true"></span>구름 폼</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="crunch" aria-pressed="false"><span class="sq-swatch sq-swatch--crunch" aria-hidden="true"></span>슈가 크런치</button>
+        </div>
+
+        <p class="sq-subhead">재질 촉감 (물리)</p>
+        <div class="sq-grid sq-grid-2" role="group" aria-label="재질 촉감">
+          <button type="button" class="sq-chip sq-mat" data-mat="foam" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🫧</span><span class="sq-mat-body">폼<small>깊게 꾹 · 천천히 복원</small></span></button>
+          <button type="button" class="sq-chip sq-mat is-on" data-mat="jelly" aria-pressed="true"><span class="sq-mat-emoji" aria-hidden="true">🍮</span><span class="sq-mat-body">젤리<small>출렁출렁 잘 흔들려요</small></span></button>
+          <button type="button" class="sq-chip sq-mat" data-mat="mochi" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🍡</span><span class="sq-mat-body">모찌<small>쭉쭉 늘어나요</small></span></button>
+          <button type="button" class="sq-chip sq-mat" data-mat="crunch" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🧁</span><span class="sq-mat-body">크런치<small>단단 + 사탕 반짝</small></span></button>
+        </div>
+      </section>
+
+      <section class="panel sq-panel" aria-labelledby="decoTitle">
+        <h2 id="decoTitle"><span class="sq-step" aria-hidden="true">3</span>스트레스 스티커 · 얼굴</h2>
+        <p class="sq-subhead">빠른 스티커 (누르면 붙어요)</p>
+        <div class="sq-sticker-row" role="group" aria-label="빠른 스티커">
+          <button type="button" class="sq-tag sq-sticker" data-tag="월요일">월요일</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="야근">야근</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="KPI">KPI</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="텅장">텅장</button>
+        </div>
+        <div class="sq-sticker-form">
+          <label class="sr-only" for="stickerInput">스티커 문구 직접 입력 (10자 이내)</label>
+          <input type="text" id="stickerInput" maxlength="10" placeholder="직접 입력 (10자까지)" autocomplete="off">
+          <button type="button" id="stickerApply" class="btn btn-secondary btn-sm">붙이기</button>
+          <button type="button" id="stickerClear" class="btn btn-ghost btn-sm">없음</button>
+        </div>
+        <div class="sq-toggle">
+          <span>😊 표정 얼굴 보기<small>사진을 올리면 자동으로 숨겨져요</small></span>
+          <button type="button" class="sq-switch" id="faceToggle" role="switch" aria-checked="true" aria-label="얼굴 표시"></button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="sq-info sq-info-2" aria-label="사용 안내">
+    <article class="info-card">
+      <h2>👆 누르기 · ✋ 만지기 · 🤏 당기기 — 세 가지 촉감</h2>
+      <ul>
+        <li><strong>누르기</strong> — 꾹 누르고 있을수록 정확히 누른 자리가 깊게 들어가고 옆으로 부풀며, 손을 떼면 재질에 맞게 출렁이며 돌아옵니다.</li>
+        <li><strong>만지기</strong> — 표면을 부드럽게 쓸면 손끝을 따라 물결과 딤플 자국, 따뜻한 윤기가 흐르고 잔잔한 문지름 소리가 납니다.</li>
+        <li><strong>당기기</strong> — 가장자리나 아무 곳이나 잡고 바깥으로 쭉 당기면 반대편이 고정된 채 모찌처럼 늘어나고, 놓으면 탱글하게 되돌아옵니다.</li>
+        <li>누르기 모드에서도 가로로 쓱 문지르면 만지기로, 가장자리를 잡아 끌면 당기기로 <strong>자동 전환</strong>돼요.</li>
+      </ul>
+    </article>
+    <article class="info-card">
+      <h2>🔒 내 사진이 말랑이가 되는 방법 — 서버 전송 0%</h2>
+      <p>사진을 고르면 브라우저가 <strong>메모리에서만</strong> 읽어 512×512 텍스처로 줄인 뒤, 21×21 격자 소프트바디 스프링 메시의 삼각형 타일 800개에 실시간으로 입혀 변형합니다. CSS 확대·축소가 아니라 사진 자체가 손끝 모양대로 휘고 늘어납니다.</p>
+      <p>사진은 <strong>서버 전송 · localStorage · sessionStorage · IndexedDB 어디에도 저장되지 않습니다.</strong> 페이지를 새로고침하거나 나가면 사진 데이터는 즉시 사라지고, 다른 사진으로 바꾸면 이전 사진의 메모리 참조도 바로 해제됩니다.</p>
+    </article>
+    <article class="info-card">
+      <h2>🍡 재질 4종 &amp; 프리셋 4종</h2>
+      <p><strong>폼</strong>은 깊게 들어가고 2.5~3.5초에 걸쳐 천천히 복원되고, <strong>젤리</strong>는 옆으로 부풀며 여러 번 출렁입니다. <strong>모찌</strong>는 늘어남이 크고 부드럽게 탄성 복원되며, <strong>크런치</strong>는 단단해서 빨리 돌아오고 누를 때 사탕 가루 같은 입자가 반짝 터집니다.</p>
+      <p>사진 없이도 클래식 모찌 · 젤리 큐브 · 구름 폼 · 슈가 크런치 프리셋으로 바로 놀 수 있고, 모양도 모찌 원형 · 젤리 사각 · 쿠션 · 하트 중에서 고를 수 있어요. 소리는 외부 오디오 파일 없이 Web Audio API로 그 자리에서 합성하고, 안드로이드에서는 진동으로도 촉감을 전해 줍니다.</p>
+    </article>
+    <article class="info-card">
+      <h2>🎮 이럴 때 써 보세요</h2>
+      <ul>
+        <li>월요일 아침, 야근 중, 발표 직전 — 스트레스 스티커를 붙여 놓고 꾹꾹 누르고 싶을 때</li>
+        <li>친구 얼굴이나 반려동물 사진을 말랑이로 만들어 놀리고 싶을 때</li>
+        <li>ASMR 소리를 켜고 손가락으로 천천히 문지르며 머리를 비우고 싶을 때</li>
+        <li>누른 모습을 스냅샷 PNG로 저장해 단톡방에 공유하고 싶을 때</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="faq" aria-label="자주 묻는 질문">
+    <details>
+      <summary>업로드한 사진은 어디로 전송되나요?</summary>
+      <p>어디에도 전송되지 않습니다. 사진은 브라우저 메모리(RAM)에서만 읽혀 Canvas 2D 소프트바디 메시의 텍스처로 쓰이고, 서버 전송·localStorage·sessionStorage·IndexedDB 저장을 전혀 하지 않습니다. 페이지를 새로고침하거나 나가면 즉시 사라집니다.</p>
+    </details>
+    <details>
+      <summary>사진을 어떻게 누르고 늘리나요?</summary>
+      <p>화면 아래 <strong>누르기 · 만지기 · 당기기</strong> 버튼으로 모드를 고르거나, 누르기 모드에서 바로 꾹 누르면 움푹 들어가고 가로로 쓱 문지르면 만지기가 되며 가장자리를 잡아 끌면 당기기가 됩니다. 마우스와 손가락 터치를 모두 지원합니다.</p>
+    </details>
+    <details>
+      <summary>사진은 어떤 형식까지 불러올 수 있나요?</summary>
+      <p>PNG · JPG · WebP · GIF · BMP · AVIF를 지원합니다. 브라우저가 열 수 없는 HEIC·HEIF 사진은 오류 안내가 뜨며, JPG나 PNG로 변환한 뒤 올리면 됩니다. 40MB 이하 파일을 권장합니다.</p>
+    </details>
+    <details>
+      <summary>재질(폼·젤리·모찌·크런치)은 무엇이 다른가요?</summary>
+      <p>폼은 깊게 들어가고 2.5~3.5초에 걸쳐 천천히 복원되며, 젤리는 옆으로 부풀며 여러 번 출렁거립니다. 모찌는 늘어남이 크고 부드럽게 탄성 복원되며, 크런치는 단단해 빨리 돌아오고 누를 때 사탕 가루 같은 반짝 입자가 터집니다.</p>
+    </details>
+    <details>
+      <summary>소리가 안 나요. 어떻게 켜나요?</summary>
+      <p>브라우저 정책상 첫 터치나 클릭 이후에 소리가 시작됩니다. 화면 오른쪽 위 소리 버튼이 '소리 켜짐'인지 확인하고 한 번 누르거나 드래그해 보세요. 소리는 외부 오디오 파일 없이 Web Audio API로 실시간 합성됩니다.</p>
+    </details>
+    <details>
+      <summary>스냅샷 PNG와 스티커는 어떻게 쓰나요?</summary>
+      <p>스트레스 스티커에서 월요일·야근·KPI·텅장 같은 문구를 고르거나 10자 이내로 직접 입력하면 말랑이 표면에 붙어 함께 변형됩니다. 스냅샷 PNG 버튼을 누르면 지금 모습이 Free Web Tools 워터마크와 함께 이미지로 저장됩니다.</p>
+    </details>
+  </section>
+
+  <section aria-label="함께 즐기기">
+    <div class="related-grid">
+      <a class="related-link" href="index.html">
+        <span class="rl-emoji" aria-hidden="true">🎮</span>
+        <span class="rl-body"><span class="rl-title">미니게임 허브</span><span class="rl-desc">무료 미니게임 8종 한눈에 보기</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="pottery-wheel-game.html">
+        <span class="rl-emoji" aria-hidden="true">🏺</span>
+        <span class="rl-body"><span class="rl-title">도자기 물레 게임</span><span class="rl-desc">드래그로 빚고 구워 감정서 PNG까지</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="reaction-test.html">
+        <span class="rl-emoji" aria-hidden="true">⚡</span>
+        <span class="rl-body"><span class="rl-title">반응속도 테스트</span><span class="rl-desc">초록불 켜지면 바로 탭! 5회 평균</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="../en/squishy-simulator.html" hreflang="en">
+        <span class="rl-emoji" aria-hidden="true">🌍</span>
+        <span class="rl-body"><span class="rl-title">Squishy Simulator (English)</span><span class="rl-desc">English version of this page</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Free Web Tools · 사진과 기록은 이 브라우저 메모리에서만 처리됩니다.</span>
+      <div class="footer-links">
+        <a href="../../">홈</a>
+        <a href="../">도구 허브</a>
+        <a href="./">게임 허브</a>
+        <a href="../tests/">테스트</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/squishy.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Squishy Simulator — Upload a Photo, Press, Rub &amp; Stretch It (Free, 100% Local)</title>
+<meta name="description" content="Upload your own photo and turn it into a squishy you can press, rub and stretch. 4 material physics (foam, jelly, mochi, crunch), live ASMR sound, stress stickers and PNG snapshots. Your photo is processed in device memory only — never uploaded or stored.">
+<meta name="keywords" content="squishy simulator, photo squishy, squishy game, stress relief game, press squishy, stretch mochi, rub squishy, ASMR game, free browser game, local photo upload, no upload, client-side game, sensory game, fidget simulator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/squishy-simulator.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/squishy-simulator.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Squishy Simulator — Upload a Photo, Press, Rub &amp; Stretch It (Free, 100% Local)">
+<meta property="og:description" content="Turn any photo into a squishy: press, rub and pull it with real soft-body physics, 4 materials and live ASMR sound. Photo stays in device memory only.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/squishy-simulator.html">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Web Tools — Squishy Simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Squishy Simulator — Upload a Photo, Press, Rub &amp; Stretch It (Free, 100% Local)">
+<meta name="twitter:description" content="Turn any photo into a squishy: press, rub and pull it with real soft-body physics, 4 materials and live ASMR sound.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="Free Web Tools — Squishy Simulator">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../games/assets/squishy.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "Squishy Simulator — Photo Squishy",
+      "url": "https://ohs575-lab.github.io/tools/en/squishy-simulator.html",
+      "description": "Load your own photo and squish, rub and stretch it like a squishy toy, 100% in the browser. A Canvas 2D soft-body spring mesh deforms the photo in real time, with four material physics (foam, jelly, mochi, crunch), live Web Audio ASMR, stress stickers and PNG snapshots. Photos are held in device memory only — never uploaded or stored.",
+      "genre": "Sensory stress-relief simulator",
+      "gamePlatform": "Web browser (desktop & mobile)",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Local photo upload with real-time soft-body mesh deformation (zero uploads)",
+        "Three interactions: press, rub/pet and stretch/pull",
+        "Four material physics: foam, jelly, mochi, crunch",
+        "Four shape masks: mochi circle, jelly square, cushion, heart",
+        "Four original presets: Classic Mochi, Jelly Cube, Cloud Foam, Sugar Crunch",
+        "Live Web Audio API ASMR sound and Android haptic feedback",
+        "Stress sticker tags (MONDAY, OVERTIME, BUGS, DEADLINE or custom text)",
+        "Snapshot PNG download"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools hub", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Games", "item": "https://ohs575-lab.github.io/tools/games/" },
+        { "@type": "ListItem", "position": 4, "name": "Squishy Simulator", "item": "https://ohs575-lab.github.io/tools/en/squishy-simulator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where is my uploaded photo sent?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. Your photo is read into browser memory (RAM) only and used as the texture of the Canvas 2D soft-body mesh. It is never uploaded to a server and never written to localStorage, sessionStorage or IndexedDB. Refreshing or leaving the page drops it immediately." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I press and stretch the photo?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pick Press, Rub or Stretch below the stage — or stay in Press mode: press and hold to dent, swipe across to rub, or grab the edge and drag to stretch. Mouse and touch are both supported." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats can I upload?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PNG, JPG, WebP, GIF, BMP and AVIF work. HEIC/HEIF photos that the browser cannot decode show a clear error — convert them to JPG or PNG first. Files up to 40 MB are recommended." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between foam, jelly, mochi and crunch?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Foam takes a deep dent and rises slowly over 2.5–3.5 seconds. Jelly bulges sideways and wobbles several times. Mochi stretches far and snaps back smoothly. Crunch is firm and quick, bursting sparkling sugar-like particles when pressed." }
+        },
+        {
+          "@type": "Question",
+          "name": "I can't hear any sound. How do I turn it on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Browsers only allow audio after the first tap or click. Check the sound button at the top right says 'Sound on', then tap or drag the squishy once. All sound is synthesized live with the Web Audio API — no audio files are downloaded." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the stress stickers and PNG snapshot work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pick a quick tag such as MONDAY, OVERTIME, BUGS or DEADLINE, or type up to 10 characters — the sticker sticks to the squishy surface and deforms with it. The Save snapshot PNG button downloads the current moment with a subtle Free Web Tools watermark." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">🫧</span>
+      <span class="brand-text">Free Web Tools <small>Mini games</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Games">
+      <a href="../games/">Games hub</a>
+      <a href="squishy-simulator.html" aria-current="page">Squishy</a>
+      <a href="../games/pottery-wheel-game.html">Pottery</a>
+      <a href="../games/reaction-test.html">Reaction</a>
+      <a href="../games/game-2048.html">2048</a>
+      <a href="../games/squishy-simulator.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="Category shortcuts">
+  <div class="fwt-catnav-inner">
+    <a href="../">🧰 Tools</a>
+    <a href="../games/" aria-current="page">🎮 Games</a>
+    <a href="../tests/">🧠 Quizzes</a>
+    <a href="../guides/">📖 Guides</a>
+  </div>
+</nav>
+
+<main class="wrap game-main">
+  <section class="page-head">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Mini game 08 · Squishy Simulator</p>
+    <h1>Squishy Simulator<br><em>Press it, rub it, stretch it</em></h1>
+    <p class="lede">Load your own photo and squish it like a soft toy. Your photo never leaves your device — it lives in browser memory only and disappears when you leave the page.</p>
+    <ul class="badges">
+      <li>Local photo upload</li>
+      <li>Press · Rub · Stretch</li>
+      <li>Live ASMR sound</li>
+      <li>PNG snapshot</li>
+    </ul>
+  </section>
+
+  <div class="sq-layout">
+    <section class="sq-stage-card" aria-label="Squishy play stage">
+      <div class="sq-stage" id="squishyStage">
+        <div class="sq-canvas-wrap" id="canvasWrap">
+          <canvas id="squishyCanvas" role="img" aria-label="Squishy toy — press, rub and stretch it. You can also drop a photo here."></canvas>
+          <div class="sq-drop" id="dropHint" aria-hidden="true">🖼 Drop a photo here to turn it into a squishy</div>
+        </div>
+        <div class="sq-stage-top">
+          <span class="sq-privacy" id="privacyBadge">🔒 100% in device memory · never uploaded or stored · gone when you leave</span>
+          <button type="button" id="soundToggle" class="sq-sound" aria-pressed="true">🔊 Sound on</button>
+        </div>
+        <div class="sq-stage-bottom">
+          <div class="sq-mode-hint" id="modeHint" aria-live="polite">Press and hold to squish · rub across to pet · grab the edge and pull to stretch</div>
+        </div>
+      </div>
+
+      <div class="sq-modebar" role="group" aria-label="Choose interaction mode">
+        <button type="button" class="sq-mode is-on" data-mode="press" aria-pressed="true"><b>👆 Press</b><small>push a deep dent</small></button>
+        <button type="button" class="sq-mode" data-mode="rub" aria-pressed="false"><b>✋ Rub</b><small>glide and pet it</small></button>
+        <button type="button" class="sq-mode" data-mode="stretch" aria-pressed="false"><b>🤏 Stretch</b><small>pull it outward</small></button>
+      </div>
+
+      <div class="sq-actions">
+        <button type="button" id="resetBtn" class="btn btn-secondary btn-sm">↺ Reset shape</button>
+        <button type="button" id="saveBtn" class="btn btn-primary btn-sm">📷 Save snapshot PNG</button>
+      </div>
+    </section>
+
+    <aside class="sq-side">
+      <section class="panel sq-panel" aria-labelledby="photoTitle">
+        <h2 id="photoTitle"><span class="sq-step" aria-hidden="true">1</span>Add your photo</h2>
+        <div class="sq-upload-row">
+          <button type="button" id="uploadBtn" class="btn btn-primary">🖼 Upload photo</button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm" hidden>Back to preset</button>
+        </div>
+        <p class="sq-note">PNG · JPG · WebP · GIF are supported. You can also drag and drop an image onto the stage.</p>
+        <p class="sq-privacy-note">🔒 Your photo is processed in browser memory (RAM) only. Nothing is uploaded, and nothing is written to localStorage or IndexedDB — refreshing or leaving the page deletes it instantly.</p>
+
+        <p class="sq-subhead">Shape mask</p>
+        <div class="sq-grid sq-grid-4" role="group" aria-label="Shape mask">
+          <button type="button" class="sq-chip sq-shape is-on" data-shape="mochi" aria-pressed="true"><span class="sq-mask sq-mask--mochi" aria-hidden="true"></span>Mochi</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="jelly" aria-pressed="false"><span class="sq-mask sq-mask--jelly" aria-hidden="true"></span>Jelly</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="cushion" aria-pressed="false"><span class="sq-mask sq-mask--cushion" aria-hidden="true"></span>Cushion</button>
+          <button type="button" class="sq-chip sq-shape" data-shape="heart" aria-pressed="false"><span class="sq-mask sq-mask--heart" aria-hidden="true"></span>Heart</button>
+        </div>
+
+        <div class="sq-photo-opts" id="photoOpts" hidden>
+          <p class="sq-subhead">Photo framing · zoom</p>
+          <div class="sq-range-row">
+            <label for="zoomRange">Zoom</label>
+            <input type="range" id="zoomRange" min="100" max="300" step="5" value="100">
+            <output id="zoomOut" for="zoomRange">100%</output>
+          </div>
+          <div class="sq-btn-row">
+            <button type="button" id="panToggle" class="btn btn-secondary btn-sm" aria-pressed="false">✥ Move photo</button>
+            <button type="button" id="frameResetBtn" class="btn btn-ghost btn-sm">⌖ Reset framing</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sq-panel" aria-labelledby="feelTitle">
+        <h2 id="feelTitle"><span class="sq-step" aria-hidden="true">2</span>Presets &amp; material</h2>
+        <p class="sq-subhead">Squishy preset</p>
+        <div class="sq-grid sq-grid-4" role="group" aria-label="Squishy presets">
+          <button type="button" class="sq-chip sq-preset is-on" data-preset="mochi" aria-pressed="true"><span class="sq-swatch sq-swatch--mochi" aria-hidden="true"></span>Classic Mochi</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="jelly" aria-pressed="false"><span class="sq-swatch sq-swatch--jelly" aria-hidden="true"></span>Jelly Cube</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="cloud" aria-pressed="false"><span class="sq-swatch sq-swatch--cloud" aria-hidden="true"></span>Cloud Foam</button>
+          <button type="button" class="sq-chip sq-preset" data-preset="crunch" aria-pressed="false"><span class="sq-swatch sq-swatch--crunch" aria-hidden="true"></span>Sugar Crunch</button>
+        </div>
+
+        <p class="sq-subhead">Material physics</p>
+        <div class="sq-grid sq-grid-2" role="group" aria-label="Material physics">
+          <button type="button" class="sq-chip sq-mat" data-mat="foam" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🫧</span><span class="sq-mat-body">Foam<small>deep dent · slow rise</small></span></button>
+          <button type="button" class="sq-chip sq-mat is-on" data-mat="jelly" aria-pressed="true"><span class="sq-mat-emoji" aria-hidden="true">🍮</span><span class="sq-mat-body">Jelly<small>bulgy, multi-wobble</small></span></button>
+          <button type="button" class="sq-chip sq-mat" data-mat="mochi" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🍡</span><span class="sq-mat-body">Mochi<small>stretchy elastic snap-back</small></span></button>
+          <button type="button" class="sq-chip sq-mat" data-mat="crunch" aria-pressed="false"><span class="sq-mat-emoji" aria-hidden="true">🧁</span><span class="sq-mat-body">Crunch<small>firm + sparkle burst</small></span></button>
+        </div>
+      </section>
+
+      <section class="panel sq-panel" aria-labelledby="decoTitle">
+        <h2 id="decoTitle"><span class="sq-step" aria-hidden="true">3</span>Stress sticker · face</h2>
+        <p class="sq-subhead">Quick stickers (tap to stick)</p>
+        <div class="sq-sticker-row" role="group" aria-label="Quick stickers">
+          <button type="button" class="sq-tag sq-sticker" data-tag="MONDAY">MONDAY</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="OVERTIME">OVERTIME</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="BUGS">BUGS</button>
+          <button type="button" class="sq-tag sq-sticker" data-tag="DEADLINE">DEADLINE</button>
+        </div>
+        <div class="sq-sticker-form">
+          <label class="sr-only" for="stickerInput">Custom sticker text (up to 10 characters)</label>
+          <input type="text" id="stickerInput" maxlength="10" placeholder="Type up to 10 chars" autocomplete="off">
+          <button type="button" id="stickerApply" class="btn btn-secondary btn-sm">Stick</button>
+          <button type="button" id="stickerClear" class="btn btn-ghost btn-sm">None</button>
+        </div>
+        <div class="sq-toggle">
+          <span>😊 Show cute face<small>Hidden automatically in photo mode</small></span>
+          <button type="button" class="sq-switch" id="faceToggle" role="switch" aria-checked="true" aria-label="Show face"></button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="sq-info sq-info-2" aria-label="How it works">
+    <article class="info-card">
+      <h2>👆 Press · ✋ Rub · 🤏 Stretch — three ways to touch</h2>
+      <ul>
+        <li><strong>Press</strong> — hold to push a deeper dent right where you touch, with a side bulge, then let go and watch it rise or wobble back.</li>
+        <li><strong>Rub</strong> — glide gently across the surface to leave travelling ripples, a soft dimple trail, a warm gloss shimmer and a quiet rustling sound.</li>
+        <li><strong>Stretch</strong> — grab any spot or the edge and pull outward; the opposite side stays anchored while the mesh stretches elastically with a rubbery pitch glide, then snaps back with a springy wobble.</li>
+        <li>Even in Press mode, dragging across rubs and grabbing the edge pulls — the gesture switches <strong>automatically</strong>.</li>
+      </ul>
+    </article>
+    <article class="info-card">
+      <h2>🔒 How your photo becomes a squishy — zero uploads</h2>
+      <p>When you pick a photo, the browser reads it <strong>in memory only</strong>, downscales it to a 512×512 texture and maps it onto 800 triangles of a 21×21 spring-mesh soft body. It is not a CSS scale trick: the photo itself bends and stretches with your fingertip.</p>
+      <p>Your photo is <strong>never uploaded and never written to localStorage, sessionStorage or IndexedDB.</strong> Refresh or leave the page and the photo data is gone; replacing the photo releases the previous object URL immediately.</p>
+    </article>
+    <article class="info-card">
+      <h2>🍡 4 materials &amp; 4 presets</h2>
+      <p><strong>Foam</strong> takes a deep dent and rises slowly over 2.5–3.5 seconds. <strong>Jelly</strong> bulges sideways with a bouncy multi-wobble. <strong>Mochi</strong> stretches the most and snaps back smoothly. <strong>Crunch</strong> feels firm, recovers fast and bursts sparkling sugar particles on press.</p>
+      <p>No photo handy? Play with the original presets — Classic Mochi, Jelly Cube, Cloud Foam and Sugar Crunch — and pick a Mochi, Jelly, Cushion or Heart mask. All ASMR sound is synthesized live with the Web Audio API (no audio files), and Android devices get gentle haptic feedback.</p>
+    </article>
+    <article class="info-card">
+      <h2>🎮 When to use it</h2>
+      <ul>
+        <li>Monday morning, overtime or right before a deadline — stick the tag on and press away</li>
+        <li>Turn a friend's face or your pet's photo into a squishy toy</li>
+        <li>Turn the sound on and slowly rub the surface to clear your head</li>
+        <li>Save a snapshot PNG of the squished moment and share it</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="faq" aria-label="Frequently asked questions">
+    <details>
+      <summary>Where is my uploaded photo sent?</summary>
+      <p>Nowhere. Your photo is read into browser memory (RAM) only and used as the texture of the Canvas 2D soft-body mesh. It is never uploaded to a server and never written to localStorage, sessionStorage or IndexedDB. Refreshing or leaving the page drops it immediately.</p>
+    </details>
+    <details>
+      <summary>How do I press and stretch the photo?</summary>
+      <p>Pick <strong>Press, Rub or Stretch</strong> below the stage — or stay in Press mode: press and hold to dent, swipe across to rub, or grab the edge and drag to stretch. Mouse and touch are both supported.</p>
+    </details>
+    <details>
+      <summary>Which image formats can I upload?</summary>
+      <p>PNG, JPG, WebP, GIF, BMP and AVIF work. HEIC/HEIF photos that the browser cannot decode show a clear error — convert them to JPG or PNG first. Files up to 40 MB are recommended.</p>
+    </details>
+    <details>
+      <summary>What is the difference between foam, jelly, mochi and crunch?</summary>
+      <p>Foam takes a deep dent and rises slowly over 2.5–3.5 seconds. Jelly bulges sideways and wobbles several times. Mochi stretches far and snaps back smoothly. Crunch is firm and quick, bursting sparkling sugar-like particles when pressed.</p>
+    </details>
+    <details>
+      <summary>I can't hear any sound. How do I turn it on?</summary>
+      <p>Browsers only allow audio after the first tap or click. Check the sound button at the top right says 'Sound on', then tap or drag the squishy once. All sound is synthesized live with the Web Audio API — no audio files are downloaded.</p>
+    </details>
+    <details>
+      <summary>How do the stress stickers and PNG snapshot work?</summary>
+      <p>Pick a quick tag such as MONDAY, OVERTIME, BUGS or DEADLINE, or type up to 10 characters — the sticker sticks to the squishy surface and deforms with it. The Save snapshot PNG button downloads the current moment with a subtle Free Web Tools watermark.</p>
+    </details>
+  </section>
+
+  <section aria-label="More to play">
+    <div class="related-grid">
+      <a class="related-link" href="../games/">
+        <span class="rl-emoji" aria-hidden="true">🎮</span>
+        <span class="rl-body"><span class="rl-title">Mini games hub</span><span class="rl-desc">All 8 free browser mini games</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="../games/pottery-wheel-game.html">
+        <span class="rl-emoji" aria-hidden="true">🏺</span>
+        <span class="rl-body"><span class="rl-title">Pottery Wheel Game</span><span class="rl-desc">Shape, fire and appraise a pot</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="../games/reaction-test.html">
+        <span class="rl-emoji" aria-hidden="true">⚡</span>
+        <span class="rl-body"><span class="rl-title">Reaction Time Test</span><span class="rl-desc">Tap when red turns green</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-link" href="../games/squishy-simulator.html" hreflang="ko">
+        <span class="rl-emoji" aria-hidden="true">🌍</span>
+        <span class="rl-body"><span class="rl-title">스퀴시 시뮬레이터 (한국어)</span><span class="rl-desc">Korean version of this page</span></span>
+        <span class="rl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Free Web Tools · Photos and records are processed in this browser's memory only.</span>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../">Tools hub</a>
+        <a href="../games/">Games hub</a>
+        <a href="../tests/">Quizzes</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../games/assets/squishy.js?v=1"></script>
+</body>
+</html>
