@@ -228,7 +228,9 @@
   function regionWeightNorm(nx, ny) {
     var reg = state.region;
     if (!reg) return 1;
-    var e = regionEdgeDistNorm(nx, ny, reg);
+    var minR = Math.min(reg.rrx, reg.rry);
+    // 0이 되는 선을 경계보다 2% 안쪽으로 당겨, 경계 바로 밖 픽셀이 메시 삼각형에 끌려 흐려지지 않게 함
+    var e = regionEdgeDistNorm(nx, ny, reg) - minR * 0.02;
     if (e <= 0) return 0;
     var b = regionBand(reg);
     if (e >= b) return 1;
