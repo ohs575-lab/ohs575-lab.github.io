@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Changer — Free Local Voice Effects &amp; WAV Export (No Upload)</title>
+<meta name="description" content="Record or upload audio and turn your voice into 8 fun effects — chipmunk, robot, deep cave, radio, telephone, alien and echo — then download the result as a WAV file. 100% in your browser, nothing is uploaded.">
+<meta name="keywords" content="voice changer, online voice changer, local voice changer, change voice online, robot voice, chipmunk voice, helium voice, deep voice, alien voice, telephone voice, echo voice effect, voice changer wav, record voice changer, no upload">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/en/voice-changer.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/voice-changer.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/voice-changer.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/voice-changer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Voice Changer — Free Local Voice Effects &amp; WAV Export (No Upload)">
+<meta property="og:description" content="Record or upload audio, try 8 voice effects and download a WAV. 100% in device memory, no upload, no sign-up.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/en/voice-changer.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Voice Changer — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voice Changer — Free Local Voice Effects &amp; WAV Export (No Upload)">
+<meta name="twitter:description" content="Record or upload audio, try 8 voice effects and download a WAV. 100% in device memory, no upload, no sign-up.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="Voice Changer — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/voice-changer.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/en/voice-changer.html#app",
+      "name": "Voice Changer (Local, In-Browser)",
+      "url": "https://ohs575-lab.github.io/tools/en/voice-changer.html",
+      "description": "Record or upload audio and apply 8 voice effects — chipmunk, deep cave, robot, radio, telephone, alien and echo — then export a WAV file. Everything runs in your browser's memory; nothing is uploaded.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API. Runs locally in the browser.",
+      "inLanguage": ["en", "ko"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "8 voice presets: Normal, Chipmunk, Deep Cave, Robot, Radio, Telephone, Alien, Echo",
+        "Direct microphone recording and local audio file upload (WAV, MP3, M4A, OGG, WebM)",
+        "Independent pitch (-12 to +12 semitones) and speed (0.6x to 1.6x) controls",
+        "Echo / reverb mix and robot ring-modulation intensity sliders",
+        "Live waveform canvas with play, stop and loop preview",
+        "Offline WAV export (16-bit PCM) rendered in the browser",
+        "100% client-side: no upload, no storage, no external requests, no AI voice cloning"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Web Tools", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Voice Changer", "item": "https://ohs575-lab.github.io/tools/en/voice-changer.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my audio uploaded to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Choosing a file, microphone recording, voice processing and WAV export all happen inside your browser. Your voice is never sent over the network, and no external libraries or analytics scripts are loaded." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an AI voice cloning service?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is a voice changer that applies audio effects (signal processing) such as pitch shift, speed change, ring modulation, filters and echo. It does not learn or imitate any person's voice and does not use AI voice cloning." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which audio formats are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any audio format your browser can decode, including WAV, MP3, M4A, OGG and WebM. Files up to 60 MB are recommended, and unsupported files show a clear message." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why doesn't the speed change when I raise the pitch?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pitch and speed are processed separately. Pitch is changed by resampling plus WSOLA time stretching so the duration stays the same, while speed changes only the duration and keeps the pitch. You can adjust both with separate sliders." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the exported WAV file saved?",
+          "acceptedAnswer": { "@type": "Answer", "text": "To your device's browser download folder. The page never stores or keeps your audio; when you close the tab, the audio in memory and its temporary file URLs are released immediately." }
+        },
+        {
+          "@type": "Question",
+          "name": "Microphone recording doesn't work.",
+          "acceptedAnswer": { "@type": "Answer", "text": "Allow microphone access from your browser's address bar. If permission is denied or the device has no microphone, you can use file upload instead with the same features." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#vc-app">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools home">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">Free Web Tools</span>
+    </a>
+    <a class="vc-lang-switch" href="../voice-changer.html" hreflang="ko" lang="ko" aria-label="한국어로 보기">한국어</a>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="Category shortcuts">
+  <div class="fwt-catnav-inner">
+    <a href="./" aria-current="page">🧰 Tools</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="../tests/">🧠 Quizzes</a>
+    <a href="../guides/">📖 Guides</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <section class="vc-hero">
+      <p class="vc-kicker">🎙️ Free web tool · No install · No sign-up</p>
+      <h1>Voice Changer</h1>
+      <p class="vc-lede">Record your voice or upload an audio file, apply one of <strong>8 voice effects</strong>, preview it instantly and download the result as a <strong>WAV file</strong>. Everything happens on the device you're using right now.</p>
+      <p class="vc-privacy-badge" id="vc-privacy-badge">🔒 100% in device memory · audio never leaves your device · gone when you leave</p>
+    </section>
+
+    <section class="vc-layout" id="vc-app" data-state="empty" data-rendering="false" aria-label="Voice changer tool">
+      <!-- 1. Source -->
+      <article class="vc-card vc-source">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">1</span>
+          <h2>Add your voice</h2>
+        </header>
+        <div class="vc-source-actions">
+          <button type="button" id="vc-record" class="vc-btn vc-btn-primary vc-record-btn" aria-pressed="false">
+            <span class="vc-rec-dot" aria-hidden="true"></span><span id="vc-record-label">Start recording</span>
+          </button>
+          <span class="vc-or" aria-hidden="true">or</span>
+          <button type="button" id="vc-upload-btn" class="vc-btn">Upload file</button>
+          <input type="file" id="vc-file" class="vc-visually-hidden" accept="audio/*,.wav,.mp3,.m4a,.ogg,.oga,.opus,.webm,.aac,.flac" tabindex="-1" aria-hidden="true">
+        </div>
+        <div class="vc-drop" id="vc-drop" role="button" tabindex="0" aria-label="Drop an audio file here, or press to choose one">
+          <span class="vc-drop-icon" aria-hidden="true">⬆️</span>
+          <span class="vc-drop-text"><strong>Drop an audio file here</strong><small>WAV · MP3 · M4A · OGG · WebM · up to 60 MB</small></span>
+        </div>
+        <div class="vc-rec-live" id="vc-rec-live" hidden>
+          <span class="vc-rec-pulse" aria-hidden="true"></span>
+          <span>Recording…</span>
+          <span class="vc-rec-time" id="vc-rec-time">0:00.0</span>
+          <span class="vc-rec-hint">Up to 60 sec</span>
+        </div>
+        <div class="vc-fileinfo" id="vc-fileinfo" hidden>
+          <span class="vc-fileinfo-icon" aria-hidden="true">🎵</span>
+          <span class="vc-fileinfo-text">
+            <strong id="vc-file-name">—</strong>
+            <small id="vc-file-meta">—</small>
+          </span>
+          <button type="button" id="vc-clear" class="vc-btn vc-btn-ghost vc-btn-sm">Clear</button>
+        </div>
+      </article>
+
+      <!-- 2. Waveform & playback -->
+      <article class="vc-card vc-player">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">2</span>
+          <h2>Waveform preview</h2>
+          <span class="vc-status" id="vc-player-status" data-state="empty"><span class="vc-status-dot" aria-hidden="true"></span><span id="vc-status-text">No audio yet</span></span>
+        </header>
+        <div class="vc-wave-wrap">
+          <canvas id="vc-canvas" class="vc-canvas" height="120" role="img" aria-label="Audio waveform and playback position"></canvas>
+          <div class="vc-empty" id="vc-empty">Record or upload audio to see its waveform here</div>
+        </div>
+        <div class="vc-transport">
+          <div class="vc-times">
+            <span id="vc-time-current">0:00.0</span><span class="vc-time-sep">/</span><span id="vc-time-total">0:00.0</span>
+          </div>
+          <div class="vc-transport-btns">
+            <button type="button" id="vc-play" class="vc-btn vc-btn-primary" disabled>▶ Play</button>
+            <button type="button" id="vc-stop" class="vc-btn" disabled>■ Stop</button>
+            <button type="button" id="vc-loop" class="vc-btn vc-toggle" aria-pressed="false" disabled>🔁 Loop</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Presets -->
+      <article class="vc-card vc-presets-card">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">3</span>
+          <h2>Voice presets</h2>
+        </header>
+        <div class="vc-presets" role="group" aria-label="Choose a voice preset">
+          <button type="button" class="vc-preset" data-preset="normal" aria-pressed="true"><span class="vc-preset-emoji" aria-hidden="true">🎙️</span><span class="vc-preset-name">Normal</span><span class="vc-preset-sub">Unchanged</span></button>
+          <button type="button" class="vc-preset" data-preset="chipmunk" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🐿️</span><span class="vc-preset-name">Chipmunk / Helium</span><span class="vc-preset-sub">High, squeaky pitch</span></button>
+          <button type="button" class="vc-preset" data-preset="cave" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🕳️</span><span class="vc-preset-name">Deep Cave / Monster</span><span class="vc-preset-sub">Low, booming voice</span></button>
+          <button type="button" class="vc-preset" data-preset="robot" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🤖</span><span class="vc-preset-name">Robot</span><span class="vc-preset-sub">Metallic ring-mod</span></button>
+          <button type="button" class="vc-preset" data-preset="radio" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">📻</span><span class="vc-preset-name">Radio / Walkie-Talkie</span><span class="vc-preset-sub">Crunchy narrow band</span></button>
+          <button type="button" class="vc-preset" data-preset="telephone" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">☎️</span><span class="vc-preset-name">Telephone</span><span class="vc-preset-sub">Thin phone line</span></button>
+          <button type="button" class="vc-preset" data-preset="alien" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">👽</span><span class="vc-preset-name">Alien / Space</span><span class="vc-preset-sub">Wobbly vibrato</span></button>
+          <button type="button" class="vc-preset" data-preset="echo" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🏟️</span><span class="vc-preset-name">Echo / Concert Hall</span><span class="vc-preset-sub">Big hall reverb</span></button>
+        </div>
+      </article>
+
+      <!-- 4. Fine tune -->
+      <article class="vc-card vc-finetune">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">4</span>
+          <h2>Fine-tune</h2>
+          <button type="button" id="vc-reset" class="vc-btn vc-btn-ghost vc-btn-sm" disabled>Reset</button>
+        </header>
+        <div class="vc-sliders">
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-pitch">Pitch</label>
+              <output id="vc-pitch-out" for="vc-pitch">0 st</output>
+            </div>
+            <input type="range" id="vc-pitch" class="vc-range" min="-12" max="12" step="1" value="0">
+            <div class="vc-slider-scale"><span>-12 (lower)</span><span>+12 (higher)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-speed">Speed</label>
+              <output id="vc-speed-out" for="vc-speed">1.00×</output>
+            </div>
+            <input type="range" id="vc-speed" class="vc-range" min="0.6" max="1.6" step="0.05" value="1">
+            <div class="vc-slider-scale"><span>0.60× (slower)</span><span>1.60× (faster)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-echo">Echo / reverb</label>
+              <output id="vc-echo-out" for="vc-echo">0%</output>
+            </div>
+            <input type="range" id="vc-echo" class="vc-range" min="0" max="80" step="1" value="0">
+            <div class="vc-slider-scale"><span>0% (off)</span><span>80% (deep)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-mod">Robot / modulation</label>
+              <output id="vc-mod-out" for="vc-mod">0%</output>
+            </div>
+            <input type="range" id="vc-mod" class="vc-range" min="0" max="100" step="1" value="0">
+            <div class="vc-slider-scale"><span>0% (off)</span><span>100% (strong)</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Export -->
+      <article class="vc-card vc-export">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">5</span>
+          <h2>Save as WAV</h2>
+        </header>
+        <button type="button" id="vc-export" class="vc-btn vc-btn-primary vc-btn-lg" disabled>⬇️ Download WAV</button>
+        <p class="vc-hint">Your processed audio is turned into a <strong>.wav</strong> (16-bit PCM) right on your device and downloaded. No server conversion.</p>
+        <p class="vc-export-status" id="vc-export-status" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="vc-section" id="how-to">
+      <h2>How it works</h2>
+      <ol class="vc-steps">
+        <li><strong>Record or upload</strong>Record straight from your microphone, or drag and drop a WAV, MP3, M4A, OGG or WebM file.</li>
+        <li><strong>Pick a voice</strong>Tap one of the 8 presets, then fine-tune pitch, speed, echo and modulation with the sliders.</li>
+        <li><strong>Listen and save</strong>Press ▶ Play to preview, then “Download WAV”. The file is built on your device instantly.</li>
+      </ol>
+    </section>
+
+    <section class="vc-section" id="presets-guide">
+      <h2>The 8 voices</h2>
+      <ul class="vc-guide-grid">
+        <li>🐿️ <strong>Chipmunk / Helium</strong> — raised pitch for a light, fast voice</li>
+        <li>🕳️ <strong>Deep Cave / Monster</strong> — lowered pitch with a big resonant tail</li>
+        <li>🤖 <strong>Robot</strong> — ring modulation for a metallic machine voice</li>
+        <li>📻 <strong>Radio / Walkie-Talkie</strong> — narrow band with a crunchy edge</li>
+        <li>☎️ <strong>Telephone</strong> — thin and narrow like a phone handset</li>
+        <li>👽 <strong>Alien / Space</strong> — wobbly vibrato with a sweeping filter</li>
+        <li>🏟️ <strong>Echo / Concert Hall</strong> — feedback delay and reverb that spread wide</li>
+        <li>🎙️ <strong>Normal</strong> — no effects, exactly as it is</li>
+      </ul>
+    </section>
+
+    <section class="vc-section" id="privacy">
+      <h2>Privacy — your voice never leaves the device</h2>
+      <p>This tool has no server. Choosing a file, recording, processing and WAV export all finish inside your browser, and your audio stays in the tab's memory only for as long as you stay on the page.</p>
+      <ul class="vc-checks">
+        <li><strong>No upload</strong> — your audio files and recordings are never sent anywhere.</li>
+        <li><strong>No external requests</strong> — no ads, analytics, web fonts or external libraries are loaded.</li>
+        <li><strong>No storage</strong> — your audio is not saved to localStorage, sessionStorage or IndexedDB.</li>
+        <li><strong>Gone when you leave</strong> — closing the page releases the audio, the waveform and any temporary file URLs.</li>
+      </ul>
+    </section>
+
+    <section class="vc-section" id="not-ai">
+      <h2>Not AI voice cloning</h2>
+      <p>This is a voice changer that uses <strong>audio effects (signal processing)</strong>. It applies DSP effects such as pitch shift, speed change, ring modulation, filters and echo — it does not learn or imitate any specific person's voice and performs no AI voice cloning. Because your audio is never sent anywhere, it is not used for AI training either.</p>
+    </section>
+
+    <section class="vc-section" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="vc-faq">
+        <details>
+          <summary>Is my audio uploaded to a server?</summary>
+          <p>No. Choosing a file, microphone recording, voice processing and WAV export all happen inside your browser. Your voice is never sent over the network, and no external libraries or analytics scripts are loaded.</p>
+        </details>
+        <details>
+          <summary>Is this an AI voice cloning service?</summary>
+          <p>No. It is a voice changer that applies audio effects (signal processing) such as pitch shift, speed change, ring modulation, filters and echo. It does not learn or imitate any person's voice and does not use AI voice cloning.</p>
+        </details>
+        <details>
+          <summary>Which audio formats are supported?</summary>
+          <p>Any audio format your browser can decode, including WAV, MP3, M4A, OGG and WebM. Files up to 60 MB are recommended, and unsupported files show a clear message.</p>
+        </details>
+        <details>
+          <summary>Why doesn't the speed change when I raise the pitch?</summary>
+          <p>Pitch and speed are processed separately. Pitch is changed by resampling plus WSOLA time stretching so the duration stays the same, while speed changes only the duration and keeps the pitch. You can adjust both with separate sliders.</p>
+        </details>
+        <details>
+          <summary>Where is the exported WAV file saved?</summary>
+          <p>To your device's browser download folder. The page never stores or keeps your audio; when you close the tab, the audio in memory and its temporary file URLs are released immediately.</p>
+        </details>
+        <details>
+          <summary>Microphone recording doesn't work.</summary>
+          <p>Allow microphone access from your browser's address bar. If permission is denied or the device has no microphone, you can use file upload instead with the same features.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Free Web Tools · All processing happens in your browser only. · No audio stored · No server · No sign-up</span>
+    <div class="footer-links">
+      <a href="../../">Home</a>
+      <a href="./">All tools</a>
+      <a href="../games/">Games</a>
+      <a href="../tests/">Quizzes</a>
+      <a href="../guides/">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="vc-toast" id="vc-toast" role="status" aria-live="polite"></div>
+<script src="../assets/voice-changer.js?v=1" defer></script>
+</body>
+</html>

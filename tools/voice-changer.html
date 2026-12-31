@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>음성 변조기 — 무료 로컬 목소리 변조·WAV 저장 (서버 업로드 없음)</title>
+<meta name="description" content="녹음하거나 음성 파일을 올리면 다람쥐·로봇·동굴·전화기·외계인·메아리 등 8가지 목소리로 바꿔 미리 듣고 WAV로 저장하세요. 100% 기기 메모리에서 처리되고 서버로 전송되지 않습니다.">
+<meta name="keywords" content="음성 변조기, 목소리 변조, 음성 변조 사이트, 보이스 체인저, 로봇 목소리, 다람쥐 목소리, 외계인 목소리, 전화기 목소리, 음성 파일 변조, 녹음 변조, wav 저장, voice changer, local voice changer, online voice changer">
+<link rel="canonical" href="https://ohs575-lab.github.io/tools/voice-changer.html">
+<link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/voice-changer.html">
+<link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/voice-changer.html">
+<link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/voice-changer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="음성 변조기 — 무료 로컬 목소리 변조·WAV 저장 (서버 업로드 없음)">
+<meta property="og:description" content="녹음하거나 음성 파일을 올리면 8가지 목소리로 바꿔 미리 듣고 WAV로 저장하세요. 100% 기기 메모리 처리, 서버 전송 없음.">
+<meta property="og:url" content="https://ohs575-lab.github.io/tools/voice-changer.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="음성 변조기 — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="음성 변조기 — 무료 로컬 목소리 변조·WAV 저장 (서버 업로드 없음)">
+<meta name="twitter:description" content="녹음하거나 음성 파일을 올리면 8가지 목소리로 바꿔 미리 듣고 WAV로 저장하세요. 100% 기기 메모리 처리, 서버 전송 없음.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="음성 변조기 — Free Web Tools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='70'%20font-size='60'%20font-weight='800'%20text-anchor='middle'%20fill='white'%20font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/voice-changer.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ohs575-lab.github.io/tools/voice-changer.html#app",
+      "name": "음성 변조기 (Local Voice Changer)",
+      "url": "https://ohs575-lab.github.io/tools/voice-changer.html",
+      "description": "녹음하거나 음성 파일을 올려 다람쥐·동굴·로봇·라디오·전화기·외계인·메아리 등 8가지 목소리로 바꾸고 WAV로 저장하는 무료 로컬 음성 변조기. 모든 처리는 브라우저 메모리에서만 이루어지며 서버로 전송하지 않습니다.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API. Runs locally in the browser.",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "8 voice presets: Normal, Chipmunk, Deep Cave, Robot, Radio, Telephone, Alien, Echo",
+        "Direct microphone recording and local audio file upload (WAV, MP3, M4A, OGG, WebM)",
+        "Independent pitch (-12 to +12 semitones) and speed (0.6x to 1.6x) controls",
+        "Echo / reverb mix and robot ring-modulation intensity sliders",
+        "Live waveform canvas with play, stop and loop preview",
+        "Offline WAV export (16-bit PCM) rendered in the browser",
+        "100% client-side: no upload, no storage, no external requests, no AI voice cloning"
+      ],
+      "publisher": { "@type": "Organization", "name": "Free Web Tools", "url": "https://ohs575-lab.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ohs575-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 웹 도구", "item": "https://ohs575-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "음성 변조기", "item": "https://ohs575-lab.github.io/tools/voice-changer.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "음성 파일이 서버로 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 파일 선택, 마이크 녹음, 음성 변조, WAV 저장이 모두 브라우저 안에서만 처리됩니다. 음성을 네트워크로 전송하지 않으며, 외부 라이브러리나 분석 스크립트도 불러오지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 목소리 복제(보이스 클로닝) 서비스인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 피치·속도·링 모듈레이션·필터·에코 같은 오디오 효과(신호 처리)를 적용하는 음성 변조기로, 특정 사람의 목소리를 학습하거나 흉내 내는 AI 보이스 클로닝은 하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일 형식을 지원하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "WAV, MP3, M4A, OGG, WebM 등 브라우저가 읽을 수 있는 오디오 형식을 지원합니다. 60MB 이하 파일을 권장하며, 읽지 못하는 파일은 안내 메시지를 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "피치를 올려도 왜 속도가 그대로인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "피치와 속도를 분리해 처리하기 때문입니다. 피치는 재샘플링과 시간 축 늘리기(WSOLA)로 음정만 바꾸고 길이는 유지하며, 속도는 피치를 유지한 채 길이만 바꿉니다. 두 슬라이더를 따로 조절할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "WAV 저장 결과는 어디에 남나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "사용 중인 기기의 브라우저 다운로드 폴더에 저장됩니다. 페이지는 오디오를 저장하거나 보관하지 않으며, 탭을 닫으면 메모리에 있던 음성과 임시 파일 주소가 즉시 해제됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "마이크 녹음이 안 돼요.",
+          "acceptedAnswer": { "@type": "Answer", "text": "브라우저 주소창의 마이크 권한을 허용해 주세요. 권한이 거부됐거나 마이크가 없는 기기에서는 파일 올리기로 같은 기능을 사용할 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#vc-app">도구로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Free Web Tools 홈">
+      <span class="brand-logo" aria-hidden="true">T</span>
+      <span class="brand-text">Free Web Tools</span>
+    </a>
+    <a class="vc-lang-switch" href="./en/voice-changer.html" hreflang="en" lang="en" aria-label="View this page in English">English</a>
+  </div>
+</header>
+
+<nav class="fwt-catnav" aria-label="카테고리 바로가기">
+  <div class="fwt-catnav-inner">
+    <a href="./" aria-current="page">🧰 도구</a>
+    <a href="./games/">🎮 게임</a>
+    <a href="./tests/">🧠 테스트</a>
+    <a href="./guides/">📖 가이드</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <section class="vc-hero">
+      <p class="vc-kicker">🎙️ 무료 웹 도구 · 설치 없음 · 로그인 없음</p>
+      <h1>음성 변조기</h1>
+      <p class="vc-lede">녹음하거나 음성 파일을 올리면 <strong>8가지 목소리</strong>로 바꿔 미리 듣고 <strong>WAV 파일</strong>로 저장할 수 있어요. 모든 처리는 지금 쓰는 기기 안에서만 일어납니다.</p>
+      <p class="vc-privacy-badge" id="vc-privacy-badge">🔒 음성 파일·녹음은 서버·저장소로 전송되지 않아요 · 100% 기기 메모리 처리 · 나가면 즉시 삭제</p>
+    </section>
+
+    <section class="vc-layout" id="vc-app" data-state="empty" data-rendering="false" aria-label="음성 변조기 도구">
+      <!-- 1. 음성 준비 -->
+      <article class="vc-card vc-source">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">1</span>
+          <h2>음성 준비</h2>
+        </header>
+        <div class="vc-source-actions">
+          <button type="button" id="vc-record" class="vc-btn vc-btn-primary vc-record-btn" aria-pressed="false">
+            <span class="vc-rec-dot" aria-hidden="true"></span><span id="vc-record-label">녹음 시작</span>
+          </button>
+          <span class="vc-or" aria-hidden="true">또는</span>
+          <button type="button" id="vc-upload-btn" class="vc-btn">파일 올리기</button>
+          <input type="file" id="vc-file" class="vc-visually-hidden" accept="audio/*,.wav,.mp3,.m4a,.ogg,.oga,.opus,.webm,.aac,.flac" tabindex="-1" aria-hidden="true">
+        </div>
+        <div class="vc-drop" id="vc-drop" role="button" tabindex="0" aria-label="음성 파일을 여기로 끌어다 놓거나 눌러서 선택">
+          <span class="vc-drop-icon" aria-hidden="true">⬆️</span>
+          <span class="vc-drop-text"><strong>여기로 음성 파일을 끌어다 놓기</strong><small>WAV · MP3 · M4A · OGG · WebM · 최대 60MB</small></span>
+        </div>
+        <div class="vc-rec-live" id="vc-rec-live" hidden>
+          <span class="vc-rec-pulse" aria-hidden="true"></span>
+          <span>녹음 중…</span>
+          <span class="vc-rec-time" id="vc-rec-time">0:00.0</span>
+          <span class="vc-rec-hint">최대 60초</span>
+        </div>
+        <div class="vc-fileinfo" id="vc-fileinfo" hidden>
+          <span class="vc-fileinfo-icon" aria-hidden="true">🎵</span>
+          <span class="vc-fileinfo-text">
+            <strong id="vc-file-name">—</strong>
+            <small id="vc-file-meta">—</small>
+          </span>
+          <button type="button" id="vc-clear" class="vc-btn vc-btn-ghost vc-btn-sm">비우기</button>
+        </div>
+      </article>
+
+      <!-- 2. 파형 · 재생 -->
+      <article class="vc-card vc-player">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">2</span>
+          <h2>파형 미리듣기</h2>
+          <span class="vc-status" id="vc-player-status" data-state="empty"><span class="vc-status-dot" aria-hidden="true"></span><span id="vc-status-text">아직 음성이 없어요</span></span>
+        </header>
+        <div class="vc-wave-wrap">
+          <canvas id="vc-canvas" class="vc-canvas" height="120" role="img" aria-label="음성 파형과 재생 위치"></canvas>
+          <div class="vc-empty" id="vc-empty">음성을 올리거나 녹음하면 여기에 파형이 표시돼요</div>
+        </div>
+        <div class="vc-transport">
+          <div class="vc-times">
+            <span id="vc-time-current">0:00.0</span><span class="vc-time-sep">/</span><span id="vc-time-total">0:00.0</span>
+          </div>
+          <div class="vc-transport-btns">
+            <button type="button" id="vc-play" class="vc-btn vc-btn-primary" disabled>▶ 재생</button>
+            <button type="button" id="vc-stop" class="vc-btn" disabled>■ 정지</button>
+            <button type="button" id="vc-loop" class="vc-btn vc-toggle" aria-pressed="false" disabled>🔁 반복</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 프리셋 -->
+      <article class="vc-card vc-presets-card">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">3</span>
+          <h2>목소리 프리셋</h2>
+        </header>
+        <div class="vc-presets" role="group" aria-label="목소리 프리셋 선택">
+          <button type="button" class="vc-preset" data-preset="normal" aria-pressed="true"><span class="vc-preset-emoji" aria-hidden="true">🎙️</span><span class="vc-preset-name">원본</span><span class="vc-preset-sub">있는 그대로</span></button>
+          <button type="button" class="vc-preset" data-preset="chipmunk" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🐿️</span><span class="vc-preset-name">다람쥐 / 헬륨</span><span class="vc-preset-sub">높고 가벼운 목소리</span></button>
+          <button type="button" class="vc-preset" data-preset="cave" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🕳️</span><span class="vc-preset-name">동굴 / 괴물</span><span class="vc-preset-sub">낮고 울리는 목소리</span></button>
+          <button type="button" class="vc-preset" data-preset="robot" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🤖</span><span class="vc-preset-name">로봇</span><span class="vc-preset-sub">기계 같은 금속음</span></button>
+          <button type="button" class="vc-preset" data-preset="radio" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">📻</span><span class="vc-preset-name">라디오 / 무전기</span><span class="vc-preset-sub">찌릿한 좁은 대역</span></button>
+          <button type="button" class="vc-preset" data-preset="telephone" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">☎️</span><span class="vc-preset-name">전화기</span><span class="vc-preset-sub">수화기 너머 목소리</span></button>
+          <button type="button" class="vc-preset" data-preset="alien" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">👽</span><span class="vc-preset-name">외계인 / 우주</span><span class="vc-preset-sub">흔들리는 비브라토</span></button>
+          <button type="button" class="vc-preset" data-preset="echo" aria-pressed="false"><span class="vc-preset-emoji" aria-hidden="true">🏟️</span><span class="vc-preset-name">메아리 / 콘서트홀</span><span class="vc-preset-sub">넓게 퍼지는 울림</span></button>
+        </div>
+      </article>
+
+      <!-- 4. 세부 조절 -->
+      <article class="vc-card vc-finetune">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">4</span>
+          <h2>세부 조절</h2>
+          <button type="button" id="vc-reset" class="vc-btn vc-btn-ghost vc-btn-sm" disabled>초기화</button>
+        </header>
+        <div class="vc-sliders">
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-pitch">피치</label>
+              <output id="vc-pitch-out" for="vc-pitch">0 st</output>
+            </div>
+            <input type="range" id="vc-pitch" class="vc-range" min="-12" max="12" step="1" value="0">
+            <div class="vc-slider-scale"><span>-12 (낮게)</span><span>+12 (높게)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-speed">속도</label>
+              <output id="vc-speed-out" for="vc-speed">1.00×</output>
+            </div>
+            <input type="range" id="vc-speed" class="vc-range" min="0.6" max="1.6" step="0.05" value="1">
+            <div class="vc-slider-scale"><span>0.60× (느리게)</span><span>1.60× (빠르게)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-echo">에코 / 리버브</label>
+              <output id="vc-echo-out" for="vc-echo">0%</output>
+            </div>
+            <input type="range" id="vc-echo" class="vc-range" min="0" max="80" step="1" value="0">
+            <div class="vc-slider-scale"><span>0% (없음)</span><span>80% (깊게)</span></div>
+          </div>
+          <div class="vc-slider-row">
+            <div class="vc-slider-head">
+              <label for="vc-mod">로봇 / 모듈레이션</label>
+              <output id="vc-mod-out" for="vc-mod">0%</output>
+            </div>
+            <input type="range" id="vc-mod" class="vc-range" min="0" max="100" step="1" value="0">
+            <div class="vc-slider-scale"><span>0% (없음)</span><span>100% (강하게)</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 저장 -->
+      <article class="vc-card vc-export">
+        <header class="vc-card-head">
+          <span class="vc-step" aria-hidden="true">5</span>
+          <h2>WAV로 저장</h2>
+        </header>
+        <button type="button" id="vc-export" class="vc-btn vc-btn-primary vc-btn-lg" disabled>⬇️ WAV 파일 저장</button>
+        <p class="vc-hint">변조된 결과를 <strong>.wav</strong>(16-bit PCM)로 기기에서 바로 만들어 내려받아요. 서버 변환은 하지 않습니다.</p>
+        <p class="vc-export-status" id="vc-export-status" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="vc-section" id="how-to">
+      <h2>이렇게 사용해요</h2>
+      <ol class="vc-steps">
+        <li><strong>녹음하거나 파일 올리기</strong>마이크로 바로 녹음하거나, WAV·MP3·M4A·OGG·WebM 파일을 끌어다 놓으세요.</li>
+        <li><strong>목소리 고르기</strong>8가지 프리셋 중 하나를 누르고, 피치·속도·에코·모듈레이션을 슬라이더로 다듬으세요.</li>
+        <li><strong>듣고 저장하기</strong>▶ 재생으로 확인한 뒤 “WAV 파일 저장”을 누르면 끝. 파일은 기기에서 바로 만들어집니다.</li>
+      </ol>
+    </section>
+
+    <section class="vc-section" id="presets-guide">
+      <h2>8가지 목소리</h2>
+      <ul class="vc-guide-grid">
+        <li>🐿️ <strong>다람쥐 / 헬륨</strong> — 피치를 높여 가볍고 빠르게</li>
+        <li>🕳️ <strong>동굴 / 괴물</strong> — 피치를 낮추고 울림을 더해 묵직하게</li>
+        <li>🤖 <strong>로봇</strong> — 링 모듈레이션으로 금속 같은 기계음</li>
+        <li>📻 <strong>라디오 / 무전기</strong> — 좁은 대역과 살짝 찌그러진 소리</li>
+        <li>☎️ <strong>전화기</strong> — 수화기 너머처럼 얇고 좁은 소리</li>
+        <li>👽 <strong>외계인 / 우주</strong> — 피치와 비브라토가 흔들리는 소리</li>
+        <li>🏟️ <strong>메아리 / 콘서트홀</strong> — 지연 에코와 리버브로 넓게 퍼지는 소리</li>
+        <li>🎙️ <strong>원본</strong> — 아무 효과 없이 그대로</li>
+      </ul>
+    </section>
+
+    <section class="vc-section" id="privacy">
+      <h2>프라이버시 — 음성은 기기를 떠나지 않아요</h2>
+      <p>이 도구는 서버가 없습니다. 파일 선택·녹음·변조·WAV 저장이 모두 지금 쓰는 브라우저 안에서 끝나고, 음성은 탭의 메모리에만 잠시 머뭅니다.</p>
+      <ul class="vc-checks">
+        <li><strong>서버 업로드 없음</strong> — 음성 파일과 녹음이 어디로도 전송되지 않습니다.</li>
+        <li><strong>외부 요청 없음</strong> — 광고·분석·외부 글꼴·외부 라이브러리를 불러오지 않습니다.</li>
+        <li><strong>저장소 사용 안 함</strong> — localStorage·sessionStorage·IndexedDB에 음성을 저장하지 않습니다.</li>
+        <li><strong>나가면 삭제</strong> — 페이지를 닫으면 메모리의 음성·파형·임시 파일 주소가 모두 해제됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="vc-section" id="not-ai">
+      <h2>AI 보이스 클로닝과는 다릅니다</h2>
+      <p>이 도구는 <strong>오디오 효과(신호 처리)</strong>로 목소리를 바꾸는 음성 변조기입니다. 피치·속도·링 모듈레이션·필터·에코 같은 DSP 효과를 적용할 뿐, 특정 사람의 목소리를 학습하거나 흉내 내는 AI 보이스 클로닝은 하지 않습니다. 음성을 어디에도 보내지 않으므로 AI 학습에도 쓰이지 않습니다.</p>
+    </section>
+
+    <section class="vc-section" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="vc-faq">
+        <details>
+          <summary>음성 파일이 서버로 올라가나요?</summary>
+          <p>아니요. 파일 선택, 마이크 녹음, 음성 변조, WAV 저장이 모두 브라우저 안에서만 처리됩니다. 음성을 네트워크로 전송하지 않으며, 외부 라이브러리나 분석 스크립트도 불러오지 않습니다.</p>
+        </details>
+        <details>
+          <summary>AI 목소리 복제(보이스 클로닝) 서비스인가요?</summary>
+          <p>아닙니다. 피치·속도·링 모듈레이션·필터·에코 같은 오디오 효과(신호 처리)를 적용하는 음성 변조기로, 특정 사람의 목소리를 학습하거나 흉내 내는 AI 보이스 클로닝은 하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>어떤 파일 형식을 지원하나요?</summary>
+          <p>WAV, MP3, M4A, OGG, WebM 등 브라우저가 읽을 수 있는 오디오 형식을 지원합니다. 60MB 이하 파일을 권장하며, 읽지 못하는 파일은 안내 메시지를 보여 줍니다.</p>
+        </details>
+        <details>
+          <summary>피치를 올려도 왜 속도가 그대로인가요?</summary>
+          <p>피치와 속도를 분리해 처리하기 때문입니다. 피치는 재샘플링과 시간 축 늘리기(WSOLA)로 음정만 바꾸고 길이는 유지하며, 속도는 피치를 유지한 채 길이만 바꿉니다. 두 슬라이더를 따로 조절할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>WAV 저장 결과는 어디에 남나요?</summary>
+          <p>사용 중인 기기의 브라우저 다운로드 폴더에 저장됩니다. 페이지는 오디오를 저장하거나 보관하지 않으며, 탭을 닫으면 메모리에 있던 음성과 임시 파일 주소가 즉시 해제됩니다.</p>
+        </details>
+        <details>
+          <summary>마이크 녹음이 안 돼요.</summary>
+          <p>브라우저 주소창의 마이크 권한을 허용해 주세요. 권한이 거부됐거나 마이크가 없는 기기에서는 파일 올리기로 같은 기능을 사용할 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Free Web Tools · 모든 처리는 브라우저에서만 이루어집니다. · 음성 저장 없음 · 서버 없음 · 회원가입 없음</span>
+    <div class="footer-links">
+      <a href="../">홈</a>
+      <a href="./">도구 모음</a>
+      <a href="./games/">게임</a>
+      <a href="./tests/">테스트</a>
+      <a href="./guides/">가이드</a>
+      <a href="./about.html">소개</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./contact.html">문의</a>
+    </div>
+  </div>
+</footer>
+
+<div class="vc-toast" id="vc-toast" role="status" aria-live="polite"></div>
+<script src="./assets/voice-changer.js?v=1" defer></script>
+</body>
+</html>

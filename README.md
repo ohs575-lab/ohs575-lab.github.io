@@ -1,9 +1,9 @@
-# Free Web Tools (무료 웹 도구 25종 + 미니게임 8종 + 심리테스트 4종 + 실전 가이드 12편)
+# Free Web Tools (무료 웹 도구 26종 + 미니게임 8종 + 심리테스트 4종 + 실전 가이드 12편)
 
-25 free, browser-based tools for images, PDFs, Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, housing subscription score, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, an Instagram follower/following comparison tool) and an AI crawler & RSL 1.0 toolkit (robots.txt, license.xml, llms.txt generator + conflict validator), plus 8 free mini games (7 Korean + the bilingual Squishy Simulator), 12 in-depth Korean guides (one also in English), 4 free viral Korean quizzes, 11 dedicated English-only pages at `/tools/en/`, and About / Privacy / Contact pages.
+26 free, browser-based tools for images, PDFs, Korean work & money calculations (salary, severance, year-end tax, 2027 car-tax prepayment, bonus take-home pay, freelance 3.3% withholding, housing subscription score, loans, savings, wages, jeonse vs monthly rent, compound investment growth, resale margins, an Instagram follower/following comparison tool, a local voice changer with 8 voice effects and WAV export) and an AI crawler & RSL 1.0 toolkit (robots.txt, license.xml, llms.txt generator + conflict validator), plus 8 free mini games (7 Korean + the bilingual Squishy Simulator), 12 in-depth Korean guides (one also in English), 4 free viral Korean quizzes, 11 dedicated English-only pages at `/tools/en/`, and About / Privacy / Contact pages.
 **Everything runs 100% client-side — files and inputs are never uploaded to a server.** No signup, no login, no usage limits. Korean / English UI (`?lang=ko`, `?lang=en`). Finance calculators include one-click result copy, a reset button and local-only input memory (localStorage).
 
-서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 25종(AI 크롤러·RSL 1.0 툴킷 포함), 무료 미니게임 8종(반응속도·1~25 누르기·2048·로또 시뮬레이터·모의투자·룰렛·사다리·제비뽑기·도자기 물레·사진 스퀴시 시뮬레이터), 2026~2027년 공식 자료로 검증한 실전 가이드 12편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 13종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
+서버 업로드 없이 브라우저 안에서만 처리하는 무료 웹 도구 26종(AI 크롤러·RSL 1.0 툴킷·음성 변조기 포함), 무료 미니게임 8종(반응속도·1~25 누르기·2048·로또 시뮬레이터·모의투자·룰렛·사다리·제비뽑기·도자기 물레·사진 스퀴시 시뮬레이터), 2026~2027년 공식 자료로 검증한 실전 가이드 12편, 결과 카드를 저장·공유할 수 있는 바이럴 심리테스트 4종입니다. 회원가입·로그인·사용 횟수 제한이 없습니다. 금융 계산기 13종에는 **결과 복사**·**입력값 초기화** 버튼이 있고, 입력값은 다음 방문을 위해 이 브라우저에만 저장됩니다.
 
 **Hub → <https://ohs575-lab.github.io/tools/>** · **English hub → <https://ohs575-lab.github.io/tools/en/>** · **Games → <https://ohs575-lab.github.io/tools/games/>** · **Guides → <https://ohs575-lab.github.io/tools/guides/>** · **Quizzes → <https://ohs575-lab.github.io/tools/tests/>** · **About · Privacy · Contact → <https://ohs575-lab.github.io/tools/about.html>**
 
@@ -36,6 +36,7 @@
 | 23 | 인스타 언팔·맞팔 로컬 비교기 (followers_1.json·following.json) | Instagram Follow Checker (local, CSV) | <https://ohs575-lab.github.io/tools/insta-unfollow-checker.html> |
 | 24 | 청약 가점 계산기 (무주택 32·부양가족 35·청약통장 17, 배우자 합산 3) | Housing Subscription Score Calculator (out of 84) | <https://ohs575-lab.github.io/tools/subscription-score-calculator.html> |
 | 25 | AI 크롤러·RSL 1.0 툴킷 (robots.txt·license.xml·llms.txt 생성 & 충돌 검사) | AI Crawler & RSL 1.0 Toolkit | <https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html> |
+| 26 | 음성 변조기 (다람쥐·로봇·동굴·전화기·외계인·메아리 8가지 목소리, WAV 저장, 100% 기기 메모리) | Local Voice Changer (8 effects, WAV export) | <https://ohs575-lab.github.io/tools/voice-changer.html> |
 
 ## Guides / 실전 가이드 (한국어)
 
@@ -91,7 +92,7 @@
 
 ## English tools — dedicated URLs (`/tools/en/`)
 
-11 English-only pages (100% English title, meta, H1, body, FAQ and JSON-LD; `lang="en"`; own canonical with reciprocal `hreflang` en ↔ ko) that reuse the verified `/tools/assets/` JS/CSS. The Korean hub has category tabs (전체·금융·세금·이미지·PDF·게임·테스트·가이드·유틸), instant search, a sticky category tab bar and a localStorage "recently used tools" row; mobile gets a compact 2-column card grid.
+12 English-only pages (100% English title, meta, H1, body, FAQ and JSON-LD; `lang="en"`; own canonical with reciprocal `hreflang` en ↔ ko) that reuse the verified `/tools/assets/` JS/CSS. The Korean hub has category tabs (전체·금융·세금·이미지·PDF·게임·테스트·가이드·유틸), instant search, a sticky category tab bar and a localStorage "recently used tools" row; mobile gets a compact 2-column card grid.
 
 | # | Tool | Link |
 |---|---|---|
@@ -107,6 +108,7 @@
 | 9 | AI Crawler & RSL 1.0 Toolkit — robots.txt, license.xml, llms.txt generator + validator | <https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html> |
 | 10 | AI Crawler Control & RSL 1.0 Guide — robots.txt, license.xml, llms.txt | <https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html> |
 | 11 | Squishy Simulator — upload a photo, press, rub & stretch it (100% in-memory) | <https://ohs575-lab.github.io/tools/en/squishy-simulator.html> |
+| 12 | Voice Changer — record or upload audio, apply 8 voice effects, download a WAV (100% in-memory) | <https://ohs575-lab.github.io/tools/en/voice-changer.html> |
 
 ## Trust & info pages (Korean + English)
 
