@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>대출이자 계산기 — 월 상환액·총 이자 3가지 방식 비교</title>
-<meta name="description" content="대출금액·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자, 회차별 상환 스케줄을 한눈에 비교합니다. 거치기간 반영, 무료·서버 전송 없음.">
+<title>대출이자 계산기 — 원리금균등·원금균등 월 상환액·총 이자</title>
+<meta name="description" content="대출 3,000만 원·연 4.5%·5년이면 원리금균등 월 559,291원, 총 이자 3,557,433원입니다. 금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 나란히 비교하고 회차별 스케줄까지 보여 줍니다. 무료·서버 전송 없음.">
 <meta name="keywords" content="대출이자 계산기, 대출 상환 계산기, 원리금균등상환 계산기, 원금균등상환, 만기일시상환, 거치기간, 월 상환액 계산, 총 이자 계산, 상환 스케줄, 대출 이자 비교, 전세대출 계산기, 신용대출 계산기, 자동차할부 계산, loan interest calculator korea, amortization schedule">
 <link rel="canonical" href="https://ohs575-lab.github.io/tools/loan-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Web Tools">
-<meta property="og:title" content="대출이자 계산기 — 월 상환액·총 이자 3가지 방식 비교">
-<meta property="og:description" content="대출금액·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자, 회차별 상환 스케줄을 한눈에 비교합니다. 거치기간 반영, 무료·서버 전송 없음.">
+<meta property="og:title" content="대출이자 계산기 — 원리금균등·원금균등 월 상환액·총 이자">
+<meta property="og:description" content="대출 3,000만 원·연 4.5%·5년이면 원리금균등 월 559,291원, 총 이자 3,557,433원입니다. 금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 나란히 비교하고 회차별 스케줄까지 보여 줍니다. 무료·서버 전송 없음.">
 <meta property="og:url" content="https://ohs575-lab.github.io/tools/loan-calculator.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="대출이자 계산기 — 월 상환액·총 이자 비교 — Free Web Tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="대출이자 계산기 — 월 상환액·총 이자 3가지 방식 비교">
-<meta name="twitter:description" content="대출금액·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자, 회차별 상환 스케줄을 한눈에 비교합니다. 거치기간 반영, 무료·서버 전송 없음.">
+<meta name="twitter:title" content="대출이자 계산기 — 원리금균등·원금균등 월 상환액·총 이자">
+<meta name="twitter:description" content="대출 3,000만 원·연 4.5%·5년이면 원리금균등 월 559,291원, 총 이자 3,557,433원입니다. 금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 나란히 비교하고 회차별 스케줄까지 보여 줍니다. 무료·서버 전송 없음.">
 <meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
 <meta name="twitter:image:alt" content="대출이자 계산기 — 월 상환액·총 이자 비교 — Free Web Tools">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
@@ -101,6 +101,11 @@
           "@type": "Question",
           "name": "변동금리나 중도상환수수료도 계산되나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 입력한 연 이자율이 만기까지 고정이라고 가정합니다. 변동금리 대출은 금리가 바뀌는 시점의 잔여 원금과 새 금리를 다시 넣어 재계산하는 방식으로 가늠할 수 있습니다. 중도상환수수료, 일할 계산, 상환일 주말 여부는 반영하지 않으므로 실제 금액은 대출 상품의 약정서와 상환 스케줄을 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "금리가 1%포인트 오르면 월 상환액과 총 이자는 얼마나 늘어나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3,000만 원을 5년(60개월) 동안 원리금균등으로 갚는다고 가정하면, 연 4.5%일 때 월 559,291원·총 이자 3,557,433원입니다. 같은 조건에서 연 5.5%가 되면 월 573,035원·총 이자 4,382,089원으로 매달 13,744원, 5년 동안 824,656원이 늘어납니다. 반대로 3.5%면 월 545,752원·총 이자 2,745,139원입니다. 금리를 바꿔 입력하면 바로 비교할 수 있습니다." }
         }
       ]
     }
@@ -216,6 +221,24 @@
     </section>
 
     <div class="prose">
+      <section id="quick-answer">
+        <h2><span lang="ko">빠른 답 — 3,000만 원·연 4.5%·5년(60개월) 기준</span><span lang="en">Quick answer — ₩30M at 4.5% over 5 years (60 months)</span></h2>
+        <ul lang="ko">
+          <li><strong>원리금균등상환</strong>: 매달 <strong>559,291원</strong> · 총 이자 3,557,433원 · 총 상환액 33,557,431원(이자 비중 10.6%)</li>
+          <li><strong>원금균등상환</strong>: 첫 달 612,500원에서 매달 줄어듦 · 총 이자 3,431,250원 — 원리금균등보다 126,183원 적음</li>
+          <li><strong>만기일시상환</strong>: 매달 이자 112,500원 + 만기 원금 3,000만 원 · 총 이자 6,750,000원</li>
+          <li><strong>금리 영향</strong>: 같은 조건에서 연 4.5%→5.5%면 월 573,035원·총 이자 4,382,089원(약 82만 원 증가), 3.5%면 월 545,752원·총 이자 2,745,139원</li>
+          <li>공식은 원금 × 월이자율 ÷ (1 − (1+월이자율)<sup>−개월수</sup>), 월이자율 = 연 이자율 ÷ 12입니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Equal instalment</strong>: ₩559,291 a month, ₩3,557,433 total interest, ₩33,557,431 repaid (10.6% interest).</li>
+          <li><strong>Equal principal</strong>: starts at ₩612,500 and falls each month; ₩3,431,250 total interest — ₩126,183 less.</li>
+          <li><strong>Bullet</strong>: ₩112,500 interest a month plus the ₩30M principal at maturity; ₩6,750,000 total interest.</li>
+          <li><strong>Rate impact</strong>: at 5.5% the payment is ₩573,035 with ₩4,382,089 interest; at 3.5% it is ₩545,752 with ₩2,745,139.</li>
+          <li>Formula: principal × monthly rate ÷ (1 − (1 + monthly rate)^−months), monthly rate = annual rate ÷ 12.</li>
+        </ul>
+      </section>
+
       <section>
         <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
         <ol class="steps">
@@ -307,6 +330,11 @@
           <p lang="ko">이 계산기는 입력한 연 이자율이 만기까지 고정이라고 가정합니다. 변동금리 대출은 금리가 바뀌는 시점의 잔여 원금과 새 금리를 다시 넣어 재계산하는 방식으로 가늠할 수 있습니다. 중도상환수수료, 일할 계산, 상환일 주말 여부는 반영하지 않으므로 실제 금액은 대출 상품의 약정서와 상환 스케줄을 확인하세요.</p>
           <p lang="en">This calculator assumes the annual rate stays fixed to maturity. For a variable-rate loan, re-run it with the remaining balance and the new rate at each change. Prepayment fees, day-count details and weekend payment dates are not modelled — check the loan agreement for exact figures.</p>
         </details>
+        <details>
+          <summary><span lang="ko">금리가 1%포인트 오르면 월 상환액과 총 이자는 얼마나 늘어나나요?</span><span lang="en">How much does a 1 percentage-point rate rise add?</span></summary>
+          <p lang="ko">3,000만 원을 5년(60개월) 동안 원리금균등으로 갚는다고 가정하면, 연 4.5%일 때 월 559,291원·총 이자 3,557,433원입니다. 같은 조건에서 연 5.5%가 되면 월 573,035원·총 이자 4,382,089원으로 매달 13,744원, 5년 동안 824,656원이 늘어납니다. 반대로 3.5%면 월 545,752원·총 이자 2,745,139원입니다. 금리를 바꿔 입력하면 바로 비교할 수 있습니다.</p>
+          <p lang="en">On ₩30M over 60 months (equal instalment): at 4.5% you pay ₩559,291 a month and ₩3,557,433 in interest. At 5.5% that becomes ₩573,035 a month and ₩4,382,089 in interest — ₩13,744 more a month and ₩824,656 more over five years. At 3.5% it is ₩545,752 a month and ₩2,745,139 in interest.</p>
+        </details>
       </section>
 
       <section>
@@ -345,6 +373,6 @@
 </footer>
 <script src="./assets/app.js?v=4" defer></script>
 <script src="./assets/loan-calculator.js?v=1" defer></script>
-<script src="./assets/hub-ux.js?v=5" defer></script>
+<script src="./assets/hub-ux.js?v=6" defer></script>
 </body>
 </html>

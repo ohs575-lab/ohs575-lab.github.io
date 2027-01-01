@@ -40,7 +40,9 @@
     'freelancer-tax-calculator': ['프리랜서 3.3% 원천징수 계산기', 'Freelancer Withholding Calculator'],
     'subscription-score-calculator': ['청약 가점 계산기', 'Housing Subscription Score Calculator'],
     'insta-unfollow-checker': ['인스타 언팔·맞팔 로컬 비교기', 'Instagram Follow Checker'],
-    'ai-crawler-rsl-generator': ['AI 크롤러·RSL 1.0 툴킷', 'AI Crawler & RSL 1.0 Toolkit']
+    'ai-crawler-rsl-generator': ['AI 크롤러·RSL 1.0 툴킷', 'AI Crawler & RSL 1.0 Toolkit'],
+    'voice-changer': ['음성 변조기', 'Voice Changer'],
+    'annual-leave-allowance-calculator': ['연차수당 계산기', 'Annual Leave Allowance Calculator']
   };
 
   /* Tool pages that exist as separate English URLs under /tools/en/ */

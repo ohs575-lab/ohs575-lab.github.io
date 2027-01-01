@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이미지 압축 — 사진 용량 줄이기 JPG·PNG·WebP (무료)</title>
-<meta name="description" content="사진 용량 줄이기 — 품질과 최대 너비를 조절해 JPG·PNG·WebP를 브라우저에서 바로 압축합니다. 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
+<meta name="description" content="사진 용량 줄이기 — 품질 80%·최대 너비 1920px이면 보통 50~80% 작아집니다. JPG·PNG·WebP를 브라우저에서 바로 압축하고 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
 <meta name="keywords" content="이미지 압축, 사진 용량 줄이기, jpg 압축, png 압축, webp 변환, 사진 압축 사이트, 이미지 용량 줄이기, 사진 5MB 줄이기, 여러 장 일괄 압축, ZIP 다운로드, image compressor, compress image online, reduce photo size, compress jpg">
 <link rel="canonical" href="https://ohs575-lab.github.io/tools/image-compressor.html">
 <link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-compressor.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Web Tools">
 <meta property="og:title" content="이미지 압축 — 사진 용량 줄이기 JPG·PNG·WebP (무료)">
-<meta property="og:description" content="사진 용량 줄이기 — 품질과 최대 너비를 조절해 JPG·PNG·WebP를 브라우저에서 바로 압축합니다. 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
+<meta property="og:description" content="사진 용량 줄이기 — 품질 80%·최대 너비 1920px이면 보통 50~80% 작아집니다. JPG·PNG·WebP를 브라우저에서 바로 압축하고 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
 <meta property="og:url" content="https://ohs575-lab.github.io/tools/image-compressor.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="이미지 압축 — 사진 용량 줄이기 — Free Web Tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이미지 압축 — 사진 용량 줄이기 JPG·PNG·WebP (무료)">
-<meta name="twitter:description" content="사진 용량 줄이기 — 품질과 최대 너비를 조절해 JPG·PNG·WebP를 브라우저에서 바로 압축합니다. 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
+<meta name="twitter:description" content="사진 용량 줄이기 — 품질 80%·최대 너비 1920px이면 보통 50~80% 작아집니다. JPG·PNG·WebP를 브라우저에서 바로 압축하고 원본 대비 절감률 표시, 여러 장 ZIP 다운로드, 서버 업로드 없음.">
 <meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
 <meta name="twitter:image:alt" content="이미지 압축 — 사진 용량 줄이기 — Free Web Tools">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
@@ -102,6 +102,11 @@
           "@type": "Question",
           "name": "품질과 최대 너비는 얼마로 설정하면 좋나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "일반적인 업로드·제출용은 품질 80%, 최대 너비 1920px이면 눈으로 구분하기 어려운 수준에서 용량을 크게 줄일 수 있습니다. 증명사진·서류 제출은 1280px 내외, 인쇄용 원본은 품질 90% 이상을 권장합니다. PNG는 무손실이라 품질 설정이 적용되지 않으므로 최대 너비를 줄이거나 WebP로 변환하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰 HEIC 사진도 압축할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구가 지원하는 형식은 JPG·PNG·WebP·GIF·BMP·AVIF입니다. HEIC는 지원 목록에 없어 브라우저가 해석하지 못하면 압축되지 않습니다. 아이폰 카메라 설정에서 ‘높은 호환성’(JPG)을 켜서 촬영하거나, 사진 앱에서 공유 → ‘파일 저장’ 또는 JPG로 내보낸 뒤 올려 주세요. iPhone HEIC files are not supported; export them as JPG or PNG first." }
         }
       ]
     }
@@ -229,6 +234,24 @@
     ==================================================================================== -->
 
     <div class="prose">
+      <section id="quick-answer">
+        <h2><span lang="ko">빠른 답 — 품질·최대 너비 설정 가이드</span><span lang="en">Quick answer — quality and max-width settings</span></h2>
+        <ul lang="ko">
+          <li><strong>업로드·제출용</strong>: 품질 80%, 최대 너비 1920px — 눈으로 구분하기 어려운 수준에서 보통 50~80% 용량이 줄어듭니다.</li>
+          <li><strong>증명사진·서류 제출용</strong>: 최대 너비 1280px 내외로 줄이세요.</li>
+          <li><strong>인쇄용 원본</strong>: 품질 90% 이상을 권장합니다.</li>
+          <li><strong>PNG는 무손실</strong>이라 품질 설정이 적용되지 않습니다. 최대 너비를 줄이거나 출력 형식을 WebP·JPG로 바꾸세요.</li>
+          <li>지원 형식은 JPG·PNG·WebP·GIF·BMP·AVIF이며, 결과가 원본보다 작지 않은 파일은 원본을 그대로 유지합니다. 파일은 서버로 올라가지 않고 브라우저 Canvas에서만 처리됩니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Uploads and submissions</strong>: quality 80% and max width 1920px usually cut 50–80% of the size with little visible difference.</li>
+          <li><strong>ID photos and documents</strong>: around 1280px max width.</li>
+          <li><strong>Print originals</strong>: quality 90% or higher.</li>
+          <li><strong>PNG is lossless</strong>, so quality does not apply — reduce the max width or output WebP or JPG instead.</li>
+          <li>Supported: JPG, PNG, WebP, GIF, BMP and AVIF. Files that would not get smaller stay as the original. Nothing is uploaded; Canvas compresses locally.</li>
+        </ul>
+      </section>
+
       <section>
         <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
         <ol class="steps">
@@ -291,6 +314,11 @@
           <p lang="ko">일반적인 업로드·제출용은 품질 80%, 최대 너비 1920px이면 눈으로 구분하기 어려운 수준에서 용량을 크게 줄일 수 있습니다. 증명사진·서류 제출은 1280px 내외, 인쇄용 원본은 품질 90% 이상을 권장합니다. PNG는 무손실이라 품질 설정이 적용되지 않으므로 최대 너비를 줄이거나 WebP로 변환하세요.</p>
           <p lang="en">For typical uploads, quality 80% and max width 1920px shrink files a lot with little visible difference. For ID photos or documents use about 1280px; for print originals use quality 90%+. PNG is lossless, so quality has no effect — reduce max width or convert to WebP instead.</p>
         </details>
+        <details>
+          <summary><span lang="ko">아이폰 HEIC 사진도 압축할 수 있나요?</span><span lang="en">Can I compress iPhone HEIC photos?</span></summary>
+          <p lang="ko">이 도구가 지원하는 형식은 JPG·PNG·WebP·GIF·BMP·AVIF입니다. HEIC는 지원 목록에 없어 브라우저가 해석하지 못하면 압축되지 않습니다. 아이폰 카메라 설정에서 ‘높은 호환성’(JPG)을 켜서 촬영하거나, 사진 앱에서 공유 → ‘파일 저장’ 또는 JPG로 내보낸 뒤 올려 주세요. iPhone HEIC files are not supported; export them as JPG or PNG first.</p>
+          <p lang="en">Supported formats are JPG, PNG, WebP, GIF, BMP and AVIF. HEIC is not on the list, so photos the browser cannot decode will not compress. Set the iPhone camera to “Most Compatible” (JPG), or export the photo as JPG or PNG from the Photos app and upload that.</p>
+        </details>
       </section>
 
       <section>
@@ -321,6 +349,6 @@
 </footer>
 <script src="./assets/app.js?v=4" defer></script>
 <script src="./assets/image-compressor.js?v=2" defer></script>
-<script src="./assets/hub-ux.js?v=5" defer></script>
+<script src="./assets/hub-ux.js?v=6" defer></script>
 </body>
 </html>

@@ -3,13 +3,13 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
     <loc>https://ohs575-lab.github.io/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/"/>
@@ -18,7 +18,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/image-compressor.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-compressor.html"/>
@@ -27,7 +27,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/image-converter.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-converter.html"/>
@@ -36,7 +36,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/images-to-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/images-to-pdf.html"/>
@@ -45,7 +45,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/merge-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/merge-pdf.html"/>
@@ -54,7 +54,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/split-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/split-pdf.html"/>
@@ -63,7 +63,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/rotate-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/rotate-pdf.html"/>
@@ -72,7 +72,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/id-photo-resizer.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/id-photo-resizer.html"/>
@@ -81,25 +81,25 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/salary-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/severance-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/character-counter.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/qr-generator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/qr-generator.html"/>
@@ -108,79 +108,79 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/date-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/yearend-tax-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/loan-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/savings-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/wage-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/rent-vs-jeonse-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/compound-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/margin-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/car-tax-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/bonus-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/freelancer-tax-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/subscription-score-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/guides/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -210,7 +210,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/guides/yearend-tax-checklist.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -240,7 +240,7 @@
   </url>
 <url>
     <loc>https://ohs575-lab.github.io/tools/guides/car-tax-prepayment-guide.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -274,160 +274,160 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/image-compressor.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/image-compressor.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-compressor.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/image-compressor.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/image-converter.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/image-converter.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-converter.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/image-converter.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/images-to-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/images-to-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/images-to-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/images-to-pdf.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/merge-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/merge-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/merge-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/merge-pdf.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/split-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/split-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/split-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/split-pdf.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/rotate-pdf.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rotate-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/rotate-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/rotate-pdf.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/qr-generator.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/qr-generator.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/qr-generator.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/qr-generator.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/id-photo-resizer.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/id-photo-resizer.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/id-photo-resizer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/id-photo-resizer.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/about.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/privacy.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/contact.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/reaction-test.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/fast-tap-game.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/game-2048.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/tests/relationship-test.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/lotto-simulator.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/mock-stock-game.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/lucky-draw.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/pottery-wheel-game.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/games/squishy-simulator.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -436,40 +436,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/squishy-simulator.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/insta-unfollow-checker.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/ai-crawler-rsl-generator.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/ai-crawler-rsl-generator.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/rsl-robots-guide.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -478,7 +478,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/guides/ai-crawler-robots-rsl-guide.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/squishy-simulator.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -487,7 +487,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/games/squishy-simulator.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/voice-changer.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -496,7 +496,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/voice-changer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/voice-changer.html"/>
   </url>
-  <url>
+<url>
     <loc>https://ohs575-lab.github.io/tools/en/voice-changer.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -504,5 +504,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ohs575-lab.github.io/tools/en/voice-changer.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/voice-changer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ohs575-lab.github.io/tools/voice-changer.html"/>
+  </url>
+<url>
+    <loc>https://ohs575-lab.github.io/tools/annual-leave-allowance-calculator.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://ohs575-lab.github.io/tools/guides/annual-leave-allowance-guide.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

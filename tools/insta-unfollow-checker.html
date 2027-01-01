@@ -4,19 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석</title>
-<meta name="description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
-<meta name="keywords" content="인스타 언팔 확인, 인스타 맞팔 확인, 인스타 맞팔로우 비교, followers_1.json, following.json, 인스타 데이터 다운로드, 인스타 정리, 언팔 추정">
+<meta name="description" content="인스타그램에서 직접 내려받은 followers_1.json·following.json으로 맞팔·나만 팔로우(언팔 추정)·상대만 팔로우 목록을 비교하고 CSV로 저장합니다. 로그인·크롤링·서버 전송 없이 브라우저 메모리에서만 처리하고, JSON 구조와 보안 방법까지 안내합니다.">
+<meta name="keywords" content="인스타 언팔 확인, 인스타 맞팔 확인, 인스타 맞팔로우 비교, 인스타 언팔로우 확인, followers_1.json, following.json, followers_2.json, 인스타 데이터 다운로드, 인스타 데이터 JSON, 인스타 정리, 언팔 추정, 인스타 맞팔 CSV">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ohs575-lab.github.io/tools/insta-unfollow-checker.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Web Tools">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석">
-<meta property="og:description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
+<meta property="og:description" content="인스타그램에서 직접 내려받은 followers_1.json·following.json으로 맞팔·나만 팔로우(언팔 추정)·상대만 팔로우 목록을 비교하고 CSV로 저장합니다. 로그인·크롤링·서버 전송 없이 브라우저 메모리에서만 처리.">
 <meta property="og:url" content="https://ohs575-lab.github.io/tools/insta-unfollow-checker.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인스타 언팔·맞팔 로컬 비교기 — Free Web Tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="인스타 언팔·맞팔 로컬 비교기 — 로그인 없이 JSON 분석">
-<meta name="twitter:description" content="인스타그램에서 내려받은 followers_1.json과 following.json을 업로드해 맞팔·언팔 추정·나만 팔로우 목록을 비교합니다. 로그인·서버 전송 없이 브라우저에서만 처리.">
+<meta name="twitter:description" content="인스타그램에서 직접 내려받은 followers_1.json·following.json으로 맞팔·나만 팔로우(언팔 추정)·상대만 팔로우 목록을 비교하고 CSV로 저장합니다. 로그인·크롤링·서버 전송 없이 브라우저 메모리에서만 처리.">
+<meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
+<meta name="twitter:image:alt" content="인스타 언팔·맞팔 로컬 비교기 — Free Web Tools">
 <meta name="theme-color" content="#F5F7FB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d946ef'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E%40%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="games/assets/fivepack.css?v=1">
@@ -33,6 +39,8 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript. Runs locally in the browser.",
       "inLanguage": "ko",
+      "datePublished": "2026-12-28",
+      "dateModified": "2027-01-01",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
@@ -80,6 +88,31 @@
           "@type": "Question",
           "name": "CSV에는 어떤 내용이 들어가나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "구분(나만 팔로우·상대만 팔로우·맞팔로우), 아이디, 이름, 프로필 링크 열이 들어간 CSV를 내려받습니다. 엑셀에서도 한글이 깨지지 않도록 UTF-8 BOM을 포함합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "HTML 파일로 받았는데 사용할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "HTML 형식은 지원하지 않습니다. 인스타그램 데이터 다운로드 화면에서 형식을 JSON으로 다시 선택해 요청해야 합니다. 이 도구는 JSON 안의 string_list_data(href·value), title, username 필드를 모두 읽으며 예전 배열형과 최신 relationships_following 객체형을 모두 처리합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "팔로워가 많아 파일이 여러 개인데 어떻게 해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "팔로워는 followers_1.json, followers_2.json처럼 여러 파일로 나뉠 수 있습니다. 팔로워 칸에 해당 파일을 모두 한 번에 선택하거나 끌어다 놓으면 하나로 합쳐서 비교합니다. following.json도 분리돼 있다면 함께 올리면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "아이디의 대소문자가 달라도 같은 계정으로 인식되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 인스타그램 아이디는 대문자·소문자를 구분하지 않으므로 이 도구는 아이디를 소문자로 정규화해 비교합니다. 프로필 링크(instagram.com/아이디·_u/아이디)에 담긴 아이디도 함께 읽어 맞팔 여부를 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "인스타그램 계정이 비공개·차단·탈퇴 상태면 결과가 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "달라질 수 있습니다. 데이터 다운로드 시점에 팔로우 관계가 저장되므로 그 뒤에 팔로우를 걸거나 취소한 계정, 비공개로 전환한 계정, 차단되거나 탈퇴한 계정은 실제 화면과 목록이 다를 수 있습니다. 결과는 참고용으로 보고 실제 확인은 인스타그램 앱에서 하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "내려받은 인스타 데이터 파일은 어떻게 보관해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "데이터 압축 파일에는 팔로워·팔로잉 목록 외에 게시물·메시지 등 개인 정보가 들어 있을 수 있습니다. 이 도구는 파일을 전송하거나 저장하지 않지만, 내 컴퓨터에 내려받은 압축 파일은 사용 후 삭제하고, 다른 사람이나 다른 웹사이트에 올리지 마세요." }
         }
       ]
     }
@@ -225,6 +258,12 @@
 }
 .ig-result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .ig-result-head h2 { margin: 0; font-size: 1.1rem; font-weight: 850; letter-spacing: -0.02em; }
+/* 안내 표 (이 페이지 전용) */
+.ig-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.ig-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.ig-table th, .ig-table td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.ig-table thead th { font-size: 0.78rem; color: var(--muted); font-weight: 700; background: var(--surface-2); white-space: nowrap; }
+.ig-table tbody tr:last-child td { border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -355,6 +394,65 @@
   </section>
 
   <section class="fp-section">
+    <h2 class="fp-h2">인스타그램 JSON 파일, 이런 구조예요</h2>
+    <p class="lede" style="max-width:780px;font-size:0.94rem">인스타그램 ‘내 데이터 다운로드’를 <strong>JSON</strong> 형식으로 요청하면 압축 파일 안 <span class="ig-code">connections/followers_and_following/</span> 폴더에 파일이 들어 있습니다. 이 도구는 스프레드시트처럼 열어 볼 필요 없이 두 파일을 올리기만 하면 됩니다.</p>
+    <div class="ig-table-wrap">
+      <table class="ig-table">
+        <thead><tr><th>파일</th><th>무엇을 담고 있나</th><th>안쪽 구조 (예시)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ig-code">followers_1.json</span></td><td>나를 팔로우하는 사람(팔로워) 목록</td><td>[ { "title": "", "string_list_data": [ { "href": "https://www.instagram.com/mina", "value": "mina", "timestamp": 1735689600 } ] } ]</td></tr>
+          <tr><td><span class="ig-code">followers_2.json</span></td><td>팔로워가 많을 때 나뉘는 두 번째 파일</td><td>followers_1.json과 같은 형식 · 여러 개를 한 번에 올려도 합쳐서 비교</td></tr>
+          <tr><td><span class="ig-code">following.json</span></td><td>내가 팔로우하는 사람(팔로잉) 목록</td><td>{ "relationships_following": [ { "title": "인스타 아이디", "string_list_data": [ { "href": "https://www.instagram.com/…", "value": "…", "timestamp": 1735689600 } ] } ] }</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="max-width:780px;font-size:0.94rem"><strong>읽어 내는 방식</strong> — 예전 내보내기는 배열형, 최신 내보내기는 <span class="ig-code">relationships_following</span> 객체형으로 오기 때문에 이 도구는 두 형식을 모두 읽습니다. 각 항목의 <span class="ig-code">value</span>(아이디 문자열), <span class="ig-code">href</span>(프로필 주소), <span class="ig-code">title</span>, <span class="ig-code">username</span> 필드 중 있는 값을 찾아 아이디를 추출하고, 대소문자를 구분하지 않도록 소문자로 맞춰 같은 계정으로 셉니다. 주소에 <span class="ig-code">_u/</span>가 붙은 형태도 처리합니다.</p>
+    <p class="lede" style="max-width:780px;font-size:0.94rem"><strong>HTML 파일은 지원하지 않습니다</strong> — 다운로드 요청 화면에서 형식을 HTML로 받았다면, 형식을 JSON으로 다시 선택해 요청해야 합니다. JSON 파일은 메모장에서 열면 위 표처럼 중괄호와 큰따옴표로 된 글자만 보입니다. 문법이 깨진 파일은 읽지 못하므로 압축을 풀 때 파일 내용을 수정하지 마세요.</p>
+  </section>
+
+  <section class="fp-section">
+    <h2 class="fp-h2">결과를 읽고 활용하는 방법</h2>
+    <div class="ig-table-wrap">
+      <table class="ig-table">
+        <thead><tr><th>목록</th><th>뜻</th><th>활용</th></tr></thead>
+        <tbody>
+          <tr><td>나만 팔로우 (언팔 추정)</td><td>내가 팔로우하지만 상대는 나를 팔로우하지 않는 계정</td><td>팔로우 정리를 고를 때 가장 먼저 보는 목록. CSV로 받아 아이디 검색</td></tr>
+          <tr><td>상대만 팔로우</td><td>나를 팔로우하지만 내가 팔로우하지 않는 계정</td><td>맞팔을 걸거나 관심 계정을 찾을 때</td></tr>
+          <tr><td>맞팔로우</td><td>서로 팔로우하는 계정</td><td>내 팔로잉 중 실제로 연결된 비율 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="lede" style="max-width:780px;font-size:0.94rem;padding-left:1.2rem;line-height:1.8">
+      <li><strong>스냅샷이라는 점</strong> — 결과는 내려받은 파일을 만든 시점의 관계입니다. 데이터 다운로드는 요청 후 준비까지 시간이 걸릴 수 있고, 그 사이에 바뀐 팔로우는 반영되지 않습니다.</li>
+      <li><strong>목록이 실제와 다를 수 있는 경우</strong> — 비공개 계정, 차단, 탈퇴·비활성화, 아이디 변경, followers_2.json 등 분할 파일을 일부만 올린 경우에 차이가 날 수 있습니다.</li>
+      <li><strong>실시간 언팔 알림이 아닙니다</strong> — 인스타그램 API에 로그인하거나 크롤링하지 않으므로, 지금 이 순간 누가 나를 언팔했는지 실시간으로 알려 주지는 않습니다.</li>
+      <li><strong>CSV 다운로드</strong> — 구분·아이디·이름·프로필 링크가 담긴 CSV를 엑셀에서 바로 열 수 있도록 UTF-8 BOM으로 저장합니다. 현재 탭 목록만 복사하거나, 전체 3개 목록을 한 번에 CSV로 받을 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="fp-section">
+    <h2 class="fp-h2">보안·프라이버시 — 왜 안전한가</h2>
+    <ul class="lede" style="max-width:780px;font-size:0.94rem;padding-left:1.2rem;line-height:1.8">
+      <li><strong>로그인·비밀번호 요청 없음</strong> — 인스타그램 계정, 비밀번호, 인증 코드를 입력하는 칸이 없습니다. 공식 API나 크롤링도 사용하지 않습니다.</li>
+      <li><strong>서버 전송 0</strong> — 파일은 브라우저 메모리 안에서만 읽고 계산합니다. 업로드 기능이 아예 없으며, 결과도 화면 표시·복사·CSV 저장 외에는 서버로 보내지 않습니다.</li>
+      <li><strong>저장소 저장 0</strong> — localStorage·sessionStorage·IndexedDB에 파일 내용이나 결과를 저장하지 않습니다. 새로고침하거나 탭을 닫으면 불러온 내용이 곧바로 사라집니다.</li>
+      <li><strong>직접 확인하는 방법</strong> — 브라우저 개발자도구(F12)의 Network 탭을 켠 뒤 파일을 올려 보세요. 파일을 보내는 요청이 생기지 않습니다. 같은 이유로 비행기 모드로 바꿔도 이미 열어 둔 페이지의 비교는 그대로 동작합니다.</li>
+      <li><strong>파일 관리</strong> — 내려받은 인스타 데이터 압축 파일에는 팔로워 목록 외에 게시물·메시지 등이 들어 있을 수 있습니다. 사용 후 컴퓨터에서 삭제하고, 신뢰할 수 없는 다른 사이트에 올리지 마세요.</li>
+    </ul>
+  </section>
+
+  <section class="fp-section">
+    <h2 class="fp-h2">자주 겪는 문제 해결</h2>
+    <ul class="lede" style="max-width:780px;font-size:0.94rem;padding-left:1.2rem;line-height:1.8">
+      <li><strong>파일을 올렸는데 “읽을 수 없음”</strong> — HTML 형식으로 받았거나 압축을 풀지 않은 파일을 올린 경우입니다. 형식을 JSON으로 다시 요청하고, 압축을 푼 뒤 <span class="ig-code">connections/followers_and_following/</span> 안의 .json 파일을 올리세요.</li>
+      <li><strong>파일을 어느 칸에 넣어야 할지 모르겠다</strong> — 파일 종류(팔로워·팔로잉)는 내용과 파일 이름을 보고 이 도구가 자동으로 알맞은 칸에 넣어 줍니다. 팔로워 파일을 팔로잉 칸에 넣어도 괜찮습니다.</li>
+      <li><strong>팔로워 수가 실제와 다르게 나온다</strong> — followers_2.json 같은 분할 파일을 일부만 올렸는지 확인하고, 모든 followers 파일을 한 번에 선택해 다시 올려 보세요.</li>
+      <li><strong>과거 데이터라 결과가 이상하다</strong> — 데이터 다운로드 화면에서 기간을 “전체”로 설정해 새로 요청하세요. 파일을 만든 날 기준의 관계만 담겨 있습니다.</li>
+      <li><strong>모바일에서 파일이 안 열린다</strong> — 압축 파일(iOS 파일 앱·안드로이드 파일 앱)을 먼저 풀어야 합니다. 파일 앱에서 압축 해제 후 .json 파일을 선택하세요.</li>
+    </ul>
+  </section>
+
+  <section class="fp-section fp-faq">
     <h2 class="fp-h2">인스타 언팔·맞팔 비교, 이렇게 확인했어요</h2>
     <p class="lede" style="max-width:780px;font-size:0.94rem">‘나만 팔로우(언팔 추정)’는 내가 팔로우하고 있지만 상대는 나를 팔로우하지 않는 계정, ‘상대만 팔로우’는 나를 팔로우하지만 내가 팔로우하지 않는 계정, ‘맞팔로우’는 서로 팔로우하는 계정입니다. 데이터 다운로드 시점과 실제 확인 시점 사이에 팔로우 관계가 바뀌었거나, 비공개 계정·차단·탈퇴 계정이 있으면 목록이 실제와 조금 다를 수 있어요.</p>
     <p class="lede" style="max-width:780px;font-size:0.94rem">이 도구는 인스타그램에 로그인하거나 대신 접속하지 않고, 사용자가 직접 내려받은 파일만 사용합니다. 불러온 목록은 현재 탭을 닫거나 새로고침하면 곧바로 사라지고 어디에도 저장되지 않습니다.</p>
@@ -382,29 +480,49 @@
       <summary>CSV에는 어떤 내용이 들어가나요?</summary>
       <p>구분(나만 팔로우·상대만 팔로우·맞팔로우), 아이디, 이름, 프로필 링크 열이 들어간 CSV를 내려받습니다. 엑셀에서도 한글이 깨지지 않도록 UTF-8 BOM을 포함합니다.</p>
     </details>
+    <details>
+      <summary>HTML 파일로 받았는데 사용할 수 있나요?</summary>
+      <p>HTML 형식은 지원하지 않습니다. 인스타그램 데이터 다운로드 화면에서 형식을 JSON으로 다시 선택해 요청해야 합니다. 이 도구는 JSON 안의 string_list_data(href·value), title, username 필드를 모두 읽으며 예전 배열형과 최신 relationships_following 객체형을 모두 처리합니다.</p>
+    </details>
+    <details>
+      <summary>팔로워가 많아 파일이 여러 개인데 어떻게 해야 하나요?</summary>
+      <p>팔로워는 followers_1.json, followers_2.json처럼 여러 파일로 나뉠 수 있습니다. 팔로워 칸에 해당 파일을 모두 한 번에 선택하거나 끌어다 놓으면 하나로 합쳐서 비교합니다. following.json도 분리돼 있다면 함께 올리면 됩니다.</p>
+    </details>
+    <details>
+      <summary>아이디의 대소문자가 달라도 같은 계정으로 인식되나요?</summary>
+      <p>네. 인스타그램 아이디는 대문자·소문자를 구분하지 않으므로 이 도구는 아이디를 소문자로 정규화해 비교합니다. 프로필 링크(instagram.com/아이디·_u/아이디)에 담긴 아이디도 함께 읽어 맞팔 여부를 계산합니다.</p>
+    </details>
+    <details>
+      <summary>인스타그램 계정이 비공개·차단·탈퇴 상태면 결과가 달라지나요?</summary>
+      <p>달라질 수 있습니다. 데이터 다운로드 시점에 팔로우 관계가 저장되므로 그 뒤에 팔로우를 걸거나 취소한 계정, 비공개로 전환한 계정, 차단되거나 탈퇴한 계정은 실제 화면과 목록이 다를 수 있습니다. 결과는 참고용으로 보고 실제 확인은 인스타그램 앱에서 하세요.</p>
+    </details>
+    <details>
+      <summary>내려받은 인스타 데이터 파일은 어떻게 보관해야 하나요?</summary>
+      <p>데이터 압축 파일에는 팔로워·팔로잉 목록 외에 게시물·메시지 등 개인 정보가 들어 있을 수 있습니다. 이 도구는 파일을 전송하거나 저장하지 않지만, 내 컴퓨터에 내려받은 압축 파일은 사용 후 삭제하고, 다른 사람이나 다른 웹사이트에 올리지 마세요.</p>
+    </details>
   </section>
 
-  <section aria-label="다른 도구와 게임" style="margin-top:28px">
-    <h2 class="section-title-lg">다른 무료 도구도 써보세요</h2>
+  <section aria-label="다른 도구" style="margin-top:28px">
+    <h2 class="section-title-lg">인스타 프로필에 함께 쓰는 무료 도구</h2>
     <div class="related-grid">
-      <a class="related-link" href="games/lucky-draw.html">
-        <span class="rl-emoji" aria-hidden="true">🎡</span>
-        <span class="rl-body"><span class="rl-title">룰렛·사다리타기·제비뽑기</span><span class="rl-desc">3종 랜덤 추첨기</span></span>
+      <a class="related-link" href="image-compressor.html">
+        <span class="rl-emoji" aria-hidden="true">🖼</span>
+        <span class="rl-body"><span class="rl-title">이미지 압축 — 프로필 사진 용량 줄이기</span><span class="rl-desc">서버 업로드 없이 사진 크기 줄이기</span></span>
         <span class="rl-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="related-link" href="games/lotto-simulator.html">
-        <span class="rl-emoji" aria-hidden="true">🎱</span>
-        <span class="rl-body"><span class="rl-title">로또 6/45 번호 생성기·시뮬레이터</span><span class="rl-desc">1등까지 몇 주·얼마가 들까?</span></span>
+      <a class="related-link" href="character-counter.html">
+        <span class="rl-emoji" aria-hidden="true">🔤</span>
+        <span class="rl-body"><span class="rl-title">글자수·바이트 세기</span><span class="rl-desc">프로필 소개·캡션 글자수 확인</span></span>
         <span class="rl-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="related-link" href="games/mock-stock-game.html">
-        <span class="rl-emoji" aria-hidden="true">📈</span>
-        <span class="rl-body"><span class="rl-title">가상 1,000만 원 모의투자</span><span class="rl-desc">50턴 동안 사고팔며 수익률 체험</span></span>
+      <a class="related-link" href="qr-generator.html">
+        <span class="rl-emoji" aria-hidden="true">📱</span>
+        <span class="rl-body"><span class="rl-title">QR 코드 생성기</span><span class="rl-desc">프로필·링크를 QR로 만들어 오프라인에</span></span>
         <span class="rl-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="related-link" href="games/pottery-wheel-game.html">
-        <span class="rl-emoji" aria-hidden="true">🏺</span>
-        <span class="rl-body"><span class="rl-title">도자기 물레 힐링 게임</span><span class="rl-desc">빚고 굽고 감정가까지</span></span>
+      <a class="related-link" href="guides/local-pdf-image-guide.html">
+        <span class="rl-emoji" aria-hidden="true">🔒</span>
+        <span class="rl-body"><span class="rl-title">서버 업로드 없이 파일 편집하는 법</span><span class="rl-desc">로컬 처리 원리와 안전한 사용 순서</span></span>
         <span class="rl-arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -418,6 +536,7 @@
         <a href="./">도구 허브</a>
         <a href="games/">게임 허브</a>
         <a href="tests/">테스트</a>
+        <a href="guides/">가이드</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
         <a href="contact.html">문의</a>
@@ -428,7 +547,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="games/assets/fivepack.js?v=1"></script>
-<script src="./assets/hub-ux.js?v=5" defer></script>
+<script src="./assets/hub-ux.js?v=6" defer></script>
 <script>
 (function () {
   'use strict';

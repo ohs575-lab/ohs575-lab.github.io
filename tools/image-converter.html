@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JPG PNG WebP 변환 — 이미지 포맷 변환기 (무료, 업로드 없음)</title>
-<meta name="description" content="JPG를 PNG로, PNG를 WebP로 무료 변환. PNG 무손실·JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환과 ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리합니다.">
+<meta name="description" content="JPG를 PNG로, PNG를 WebP로, WebP를 JPG로 무료 변환. 투명 배경은 PNG·WebP로 유지, JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환·ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리.">
 <meta name="keywords" content="이미지 변환, JPG PNG 변환, PNG JPG 변환, JPG WebP 변환, WebP PNG 변환, 무손실 PNG 변환, 사진 용량 줄이기, 이미지 용량 비교, 서버 업로드 없음, 일괄 변환 ZIP, 사진 확장자 변경, image converter, convert png to jpg, convert jpg to webp, convert jpg to png, lossless png">
 <link rel="canonical" href="https://ohs575-lab.github.io/tools/image-converter.html">
 <link rel="alternate" hreflang="ko" href="https://ohs575-lab.github.io/tools/image-converter.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Web Tools">
 <meta property="og:title" content="JPG PNG WebP 변환 — 이미지 포맷 변환기 (무료, 업로드 없음)">
-<meta property="og:description" content="JPG를 PNG로, PNG를 WebP로 무료 변환. PNG 무손실·JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환과 ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리합니다.">
+<meta property="og:description" content="JPG를 PNG로, PNG를 WebP로, WebP를 JPG로 무료 변환. 투명 배경은 PNG·WebP로 유지, JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환·ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리.">
 <meta property="og:url" content="https://ohs575-lab.github.io/tools/image-converter.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="JPG PNG WebP 이미지 변환 — Free Web Tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JPG PNG WebP 변환 — 이미지 포맷 변환기 (무료, 업로드 없음)">
-<meta name="twitter:description" content="JPG를 PNG로, PNG를 WebP로 무료 변환. PNG 무손실·JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환과 ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리합니다.">
+<meta name="twitter:description" content="JPG를 PNG로, PNG를 WebP로, WebP를 JPG로 무료 변환. 투명 배경은 PNG·WebP로 유지, JPG/WebP 품질 조절, 변환 전후 용량 비교, 여러 장 일괄 변환·ZIP 다운로드. 서버 업로드 없이 브라우저에서만 처리.">
 <meta name="twitter:image" content="https://ohs575-lab.github.io/tools/assets/og-image.png">
 <meta name="twitter:image:alt" content="JPG PNG WebP 이미지 변환 — Free Web Tools">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
@@ -104,6 +104,11 @@
           "@type": "Question",
           "name": "JPG·PNG·WebP 중 어떤 형식을 고르면 되나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "사진은 JPG(또는 WebP), 투명 배경·로고·글자·스크린샷은 PNG(무손실), 웹사이트·블로그 업로드는 같은 화질에서 용량이 가장 작은 WebP가 좋습니다. 제출용으로 JPG가 필요하면 복사본만 JPG로 바꾸고 원본은 PNG로 보관하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰 HEIC 사진도 변환할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지원 형식은 JPG·PNG·WebP·GIF·BMP·AVIF로, HEIC는 지원하지 않습니다. 아이폰에서 ‘높은 호환성’(JPG) 설정으로 촬영하거나, 사진 앱에서 공유 → ‘파일 저장’ 등으로 JPG·PNG로 내보낸 뒤 변환해 주세요. HEIC 파일은 브라우저가 해석하지 못하면 오류로 안내됩니다." }
         }
       ]
     }
@@ -226,6 +231,26 @@
     ==================================================================================== -->
 
     <div class="prose">
+      <section id="quick-answer">
+        <h2><span lang="ko">빠른 답 — 어떤 형식으로 바꿀까요?</span><span lang="en">Quick answer — which format should you pick?</span></h2>
+        <ul lang="ko">
+          <li><strong>사진</strong> → JPG 또는 WebP (용량을 줄이려면 WebP·JPG, 품질 70~85%)</li>
+          <li><strong>투명 배경·로고·글자·스크린샷</strong> → PNG (무손실) 또는 WebP(투명 지원)</li>
+          <li><strong>웹사이트·블로그 업로드</strong> → 같은 화질에서 용량이 가장 작은 WebP</li>
+          <li><strong>PNG → JPG</strong>: 투명 영역이 흰색 배경으로 채워지고, 용량은 보통 줄어듭니다.</li>
+          <li><strong>JPG → PNG</strong>: 화질이 좋아지는 것이 아니라 다시 편집해도 손실이 적은 무손실 파일이 됩니다. 용량은 커질 수 있습니다.</li>
+          <li>지원 형식은 JPG·PNG·WebP·GIF·BMP·AVIF이며 변환과 용량 비교는 브라우저에서만 처리합니다.</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>Photos</strong> → JPG or WebP (WebP or JPG at quality 70–85% to save size).</li>
+          <li><strong>Logos, text, screenshots, transparency</strong> → PNG (lossless) or WebP.</li>
+          <li><strong>Websites and blogs</strong> → WebP, the smallest at the same quality.</li>
+          <li><strong>PNG → JPG</strong>: transparent areas become white and the file usually shrinks.</li>
+          <li><strong>JPG → PNG</strong>: no quality is regained; you get a lossless file that survives re-editing, and it may be larger.</li>
+          <li>Supported: JPG, PNG, WebP, GIF, BMP and AVIF. Conversion runs locally in the browser.</li>
+        </ul>
+      </section>
+
       <section>
         <h2><span lang="ko">사용 방법</span><span lang="en">How to use</span></h2>
         <ol class="steps">
@@ -302,6 +327,11 @@
           <p lang="ko">사진은 JPG(또는 WebP), 투명 배경·로고·글자·스크린샷은 PNG(무손실), 웹사이트·블로그 업로드는 같은 화질에서 용량이 가장 작은 WebP가 좋습니다. 제출용으로 JPG가 필요하면 복사본만 JPG로 바꾸고 원본은 PNG로 보관하세요.</p>
           <p lang="en">Photos: JPG (or WebP). Logos, text and screenshots with transparency: lossless PNG. Websites and blogs: WebP, the smallest at similar quality. Keep the PNG original and convert a copy to JPG only when a form requires it.</p>
         </details>
+        <details>
+          <summary><span lang="ko">아이폰 HEIC 사진도 변환할 수 있나요?</span><span lang="en">Can I convert iPhone HEIC photos?</span></summary>
+          <p lang="ko">지원 형식은 JPG·PNG·WebP·GIF·BMP·AVIF로, HEIC는 지원하지 않습니다. 아이폰에서 ‘높은 호환성’(JPG) 설정으로 촬영하거나, 사진 앱에서 공유 → ‘파일 저장’ 등으로 JPG·PNG로 내보낸 뒤 변환해 주세요. HEIC 파일은 브라우저가 해석하지 못하면 오류로 안내됩니다.</p>
+          <p lang="en">Supported formats are JPG, PNG, WebP, GIF, BMP and AVIF; HEIC is not supported. Shoot with “Most Compatible” (JPG) or export as JPG/PNG from the Photos app first. A HEIC file the browser cannot decode shows an error.</p>
+        </details>
       </section>
 
       <section>
@@ -332,6 +362,6 @@
 </footer>
 <script src="./assets/app.js?v=4" defer></script>
 <script src="./assets/image-converter.js?v=1" defer></script>
-<script src="./assets/hub-ux.js?v=5" defer></script>
+<script src="./assets/hub-ux.js?v=6" defer></script>
 </body>
 </html>
